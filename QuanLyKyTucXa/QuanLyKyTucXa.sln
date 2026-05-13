@@ -1,11 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35818.85 d17.13
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11806.211 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DMIS.Winform", "DMIS.Winform\DMIS.Winform.csproj", "{82B2AB4F-C58C-434D-818A-557C907BA9AC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DMIS.DataAccess", "DMIS.DataAccess\DMIS.DataAccess.csproj", "{B0D70D75-6CBB-4F19-A6D7-64587738A339}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DMIS.Models", "DMIS.Models\DMIS.Models.csproj", "{A810723E-B901-484D-BA13-8B0952BE4811}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DMIS.Services", "DMIS.Services\DMIS.Services.csproj", "{90F107CB-D7C2-4AA6-A140-5A124D7C5AEA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,14 @@ Global
 		{B0D70D75-6CBB-4F19-A6D7-64587738A339}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B0D70D75-6CBB-4F19-A6D7-64587738A339}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B0D70D75-6CBB-4F19-A6D7-64587738A339}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A810723E-B901-484D-BA13-8B0952BE4811}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A810723E-B901-484D-BA13-8B0952BE4811}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A810723E-B901-484D-BA13-8B0952BE4811}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A810723E-B901-484D-BA13-8B0952BE4811}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90F107CB-D7C2-4AA6-A140-5A124D7C5AEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90F107CB-D7C2-4AA6-A140-5A124D7C5AEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90F107CB-D7C2-4AA6-A140-5A124D7C5AEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90F107CB-D7C2-4AA6-A140-5A124D7C5AEA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
