@@ -114,6 +114,7 @@
             this.btnLogin.Size = new System.Drawing.Size(190, 49);
             this.btnLogin.TabIndex = 8;
             this.btnLogin.Text = "Đăng nhập";
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // guna2HtmlLabel2
             // 
