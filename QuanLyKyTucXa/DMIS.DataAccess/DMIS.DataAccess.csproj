@@ -43,6 +43,8 @@
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -52,11 +54,93 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="DMISModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DMISModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DMISModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DMISModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DMISModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DOITUONGUUTIEN.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DONDANGKY.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HOADON.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HOPDONG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KHUVUC.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LUUTRU.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PHONG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SINHVIEN.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SUCO.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TAIKHOAN.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TAMVANG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="THANHTOAN.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <EntityDeploy Include="DMISModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DMISModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DMISModel.edmx.diagram">
+      <DependentUpon>DMISModel.edmx</DependentUpon>
+    </None>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DMISModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DMISModel.edmx</DependentUpon>
+      <LastGenOutput>DMISModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DMISModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DMISModel.edmx</DependentUpon>
+      <LastGenOutput>DMISModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DMIS.Models\DMIS.Models.csproj">
+      <Project>{a810723e-b901-484d-ba13-8b0952be4811}</Project>
+      <Name>DMIS.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

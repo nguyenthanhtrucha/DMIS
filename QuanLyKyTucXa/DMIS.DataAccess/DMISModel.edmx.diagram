@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="560c325ea6054d68a2064d8c7b4b2933" Name="Diagram1">
+        <EntityTypeShape EntityType="DMIS_databaseModel.DOITUONGUUTIEN" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.DONDANGKY" Width="1.5" PointX="7.5" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.HOADON" Width="1.5" PointX="10.5" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.HOPDONG" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.KHUVUC" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.LUUTRU" Width="1.5" PointX="8.25" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.PHONG" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.SINHVIEN" Width="1.5" PointX="5.25" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.SUCO" Width="1.5" PointX="10.5" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.TAIKHOAN" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.TAMVANG" Width="1.5" PointX="7.5" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.THANHTOAN" Width="1.5" PointX="12.75" PointY="7.5" IsExpanded="true" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__SINHVIEN__MaLoai__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__DONDANGKY__MSSV__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__HOADON__MaHopDon__0F624AF8" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__HOADON__MSSV__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__THANHTOAN__MaHoa__160F4887" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__HOPDONG__MaPHG__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__HOPDONG__MSSV__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__PHONG__MaKV__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__LUUTRU__MaPHG__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__LUUTRU__MSSV__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__SINHVIEN__MaPHG__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__SUCO__MaPHG__1F98B2C1" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__SINHVIEN__MaTK__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__SUCO__MSSV__1EA48E88" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__TAMVANG__MSSV__02FC7413" ManuallyRouted="false" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__THANHTOAN__MSSV__151B244E" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
