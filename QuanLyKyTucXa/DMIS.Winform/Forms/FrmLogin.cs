@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using DMIS.DataAccess;
 using DMIS.Services;
 using DMIS.Winform.Helpers;
+using DMIS.Winform.Forms;
 
 namespace DMIS.Winform
 {
@@ -34,43 +35,19 @@ namespace DMIS.Winform
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string maTK = txtUsername.Text.Trim();
-            string matKhau = txtPassword.Text;
-
-            if (string.IsNullOrEmpty(maTK) || string.IsNullOrEmpty(matKhau))
-            {
-               // lblError.Text = "Vui lòng nhập đầy đủ tài khoản và mật khẩu!";
-               // lblError.Visible = true;
-                return;
-            }
-
-            var user = new AuthService().Login(maTK, matKhau);
-            if (user == null)
-            {
-                //lblError.Text = "Sai tài khoản hoặc mật khẩu!";
-                //lblError.Visible = true;
-                txtPassword.Clear();
-                return;
-            }
-
-            SessionHelper.CurrentUser = user;
-
-            //if (user.VaiTro == "ADMIN")
+            //if(txtUsername.Text =="admin" && txtPassword.Text =="123")
             //{
-            //    new FrmAdminDashboard().Show();
-            //}
-            //else // STUDENT
-            //{
-            //    using (var db = new DMISEntities())
-            //    {
-            //        SessionHelper.CurrentSV = db.SINHVIENs
-            //        .FirstOrDefault(sv => sv.MaTK == maTK);
-            //    }
-            //    new FrmStudentDashboard().Show();
-            //}
+            //    FrmAdminDashboard frm = new FrmAdminDashboard();
+            //    frm.Show();
+            //    this.Hide();
+            //}    
+        }
 
+        private void btnDangky_Click(object sender, EventArgs e)
+        {
+            FrmDangKy frm = new FrmDangKy();
+            frm.Show();
             this.Hide();
-
         }
     }
 }
