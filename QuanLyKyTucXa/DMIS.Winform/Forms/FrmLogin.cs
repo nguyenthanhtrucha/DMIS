@@ -17,15 +17,15 @@ namespace DMIS.Winform
             InitializeComponent();
         }
 
-        ////private void FrmLogin_Load(object sender, EventArgs e)
-        ////{
-        ////    panelNenXanh.BackColor = Color.FromArgb(150, panelNenXanh.BackColor);
-        ////}
+        private void FrmLogin_Load(object sender, EventArgs e)
+        {
+            panelNenXanh.BackColor = Color.FromArgb(150, panelNenXanh.BackColor);
+        }
 
-        ////private void picEye_Click(object sender, EventArgs e)
-        ////{
-        ////    txtPassword.UseSystemPasswordChar =
-        ////     !txtPassword.UseSystemPasswordChar;
-        ////}
+        private void picEye_Click(object sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar =
+             !txtPassword.UseSystemPasswordChar;
+        }
     }
 }

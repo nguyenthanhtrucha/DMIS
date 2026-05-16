@@ -1,10 +1,26 @@
-CREATE DATABASE DMIS;
+
+--drop database if exists
+USE master;
 GO
 
-USE DMIS;
+IF DB_ID('DMIS_database') IS NOT NULL
+BEGIN
+    ALTER DATABASE DMIS_database
+    SET SINGLE_USER
+    WITH ROLLBACK IMMEDIATE;
+
+    DROP DATABASE DMIS_database;
+END
 GO
 
+--create database
+CREATE DATABASE DMIS_database;
+GO
 
+USE DMIS_database;
+GO
+
+--create tables
 /* =========================================================
    XÓA TABLE NẾU ĐÃ TỒN TẠI
 ========================================================= */
@@ -54,16 +70,6 @@ CREATE TABLE DOITUONGUUTIEN
 
 GO
 
-INSERT INTO DOITUONGUUTIEN
-VALUES
-('POOR',        N'Hộ nghèo',                     10),
-('MARTYR',      N'Con thương binh liệt sĩ',      9),
-('REVOLUTION',  N'Có công với cách mạng',        8),
-('DISTANT',     N'Tỉnh xa (>200km)',             5),
-('NORMAL',      N'Không ưu tiên',                0);
-
-GO
-
 /* =========================================================
    KHU VUC
 ========================================================= */
@@ -74,13 +80,6 @@ CREATE TABLE KHUVUC
     TenKV NVARCHAR(50) NOT NULL,
     GioiTinh VARCHAR(10) NOT NULL CHECK (GioiTinh IN ('Nam', 'Nu'))
 );
-
-GO
-
-INSERT INTO KHUVUC
-VALUES
-('A', N'Khu A - Nam', 'Nam'),
-('B', N'Khu B - Nữ', 'Nu');
 
 GO
 
@@ -113,8 +112,7 @@ CREATE TABLE PHONG
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
-    FOREIGN KEY (MaKV)
-        REFERENCES KHUVUC(MaKV)
+    FOREIGN KEY (MaKV)  REFERENCES KHUVUC(MaKV)
 );
 
 GO
@@ -136,6 +134,9 @@ CREATE TABLE SINHVIEN
     NamSinh INT CHECK (NamSinh >= 1990),
 
     EmailEdu VARCHAR(100) UNIQUE CHECK (EmailEdu LIKE '%@ou.edu.vn'),
+
+    DiaChi_ChiTiet NVARCHAR(300) NULL,
+    DiaChi_Tinh    NVARCHAR(100) NULL,
 
     SDT VARCHAR(15),
 
@@ -188,8 +189,7 @@ CREATE TABLE DONDANGKY
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
-    FOREIGN KEY (MSSV)
-        REFERENCES SINHVIEN(MSSV)
+    FOREIGN KEY (MSSV) REFERENCES SINHVIEN(MSSV)
 );
 
 GO
@@ -442,87 +442,3 @@ CREATE TABLE SUCO
         REFERENCES PHONG(MaPHG)
 );
 
-GO
-
-/* =========================================================
-   INDEX
-========================================================= */
-
-CREATE INDEX IX_SINHVIEN_MaPHG ON SINHVIEN(MaPHG);
-
-CREATE INDEX IX_HOPDONG_MSSV ON HOPDONG(MSSV);
-
-CREATE INDEX IX_HOADON_MSSV ON HOADON(MSSV);
-
-CREATE INDEX IX_SUCO_MSSV ON SUCO(MSSV);
-
-GO
-
-/* =========================================================
-   SEED DATA
-========================================================= */
-
-INSERT INTO PHONG
-VALUES
-('A101','A',4,0,'AVAILABLE',GETDATE()),
-('A102','A',4,0,'AVAILABLE',GETDATE()),
-('A201','A',4,0,'AVAILABLE',GETDATE()),
-('B101','B',4,0,'AVAILABLE',GETDATE()),
-('B102','B',4,0,'AVAILABLE',GETDATE());
-
-GO
-
-/* =========================================================
-   TAI KHOAN ADMIN
-   Password hiện tại: 123456
-   -> NÊN hash bằng BCrypt trong C#
-========================================================= */
-
-INSERT INTO TAIKHOAN
-VALUES
-(
-    'admin01',
-    '123456',
-    'ADMIN',
-    GETDATE()
-);
-
-GO
-
-/* =========================================================
-   TAI KHOAN SINH VIEN
-========================================================= */
-
-INSERT INTO TAIKHOAN
-VALUES
-(
-    '2200001',
-    '123456',
-    'STUDENT',
-    GETDATE()
-);
-
-GO
-
-/* =========================================================
-   SINH VIEN MAU
-========================================================= */
-
-INSERT INTO SINHVIEN
-VALUES
-(
-    '2200001',
-    N'Nguyễn Văn',
-    N'An',
-    'Nam',
-    2003,
-    '2200001@ou.edu.vn',
-    '0901234567',
-    'ACTIVE',
-    '2200001',
-    'A101',
-    'NORMAL',
-    GETDATE()
-);
-
-GO

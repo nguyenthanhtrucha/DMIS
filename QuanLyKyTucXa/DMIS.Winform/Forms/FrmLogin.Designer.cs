@@ -78,7 +78,9 @@
             this.picEye.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picEye.TabIndex = 10;
             this.picEye.TabStop = false;
-            this.picEye.UseTransparentBackground = true;            // 
+            this.picEye.UseTransparentBackground = true;
+            this.picEye.Click += new System.EventHandler(this.picEye_Click);
+            // 
             // btnDangky
             // 
             this.btnDangky.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -250,6 +252,7 @@
             this.Name = "FrmLogin";
             this.Text = "LOGIN";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.FrmLogin_Load);
             this.panelNenXanh.ResumeLayout(false);
             this.panelNenXanh.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picEye)).EndInit();
