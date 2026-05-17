@@ -70,7 +70,8 @@
             // 
             this.picEye.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.picEye.BackColor = System.Drawing.Color.Transparent;
-            this.picEye.Image = global::DMIS.Winform.Properties.Resources.eye1;
+            this.picEye.BackgroundImage = global::DMIS.Winform.Properties.Resources.eye1;
+            this.picEye.Image = global::DMIS.Winform.Properties.Resources.eye;
             this.picEye.ImageRotate = 0F;
             this.picEye.Location = new System.Drawing.Point(1152, 640);
             this.picEye.Name = "picEye";
@@ -97,10 +98,11 @@
             this.btnDangky.Size = new System.Drawing.Size(190, 49);
             this.btnDangky.TabIndex = 9;
             this.btnDangky.Text = "Đăng ký";
+            this.btnDangky.Click += new System.EventHandler(this.btnDangky_Click);
             // 
             // btnLogin
             // 
-            this.btnLogin.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnLogin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLogin.BorderRadius = 15;
             this.btnLogin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnLogin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
@@ -114,6 +116,7 @@
             this.btnLogin.Size = new System.Drawing.Size(190, 49);
             this.btnLogin.TabIndex = 8;
             this.btnLogin.Text = "Đăng nhập";
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // guna2HtmlLabel2
             // 
@@ -233,7 +236,7 @@
             this.lbTitle.BackColor = System.Drawing.Color.Transparent;
             this.lbTitle.Font = new System.Drawing.Font("Arial", 28.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbTitle.ForeColor = System.Drawing.Color.White;
-            this.lbTitle.Location = new System.Drawing.Point(784, 145);
+            this.lbTitle.Location = new System.Drawing.Point(789, 145);
             this.lbTitle.Name = "lbTitle";
             this.lbTitle.Size = new System.Drawing.Size(339, 71);
             this.lbTitle.TabIndex = 0;
