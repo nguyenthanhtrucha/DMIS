@@ -13,10 +13,10 @@ namespace DMIS.DataAccess
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class DMIS_databaseEntities : DbContext
+    public partial class DMIS_dbEntities : DbContext
     {
-        public DMIS_databaseEntities()
-            : base("name=DMIS_databaseEntities")
+        public DMIS_dbEntities()
+            : base("name=DMIS_dbEntities")
         {
         }
     

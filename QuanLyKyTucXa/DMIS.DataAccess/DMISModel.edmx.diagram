@@ -4,19 +4,19 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="560c325ea6054d68a2064d8c7b4b2933" Name="Diagram1">
-        <EntityTypeShape EntityType="DMIS_databaseModel.DOITUONGUUTIEN" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.DONDANGKY" Width="1.5" PointX="7.5" PointY="2.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.HOADON" Width="1.5" PointX="10.5" PointY="10.75" IsExpanded="true" />
+      <Diagram DiagramId="b7b904f5307042cca860e197b5f0b155" Name="Diagram1">
+        <EntityTypeShape EntityType="DMIS_databaseModel.DOITUONGUUTIEN" Width="1.5" PointX="6" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.DONDANGKY" Width="1.5" PointX="10.5" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.HOADON" Width="1.5" PointX="13.5" PointY="10.625" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.HOPDONG" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.KHUVUC" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.LUUTRU" Width="1.5" PointX="8.25" PointY="9.25" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.PHONG" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.SINHVIEN" Width="1.5" PointX="5.25" PointY="3" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.SUCO" Width="1.5" PointX="10.5" PointY="6.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.TAIKHOAN" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.TAMVANG" Width="1.5" PointX="7.5" PointY="12.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.THANHTOAN" Width="1.5" PointX="12.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.SINHVIEN" Width="1.5" PointX="8.25" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.SUCO" Width="1.5" PointX="13.5" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.TAIKHOAN" Width="1.5" PointX="6" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.TAMVANG" Width="1.5" PointX="10.5" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.THANHTOAN" Width="1.5" PointX="15.75" PointY="7.375" IsExpanded="true" />
         <AssociationConnector Association="DMIS_databaseModel.FK__SINHVIEN__MaLoai__68487DD7" ManuallyRouted="false" />
         <AssociationConnector Association="DMIS_databaseModel.FK__DONDANGKY__MSSV__6FE99F9F" ManuallyRouted="false" />
         <AssociationConnector Association="DMIS_databaseModel.FK__HOADON__MaHopDon__0F624AF8" ManuallyRouted="false" />

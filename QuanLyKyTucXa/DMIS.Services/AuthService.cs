@@ -4,14 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DMIS.DataAccess;
+
 namespace DMIS.Services
 {
     public class AuthService
     {
-        public TAIKHOAN Login(string maTK, string matKhau)
+        public TAIKHOAN DangNhap(string maTK, string matKhau)
         {
             // EF:dùng DMISEntities (từ EDMX)
-            using (var db=new DMIS_databaseEntities())
+            using (var db=new DMIS_dbEntities())
             {
                 return db.TAIKHOANs.FirstOrDefault(x => x.MaTK == maTK && x.MatKhau == matKhau);
             }

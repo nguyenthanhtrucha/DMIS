@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="DMIS_databaseModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="DMIS_databaseModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="DOITUONGUUTIEN">
           <Key>
             <PropertyRef Name="MaLoaiUT" />
@@ -21,7 +21,7 @@
           <Property Name="MSSV" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="NgayDK" Type="date" />
           <Property Name="DiemUT" Type="float" />
-          <Property Name="MinhChung" Type="nvarchar" MaxLength="255" />
+          <Property Name="MinhChung" Type="nvarchar" MaxLength="500" />
           <Property Name="TrangThaiDK" Type="varchar" MaxLength="20" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
@@ -96,6 +96,8 @@
           <Property Name="GioiTinh" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="NamSinh" Type="int" />
           <Property Name="EmailEdu" Type="varchar" MaxLength="100" />
+          <Property Name="DiaChi_ChiTiet" Type="nvarchar" MaxLength="300" />
+          <Property Name="DiaChi_Tinh" Type="nvarchar" MaxLength="100" />
           <Property Name="SDT" Type="varchar" MaxLength="15" />
           <Property Name="TrangThai" Type="varchar" MaxLength="20" />
           <Property Name="MaTK" Type="varchar" MaxLength="50" />
@@ -419,8 +421,7 @@
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="DMIS_databaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -441,7 +442,7 @@
           <Property Name="MSSV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="NgayDK" Type="DateTime" Precision="0" />
           <Property Name="DiemUT" Type="Double" />
-          <Property Name="MinhChung" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MinhChung" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="TrangThaiDK" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="CreatedAt" Type="DateTime" Precision="3" />
           <NavigationProperty Name="SINHVIEN" Relationship="Self.FK__DONDANGKY__MSSV__6FE99F9F" FromRole="DONDANGKY" ToRole="SINHVIEN" />
@@ -458,7 +459,7 @@
           <Property Name="TienPhong" Type="Decimal" Precision="12" Scale="2" />
           <Property Name="TienDien" Type="Decimal" Precision="12" Scale="2" />
           <Property Name="TienNuoc" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="TongTien" Type="Decimal" Precision="14" Scale="2" annotation:StoreGeneratedPattern="Computed" Nullable="true" />
+          <Property Name="TongTien" Type="Decimal" Precision="14" Scale="2" annotation:StoreGeneratedPattern="Computed" />
           <Property Name="TrangThaiHD" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="NgayHH" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="CreatedAt" Type="DateTime" Precision="3" />
@@ -531,6 +532,8 @@
           <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="NamSinh" Type="Int32" />
           <Property Name="EmailEdu" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DiaChi_ChiTiet" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi_Tinh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="SDT" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
           <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="MaTK" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -792,7 +795,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="DMIS_databaseEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="DMIS_dbEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="DOITUONGUUTIENs" EntityType="Self.DOITUONGUUTIEN" />
           <EntitySet Name="DONDANGKies" EntityType="Self.DONDANGKY" />
           <EntitySet Name="HOADONs" EntityType="Self.HOADON" />
@@ -875,7 +878,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="DMIS_databaseModelStoreContainer" CdmEntityContainer="DMIS_databaseEntities">
+        <EntityContainerMapping StorageEntityContainer="DMIS_databaseModelStoreContainer" CdmEntityContainer="DMIS_dbEntities">
           <EntitySetMapping Name="DOITUONGUUTIENs">
             <EntityTypeMapping TypeName="DMIS_databaseModel.DOITUONGUUTIEN">
               <MappingFragment StoreEntitySet="DOITUONGUUTIEN">
@@ -973,6 +976,8 @@
                 <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
                 <ScalarProperty Name="NamSinh" ColumnName="NamSinh" />
                 <ScalarProperty Name="EmailEdu" ColumnName="EmailEdu" />
+                <ScalarProperty Name="DiaChi_ChiTiet" ColumnName="DiaChi_ChiTiet" />
+                <ScalarProperty Name="DiaChi_Tinh" ColumnName="DiaChi_Tinh" />
                 <ScalarProperty Name="SDT" ColumnName="SDT" />
                 <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
                 <ScalarProperty Name="MaTK" ColumnName="MaTK" />
