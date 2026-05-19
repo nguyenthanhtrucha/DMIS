@@ -64,11 +64,29 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Forms\FrmADDonTraPhong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADDonTraPhong.Designer.cs">
+      <DependentUpon>FrmADDonTraPhong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmAdminDashBoard.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\FrmAdminDashBoard.Designer.cs">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyPhong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyPhong.Designer.cs">
+      <DependentUpon>FrmADQuanLyPhong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLySinhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLySinhVien.Designer.cs">
+      <DependentUpon>FrmADQuanLySinhVien.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmDangKy.cs">
       <SubType>Form</SubType>
@@ -81,6 +99,12 @@
     </Compile>
     <Compile Include="Forms\FrmLogin.Designer.cs">
       <DependentUpon>FrmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSDLuuTru.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSDLuuTru.Designer.cs">
+      <DependentUpon>FrmSDLuuTru.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmStudentDashBoard.cs">
       <SubType>Form</SubType>
@@ -97,14 +121,26 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Themes\ColorTheme.cs" />
+    <EmbeddedResource Include="Forms\FrmADDonTraPhong.resx">
+      <DependentUpon>FrmADDonTraPhong.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmAdminDashBoard.resx">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADQuanLyPhong.resx">
+      <DependentUpon>FrmADQuanLyPhong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADQuanLySinhVien.resx">
+      <DependentUpon>FrmADQuanLySinhVien.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmDangKy.resx">
       <DependentUpon>FrmDangKy.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSDLuuTru.resx">
+      <DependentUpon>FrmSDLuuTru.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmStudentDashBoard.resx">
       <DependentUpon>FrmStudentDashBoard.cs</DependentUpon>
@@ -158,6 +194,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Images\HopDong.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\ouwhite.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\ThongBao.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\Chuong.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

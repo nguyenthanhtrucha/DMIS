@@ -63,6 +63,16 @@ namespace DMIS.Winform.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Chuong {
+            get {
+                object obj = ResourceManager.GetObject("Chuong", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap eye {
             get {
                 object obj = ResourceManager.GetObject("eye", resourceCulture);
@@ -86,6 +96,26 @@ namespace DMIS.Winform.Properties {
         internal static System.Drawing.Bitmap ou {
             get {
                 object obj = ResourceManager.GetObject("ou", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ouwhite {
+            get {
+                object obj = ResourceManager.GetObject("ouwhite", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ThongBao {
+            get {
+                object obj = ResourceManager.GetObject("ThongBao", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
