@@ -17,6 +17,7 @@ namespace DMIS.Winform
 {
     public partial class FrmLogin: Form
     {
+        private readonly AuthService authService=new AuthService();
         public FrmLogin()
         {
             InitializeComponent();
@@ -29,25 +30,88 @@ namespace DMIS.Winform
 
         private void picEye_Click(object sender, EventArgs e)
         {
-            txtPassword.UseSystemPasswordChar =
-             !txtPassword.UseSystemPasswordChar;
+            txtPassword.UseSystemPasswordChar =!txtPassword.UseSystemPasswordChar;
+        }
+        private void OpenAdmin()
+        {
+            FrmAdminDashBoard frm = new FrmAdminDashBoard();
+
+            frm.FormClosed += (s, args) =>
+            {
+                SessionHelper.Clear();
+                txtPassword.Clear();
+                this.Show();
+            };
+
+            frm.Show();
+            this.Hide();
+        }
+
+        private void OpenStudent()
+        {
+            MessageBox.Show("Đăng nhập sinh viên thành công!");
+
+            // Khi có form sinh viên thì thay bằng:
+            // FrmStudentDashBoard frm = new FrmStudentDashBoard();
+            // frm.FormClosed += (s, args) =>
+            // {
+            //     SessionHelper.Clear();
+            //     txtPassword.Clear();
+            //     this.Show();
+            // };
+            // frm.Show();
+            // this.Hide();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            //if(txtUsername.Text =="admin" && txtPassword.Text =="123")
-            //{
-            //    FrmAdminDashboard frm = new FrmAdminDashboard();
-            //    frm.Show();
-            //    this.Hide();
-            //}    
+            string username = txtUsername.Text.Trim();
+            string password = txtPassword.Text.Trim();
+
+            if (username == "" || password == "")
+            {
+                MessageBox.Show("Vui lòng nhập tài khoản và mật khẩu!");
+                return;
+            }
+
+            var user = authService.DangNhap(username, password);
+
+            if (user == null)
+            {
+                MessageBox.Show("Sai tài khoản hoặc mật khẩu!");
+                return;
+            }
+
+            SessionHelper.CurrentUser = user;
+
+            using (var db = new DMIS_dbEntities())
+            {
+                SessionHelper.CurrentSV = db.SINHVIENs
+                    .FirstOrDefault(x => x.MaTK == user.MaTK);
+            }
+
+            if (user.VaiTro == "ADMIN")
+            {
+                OpenAdmin();
+            }
+            else if (user.VaiTro == "STUDENT")
+            {
+                OpenStudent();
+            }
+            else
+            {
+                MessageBox.Show("Vai trò không hợp lệ!");
+            }
         }
 
         private void btnDangky_Click(object sender, EventArgs e)
         {
-            FrmDangKy frm = new FrmDangKy();
-            frm.Show();
             this.Hide();
+
+            FrmDangKy frm = new FrmDangKy();
+            frm.ShowDialog();
+
+            this.Show();
         }
     }
 }

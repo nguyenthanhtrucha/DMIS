@@ -39,16 +39,23 @@ namespace DMIS.Winform.Forms
 
         private void btnAdminDangXuat_Click(object sender, EventArgs e)
         {
-            FrmLogin frm = new FrmLogin();
-            frm.Show();
-            this.Hide();
+            DialogResult result = MessageBox.Show(
+                                      "Bạn có chắc muốn đăng xuất?",
+                                      "Đăng xuất",
+                                      MessageBoxButtons.YesNo,
+                                      MessageBoxIcon.Question
+                                  );
+
+            if (result == DialogResult.Yes)
+            {
+                this.Close();
+            }
         }
 
         private void btnQuanLyPhong_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmADQuanLyPhong());
             lbTitleAD.Text = btnQuanLyPhong.Text;         
-        }
-
+        }         
     }
 }

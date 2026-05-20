@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmAdminDashBoard));
             this.btnDangXuat = new Guna.UI2.WinForms.Guna2Button();
             this.panelLeftAD = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnQuanLyHoaDon = new Guna.UI2.WinForms.Guna2Button();
             this.btnThongKe = new Guna.UI2.WinForms.Guna2Button();
             this.btnQuanLyHopDong = new Guna.UI2.WinForms.Guna2Button();
             this.btnDonDangKy = new Guna.UI2.WinForms.Guna2Button();
@@ -40,10 +41,9 @@
             this.btnDonGiaHan = new Guna.UI2.WinForms.Guna2Button();
             this.btnQuanLyPhong = new Guna.UI2.WinForms.Guna2Button();
             this.panelTopAD = new Guna.UI2.WinForms.Guna2Panel();
-            this.lbTitleAD = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.btnQuanLyHoaDon = new Guna.UI2.WinForms.Guna2Button();
-            this.panelFormAD = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
+            this.lbTitleAD = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.panelFormAD = new Guna.UI2.WinForms.Guna2Panel();
             this.panelLeftAD.SuspendLayout();
             this.panelTopAD.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
@@ -80,6 +80,22 @@
             this.panelLeftAD.Name = "panelLeftAD";
             this.panelLeftAD.Size = new System.Drawing.Size(391, 656);
             this.panelLeftAD.TabIndex = 16;
+            // 
+            // btnQuanLyHoaDon
+            // 
+            this.btnQuanLyHoaDon.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnQuanLyHoaDon.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnQuanLyHoaDon.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnQuanLyHoaDon.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnQuanLyHoaDon.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnQuanLyHoaDon.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.btnQuanLyHoaDon.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnQuanLyHoaDon.ForeColor = System.Drawing.Color.Black;
+            this.btnQuanLyHoaDon.Location = new System.Drawing.Point(25, 445);
+            this.btnQuanLyHoaDon.Name = "btnQuanLyHoaDon";
+            this.btnQuanLyHoaDon.Size = new System.Drawing.Size(343, 66);
+            this.btnQuanLyHoaDon.TabIndex = 17;
+            this.btnQuanLyHoaDon.Text = "Quản lý Hóa Đơn";
             // 
             // btnThongKe
             // 
@@ -221,6 +237,17 @@
             this.panelTopAD.Size = new System.Drawing.Size(1924, 100);
             this.panelTopAD.TabIndex = 17;
             // 
+            // guna2PictureBox1
+            // 
+            this.guna2PictureBox1.Image = global::DMIS.Winform.Properties.Resources.ouwhite;
+            this.guna2PictureBox1.ImageRotate = 0F;
+            this.guna2PictureBox1.Location = new System.Drawing.Point(2, 4);
+            this.guna2PictureBox1.Name = "guna2PictureBox1";
+            this.guna2PictureBox1.Size = new System.Drawing.Size(366, 75);
+            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.guna2PictureBox1.TabIndex = 1;
+            this.guna2PictureBox1.TabStop = false;
+            // 
             // lbTitleAD
             // 
             this.lbTitleAD.AutoSize = false;
@@ -232,40 +259,13 @@
             this.lbTitleAD.TabIndex = 0;
             this.lbTitleAD.Text = "Trang Chủ";
             // 
-            // btnQuanLyHoaDon
-            // 
-            this.btnQuanLyHoaDon.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            this.btnQuanLyHoaDon.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnQuanLyHoaDon.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnQuanLyHoaDon.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnQuanLyHoaDon.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnQuanLyHoaDon.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.btnQuanLyHoaDon.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnQuanLyHoaDon.ForeColor = System.Drawing.Color.Black;
-            this.btnQuanLyHoaDon.Location = new System.Drawing.Point(25, 445);
-            this.btnQuanLyHoaDon.Name = "btnQuanLyHoaDon";
-            this.btnQuanLyHoaDon.Size = new System.Drawing.Size(343, 66);
-            this.btnQuanLyHoaDon.TabIndex = 17;
-            this.btnQuanLyHoaDon.Text = "Quản lý Hóa Đơn";
-            // 
             // panelFormAD
             // 
             this.panelFormAD.BackColor = System.Drawing.SystemColors.ControlLight;
             this.panelFormAD.Location = new System.Drawing.Point(440, 106);
             this.panelFormAD.Name = "panelFormAD";
-            this.panelFormAD.Size = new System.Drawing.Size(1534, 838);
+            this.panelFormAD.Size = new System.Drawing.Size(1534, 845);
             this.panelFormAD.TabIndex = 18;
-            // 
-            // guna2PictureBox1
-            // 
-            this.guna2PictureBox1.Image = global::DMIS.Winform.Properties.Resources.ouwhite;
-            this.guna2PictureBox1.ImageRotate = 0F;
-            this.guna2PictureBox1.Location = new System.Drawing.Point(2, 4);
-            this.guna2PictureBox1.Name = "guna2PictureBox1";
-            this.guna2PictureBox1.Size = new System.Drawing.Size(366, 75);
-            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.guna2PictureBox1.TabIndex = 1;
-            this.guna2PictureBox1.TabStop = false;
             // 
             // FrmAdminDashBoard
             // 

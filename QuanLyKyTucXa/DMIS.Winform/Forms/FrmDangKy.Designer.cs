@@ -380,7 +380,7 @@
             this.txtDiaChiChiTiet.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDiaChiChiTiet.ForeColor = System.Drawing.Color.Black;
             this.txtDiaChiChiTiet.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtDiaChiChiTiet.Location = new System.Drawing.Point(975, 191);
+            this.txtDiaChiChiTiet.Location = new System.Drawing.Point(993, 202);
             this.txtDiaChiChiTiet.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtDiaChiChiTiet.Name = "txtDiaChiChiTiet";
             this.txtDiaChiChiTiet.PlaceholderText = "";
@@ -392,13 +392,12 @@
             // 
             this.lbDCChiTiet.BackColor = System.Drawing.Color.Transparent;
             this.lbDCChiTiet.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbDCChiTiet.Location = new System.Drawing.Point(985, 163);
+            this.lbDCChiTiet.Location = new System.Drawing.Point(993, 176);
             this.lbDCChiTiet.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.lbDCChiTiet.Name = "lbDCChiTiet";
             this.lbDCChiTiet.Size = new System.Drawing.Size(118, 27);
             this.lbDCChiTiet.TabIndex = 20;
             this.lbDCChiTiet.Text = "Địa chỉ chi tiết";
-            this.lbDCChiTiet.Click += new System.EventHandler(this.guna2HtmlLabel2_Click);
             // 
             // lbDTUT
             // 
@@ -431,7 +430,7 @@
             "Có công với cách mạng"});
             this.cbDTUT.Location = new System.Drawing.Point(993, 318);
             this.cbDTUT.Name = "cbDTUT";
-            this.cbDTUT.Size = new System.Drawing.Size(140, 36);
+            this.cbDTUT.Size = new System.Drawing.Size(321, 36);
             this.cbDTUT.TabIndex = 22;
             // 
             // lbMInhChung
@@ -461,7 +460,7 @@
             this.lbChonAnh.BackColor = System.Drawing.Color.White;
             this.lbChonAnh.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbChonAnh.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lbChonAnh.Location = new System.Drawing.Point(1061, 456);
+            this.lbChonAnh.Location = new System.Drawing.Point(1095, 439);
             this.lbChonAnh.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.lbChonAnh.Name = "lbChonAnh";
             this.lbChonAnh.Size = new System.Drawing.Size(80, 27);
@@ -479,11 +478,12 @@
             this.btnGuiDangKy.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
             this.btnGuiDangKy.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGuiDangKy.ForeColor = System.Drawing.Color.White;
-            this.btnGuiDangKy.Location = new System.Drawing.Point(1016, 553);
+            this.btnGuiDangKy.Location = new System.Drawing.Point(1030, 553);
             this.btnGuiDangKy.Name = "btnGuiDangKy";
             this.btnGuiDangKy.Size = new System.Drawing.Size(214, 40);
             this.btnGuiDangKy.TabIndex = 27;
             this.btnGuiDangKy.Text = "Gửi đơn đăng ký";
+            this.btnGuiDangKy.Click += new System.EventHandler(this.btnGuiDangKy_Click);
             // 
             // FrmDangKy
             // 
@@ -524,6 +524,7 @@
             this.Name = "FrmDangKy";
             this.Text = "ĐĂNG KÝ";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.FrmDangKy_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picMinhChung)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

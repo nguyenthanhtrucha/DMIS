@@ -64,6 +64,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Forms\FrmAdminDashBoard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAdminDashBoard.Designer.cs">
+      <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyPhong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyPhong.Designer.cs">
+      <DependentUpon>FrmADQuanLyPhong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmDangKy.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -86,6 +98,12 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Themes\ColorTheme.cs" />
+    <EmbeddedResource Include="Forms\FrmAdminDashBoard.resx">
+      <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADQuanLyPhong.resx">
+      <DependentUpon>FrmADQuanLyPhong.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmDangKy.resx">
       <DependentUpon>FrmDangKy.cs</DependentUpon>
     </EmbeddedResource>
@@ -141,6 +159,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Images\HopDong.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Images\Chuong.png" />
+    <Content Include="Images\DangXuat.ico" />
+    <Content Include="Images\logo_ou.ico" />
+    <Content Include="Images\ouwhite.png" />
+    <Content Include="Images\SuCo.png" />
+    <Content Include="Images\ThongBao.png" />
+    <Content Include="Images\TrangChu.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
