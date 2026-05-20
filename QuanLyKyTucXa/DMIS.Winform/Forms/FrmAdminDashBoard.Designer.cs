@@ -192,6 +192,7 @@
             this.btnQuanLySV.Size = new System.Drawing.Size(343, 66);
             this.btnQuanLySV.TabIndex = 13;
             this.btnQuanLySV.Text = "Quản lý Sinh Viên";
+            this.btnQuanLySV.Click += new System.EventHandler(this.btnQuanLySV_Click);
             // 
             // btnDonGiaHan
             // 
@@ -264,7 +265,7 @@
             this.panelFormAD.BackColor = System.Drawing.SystemColors.ControlLight;
             this.panelFormAD.Location = new System.Drawing.Point(440, 106);
             this.panelFormAD.Name = "panelFormAD";
-            this.panelFormAD.Size = new System.Drawing.Size(1534, 845);
+            this.panelFormAD.Size = new System.Drawing.Size(1534, 838);
             this.panelFormAD.TabIndex = 18;
             // 
             // FrmAdminDashBoard

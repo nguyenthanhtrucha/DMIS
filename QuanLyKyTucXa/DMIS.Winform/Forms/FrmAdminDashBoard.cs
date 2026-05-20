@@ -40,22 +40,31 @@ namespace DMIS.Winform.Forms
         private void btnAdminDangXuat_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
-                                      "Bạn có chắc muốn đăng xuất?",
-                                      "Đăng xuất",
-                                      MessageBoxButtons.YesNo,
-                                      MessageBoxIcon.Question
-                                  );
+                            "Bạn có chắc muốn đăng xuất?",
+                            "Đăng xuất",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Question
+                        );
 
             if (result == DialogResult.Yes)
             {
-                this.Close();
+                FrmLogin frm = new FrmLogin();
+                frm.Show();
+                this.Hide();               
             }
+            
         }
 
         private void btnQuanLyPhong_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmADQuanLyPhong());
             lbTitleAD.Text = btnQuanLyPhong.Text;         
-        }         
+        }
+
+        private void btnQuanLySV_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmADQuanLySinhVien());
+            lbTitleAD.Text = btnQuanLySV.Text;
+        }
     }
 }
