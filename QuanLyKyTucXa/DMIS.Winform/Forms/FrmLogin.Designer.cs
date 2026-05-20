@@ -93,7 +93,7 @@
             this.btnDangky.FillColor = System.Drawing.Color.Transparent;
             this.btnDangky.Font = new System.Drawing.Font("Segoe UI", 13.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Italic | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDangky.ForeColor = System.Drawing.Color.Cyan;
-            this.btnDangky.Location = new System.Drawing.Point(880, 858);
+            this.btnDangky.Location = new System.Drawing.Point(880, 871);
             this.btnDangky.Name = "btnDangky";
             this.btnDangky.Size = new System.Drawing.Size(190, 49);
             this.btnDangky.TabIndex = 9;
@@ -111,9 +111,9 @@
             this.btnLogin.FillColor = System.Drawing.Color.LimeGreen;
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI Black", 16.2F, System.Drawing.FontStyle.Bold);
             this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(880, 784);
+            this.btnLogin.Location = new System.Drawing.Point(891, 784);
             this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(190, 49);
+            this.btnLogin.Size = new System.Drawing.Size(166, 68);
             this.btnLogin.TabIndex = 8;
             this.btnLogin.Text = "Đăng nhập";
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
@@ -256,6 +256,7 @@
             this.Name = "FrmLogin";
             this.Text = "LOGIN";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmLogin_FormClosed);
             this.Load += new System.EventHandler(this.FrmLogin_Load);
             this.panelNenXanh.ResumeLayout(false);
             this.panelNenXanh.PerformLayout();

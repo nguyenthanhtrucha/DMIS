@@ -55,6 +55,7 @@
     <Compile Include="DangKyService.cs" />
     <Compile Include="PhongService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SinhVienService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DMIS.DataAccess\DMIS.DataAccess.csproj">

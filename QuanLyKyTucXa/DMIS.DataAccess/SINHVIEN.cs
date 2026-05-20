@@ -40,6 +40,7 @@ namespace DMIS.DataAccess
         public string MaPHG { get; set; }
         public string MaLoaiUT { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
+        public Nullable<System.DateTime> NgaySinh { get; set; }
     
         public virtual DOITUONGUUTIEN DOITUONGUUTIEN { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

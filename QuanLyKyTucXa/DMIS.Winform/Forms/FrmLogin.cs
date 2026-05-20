@@ -36,14 +36,8 @@ namespace DMIS.Winform
         {
             FrmAdminDashBoard frm = new FrmAdminDashBoard();
 
-            frm.FormClosed += (s, args) =>
-            {
-                SessionHelper.Clear();
-                txtPassword.Clear();
-                this.Show();
-            };
-
             frm.Show();
+
             this.Hide();
         }
 
@@ -112,6 +106,11 @@ namespace DMIS.Winform
             frm.ShowDialog();
 
             this.Show();
+        }
+
+        private void FrmLogin_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

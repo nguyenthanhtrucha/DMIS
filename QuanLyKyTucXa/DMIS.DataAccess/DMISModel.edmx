@@ -106,6 +106,7 @@
           <Property Name="MaPHG" Type="varchar" MaxLength="20" />
           <Property Name="MaLoaiUT" Type="varchar" MaxLength="20" />
           <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="NgaySinh" Type="date" />
         </EntityType>
         <EntityType Name="SUCO">
           <Key>
@@ -554,6 +555,7 @@
           <NavigationProperty Name="SUCOes" Relationship="Self.FK__SUCO__MSSV__1EA48E88" FromRole="SINHVIEN" ToRole="SUCO" />
           <NavigationProperty Name="TAMVANGs" Relationship="Self.FK__TAMVANG__MSSV__02FC7413" FromRole="SINHVIEN" ToRole="TAMVANG" />
           <NavigationProperty Name="THANHTOANs" Relationship="Self.FK__THANHTOAN__MSSV__151B244E" FromRole="SINHVIEN" ToRole="THANHTOAN" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
         </EntityType>
         <EntityType Name="SUCO">
           <Key>
@@ -976,6 +978,7 @@
           <EntitySetMapping Name="SINHVIENs">
             <EntityTypeMapping TypeName="DMIS_databaseModel.SINHVIEN">
               <MappingFragment StoreEntitySet="SINHVIEN">
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
                 <ScalarProperty Name="MSSV" ColumnName="MSSV" />
                 <ScalarProperty Name="HoLot" ColumnName="HoLot" />
                 <ScalarProperty Name="Ten" ColumnName="Ten" />
