@@ -32,6 +32,7 @@ namespace DMIS.Services
                     GioiTinh = p.KHUVUC.GioiTinh == "Nam" ? "Nam" : "Nữ",
                     SucChua = p.SucChua,
                     SoLuongHienTai = p.SoLuongHienTai,
+                    GiaPhong = p.GiaPhong,
                     TrangThai = p.TrangThaiPHG == "AVAILABLE" ? "Còn trống" :
                 p.TrangThaiPHG == "FULL" ? "Phòng đã đầy" :
                 p.TrangThaiPHG == "MAINTENANCE" ? "Bảo trì" :
@@ -46,14 +47,19 @@ namespace DMIS.Services
             using (var db = new DMIS_dbEntities())
             {
                 return db.PHONGs.Where(p => p.MaPHG.Contains(maPhong)).Select(p => new
-                    {
-                        MaPhong = p.MaPHG,
-                        KhuVuc = p.MaKV,
-                        GioiTinh = p.KHUVUC.GioiTinh,
-                        SucChua = p.SucChua,
-                        SoLuongHienTai = p.SoLuongHienTai,
-                        TrangThai = p.TrangThaiPHG
-                    })
+                {
+                    MaPhong = p.MaPHG,
+                    KhuVuc = p.MaKV,
+                    GioiTinh = p.KHUVUC.GioiTinh,
+                    SucChua = p.SucChua,
+                    SoLuongHienTai = p.SoLuongHienTai,
+                    GiaPhong = p.GiaPhong,
+                        TrangThai =
+                        p.TrangThaiPHG == "AVAILABLE" ? "Còn trống" :
+                        p.TrangThaiPHG == "FULL" ? "Phòng đã đầy" :
+                        p.TrangThaiPHG == "MAINTENANCE" ? "Bảo trì" :
+                        p.TrangThaiPHG
+                })
                     .ToList();
             }
         }
@@ -80,6 +86,7 @@ namespace DMIS.Services
                     MaKV = maKV,
                     SucChua = 6,
                     SoLuongHienTai = 0,
+                    GiaPhong =600000,
                     TrangThaiPHG = "AVAILABLE",
                     CreatedAt = System.DateTime.Now
                 };

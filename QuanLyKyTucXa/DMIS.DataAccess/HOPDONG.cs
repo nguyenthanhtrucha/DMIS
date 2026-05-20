@@ -28,6 +28,7 @@ namespace DMIS.DataAccess
         public string DieuKhoan { get; set; }
         public string TrangThaiHD { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
+        public decimal MucPhi { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<HOADON> HOADONs { get; set; }

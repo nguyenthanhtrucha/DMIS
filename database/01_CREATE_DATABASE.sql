@@ -87,7 +87,7 @@ GO
    PHONG
 ========================================================= */
 
-CREATE TABLE PHONG
+ CREATE TABLE PHONG
 (
     MaPHG VARCHAR(20) PRIMARY KEY,
     MaKV VARCHAR(10) NOT NULL,
@@ -97,6 +97,8 @@ CREATE TABLE PHONG
 
     SoLuongHienTai INT NOT NULL DEFAULT 0
     CHECK (SoLuongHienTai >= 0),
+
+    GiaPhong DECIMAL(18,0) NOT NULL DEFAULT 600000,
 
     TrangThaiPHG VARCHAR(20)
     NOT NULL
@@ -112,9 +114,8 @@ CREATE TABLE PHONG
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
-    FOREIGN KEY (MaKV)  REFERENCES KHUVUC(MaKV)
+    FOREIGN KEY (MaKV) REFERENCES KHUVUC(MaKV)
 );
-
 GO
 
 /* =========================================================
@@ -197,7 +198,6 @@ GO
 /* =========================================================
    HOP DONG
 ========================================================= */
-
 CREATE TABLE HOPDONG
 (
     MaHD VARCHAR(20) PRIMARY KEY,
@@ -209,6 +209,8 @@ CREATE TABLE HOPDONG
     NgayBD DATE NOT NULL,
 
     NgayKT DATE NOT NULL,
+
+    MucPhi DECIMAL(12,2) NOT NULL DEFAULT 0,
 
     DieuKhoan NVARCHAR(MAX),
 
@@ -225,15 +227,11 @@ CREATE TABLE HOPDONG
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
-    FOREIGN KEY (MSSV)
-        REFERENCES SINHVIEN(MSSV),
+    FOREIGN KEY (MSSV) REFERENCES SINHVIEN(MSSV),
 
-    FOREIGN KEY (MaPHG)
-        REFERENCES PHONG(MaPHG)
+    FOREIGN KEY (MaPHG) REFERENCES PHONG(MaPHG)
 );
-
 GO
-
 /* =========================================================
    LUU TRU
 ========================================================= */
@@ -325,18 +323,13 @@ CREATE TABLE HOADON
     Nam INT NOT NULL
     CHECK (Nam >= 2024),
 
-    TienPhong DECIMAL(12,2) DEFAULT 0,
+    TienPhong DECIMAL(12,2) NOT NULL DEFAULT 0,
 
-    TienDien DECIMAL(12,2) DEFAULT 0,
+    TienDien DECIMAL(12,2) NOT NULL DEFAULT 0,
 
-    TienNuoc DECIMAL(12,2) DEFAULT 0,
+    TienNuoc DECIMAL(12,2) NOT NULL DEFAULT 0,
 
-    TongTien AS
-    (
-        TienPhong +
-        TienDien +
-        TienNuoc
-    ) PERSISTED,
+    TongTien AS(TienPhong + TienDien +  TienNuoc) PERSISTED,
 
     TrangThaiHD VARCHAR(20)
     DEFAULT 'UNPAID'
@@ -353,14 +346,11 @@ CREATE TABLE HOADON
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
-    FOREIGN KEY (MSSV)
-        REFERENCES SINHVIEN(MSSV),
+    FOREIGN KEY (MSSV) REFERENCES SINHVIEN(MSSV),
 
-    FOREIGN KEY (MaHopDong)
-        REFERENCES HOPDONG(MaHD),
+    FOREIGN KEY (MaHopDong) REFERENCES HOPDONG(MaHD),
 
-    CONSTRAINT UQ_HOADON
-    UNIQUE (MSSV, Thang, Nam)
+    CONSTRAINT UQ_HOADON UNIQUE (MSSV, Thang, Nam)
 );
 
 GO

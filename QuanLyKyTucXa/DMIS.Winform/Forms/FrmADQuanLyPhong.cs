@@ -69,27 +69,6 @@ namespace DMIS.Winform.Forms
             dgvPhong.DataSource = phongService.LayDanhSachPhong(trangThai, gioiTinh);
             DinhDangBangPhong();
         }
-        private void DinhDangBangPhong()
-        {
-            if (dgvPhong.Columns.Count == 0) return;
-
-            dgvPhong.Columns["MaPhong"].HeaderText = "Mã phòng";
-            dgvPhong.Columns["KhuVuc"].HeaderText = "Khu vực";
-            dgvPhong.Columns["GioiTinh"].HeaderText = "Giới tính";
-            dgvPhong.Columns["SucChua"].HeaderText = "Sức chứa";
-            dgvPhong.Columns["SoLuongHienTai"].HeaderText = "Số lượng hiện tại";
-            dgvPhong.Columns["TrangThai"].HeaderText = "Trạng thái";
-
-            dgvPhong.ColumnHeadersVisible = true;
-            dgvPhong.EnableHeadersVisualStyles = false;
-            dgvPhong.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvPhong.ColumnHeadersHeight = 35;
-
-            dgvPhong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvPhong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPhong.ReadOnly = true;
-            dgvPhong.AllowUserToAddRows = false;
-        }
 
         private void btnTimPhong_Click(object sender, EventArgs e)
         {
@@ -287,6 +266,44 @@ namespace DMIS.Winform.Forms
             // In xong toàn bộ
             currentRow = 0;
             e.HasMorePages = false;
+        }
+        private void DinhDangBangPhong()
+        {
+            if (dgvPhong.Columns.Count == 0) return;
+
+            if (dgvPhong.Columns["MaPhong"] != null)
+                dgvPhong.Columns["MaPhong"].HeaderText = "Mã phòng";
+
+            if (dgvPhong.Columns["KhuVuc"] != null)
+                dgvPhong.Columns["KhuVuc"].HeaderText = "Khu vực";
+
+            if (dgvPhong.Columns["GioiTinh"] != null)
+                dgvPhong.Columns["GioiTinh"].HeaderText = "Giới tính";
+
+            if (dgvPhong.Columns["SucChua"] != null)
+                dgvPhong.Columns["SucChua"].HeaderText = "Sức chứa";
+
+            if (dgvPhong.Columns["SoLuongHienTai"] != null)
+                dgvPhong.Columns["SoLuongHienTai"].HeaderText = "Số lượng hiện tại";
+
+            if (dgvPhong.Columns["GiaPhong"] != null)
+            {
+                dgvPhong.Columns["GiaPhong"].HeaderText = "Giá phòng";
+                dgvPhong.Columns["GiaPhong"].DefaultCellStyle.Format = "N0";
+            }
+
+            if (dgvPhong.Columns["TrangThai"] != null)
+                dgvPhong.Columns["TrangThai"].HeaderText = "Trạng thái";
+
+            dgvPhong.ColumnHeadersVisible = true;
+            dgvPhong.EnableHeadersVisualStyles = false;
+            dgvPhong.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            dgvPhong.ColumnHeadersHeight = 35;
+
+            dgvPhong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvPhong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvPhong.ReadOnly = true;
+            dgvPhong.AllowUserToAddRows = false;
         }
     }
 }

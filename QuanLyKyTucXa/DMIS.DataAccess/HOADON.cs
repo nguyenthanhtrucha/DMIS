@@ -25,9 +25,9 @@ namespace DMIS.DataAccess
         public string MaHopDong { get; set; }
         public int Thang { get; set; }
         public int Nam { get; set; }
-        public Nullable<decimal> TienPhong { get; set; }
-        public Nullable<decimal> TienDien { get; set; }
-        public Nullable<decimal> TienNuoc { get; set; }
+        public decimal TienPhong { get; set; }
+        public decimal TienDien { get; set; }
+        public decimal TienNuoc { get; set; }
         public Nullable<decimal> TongTien { get; set; }
         public string TrangThaiHD { get; set; }
         public System.DateTime NgayHH { get; set; }

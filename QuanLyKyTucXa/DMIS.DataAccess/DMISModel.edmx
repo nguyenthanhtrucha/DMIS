@@ -34,9 +34,9 @@
           <Property Name="MaHopDong" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="Thang" Type="int" Nullable="false" />
           <Property Name="Nam" Type="int" Nullable="false" />
-          <Property Name="TienPhong" Type="decimal" Precision="12" Scale="2" />
-          <Property Name="TienDien" Type="decimal" Precision="12" Scale="2" />
-          <Property Name="TienNuoc" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="TienPhong" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TienDien" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TienNuoc" Type="decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="TongTien" Type="decimal" Precision="14" Scale="2" StoreGeneratedPattern="Computed" />
           <Property Name="TrangThaiHD" Type="varchar" MaxLength="20" />
           <Property Name="NgayHH" Type="date" Nullable="false" />
@@ -51,6 +51,7 @@
           <Property Name="MaPHG" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="NgayBD" Type="date" Nullable="false" />
           <Property Name="NgayKT" Type="date" Nullable="false" />
+          <Property Name="MucPhi" Type="decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="DieuKhoan" Type="nvarchar(max)" />
           <Property Name="TrangThaiHD" Type="varchar" MaxLength="20" />
           <Property Name="CreatedAt" Type="datetime" />
@@ -83,6 +84,7 @@
           <Property Name="MaKV" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="SucChua" Type="int" Nullable="false" />
           <Property Name="SoLuongHienTai" Type="int" Nullable="false" />
+          <Property Name="GiaPhong" Type="decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="TrangThaiPHG" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
@@ -151,7 +153,7 @@
           <Property Name="NgayTT" Type="date" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
-        <Association Name="FK__DONDANGKY__MSSV__6FE99F9F">
+        <Association Name="FK__DONDANGKY__MSSV__70DDC3D8">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="DONDANGKY" Type="Self.DONDANGKY" Multiplicity="*" />
           <ReferentialConstraint>
@@ -163,7 +165,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MaHopDon__0F624AF8">
+        <Association Name="FK__HOADON__MaHopDon__114A936A">
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -175,7 +177,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MSSV__0E6E26BF">
+        <Association Name="FK__HOADON__MSSV__10566F31">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -187,7 +189,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOPDONG__MaPHG__76969D2E">
+        <Association Name="FK__HOPDONG__MaPHG__787EE5A0">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -199,7 +201,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOPDONG__MSSV__75A278F5">
+        <Association Name="FK__HOPDONG__MSSV__778AC167">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -211,7 +213,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__LUUTRU__MaPHG__7D439ABD">
+        <Association Name="FK__LUUTRU__MaPHG__7F2BE32F">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="LUUTRU" Type="Self.LUUTRU" Multiplicity="*" />
           <ReferentialConstraint>
@@ -223,7 +225,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__LUUTRU__MSSV__7C4F7684">
+        <Association Name="FK__LUUTRU__MSSV__7E37BEF6">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="LUUTRU" Type="Self.LUUTRU" Multiplicity="*" />
           <ReferentialConstraint>
@@ -235,7 +237,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__PHONG__MaKV__5AEE82B9">
+        <Association Name="FK__PHONG__MaKV__5BE2A6F2">
           <End Role="KHUVUC" Type="Self.KHUVUC" Multiplicity="1" />
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -247,7 +249,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SINHVIEN__MaLoai__68487DD7">
+        <Association Name="FK__SINHVIEN__MaLoai__693CA210">
           <End Role="DOITUONGUUTIEN" Type="Self.DOITUONGUUTIEN" Multiplicity="0..1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -259,7 +261,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SINHVIEN__MaPHG__6754599E">
+        <Association Name="FK__SINHVIEN__MaPHG__68487DD7">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="0..1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -271,7 +273,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SINHVIEN__MaTK__66603565">
+        <Association Name="FK__SINHVIEN__MaTK__6754599E">
           <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -283,7 +285,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MaPHG__1F98B2C1">
+        <Association Name="FK__SUCO__MaPHG__2180FB33">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
           <ReferentialConstraint>
@@ -295,7 +297,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MSSV__1EA48E88">
+        <Association Name="FK__SUCO__MSSV__208CD6FA">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
           <ReferentialConstraint>
@@ -307,7 +309,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__TAMVANG__MSSV__02FC7413">
+        <Association Name="FK__TAMVANG__MSSV__04E4BC85">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="TAMVANG" Type="Self.TAMVANG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -319,7 +321,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__THANHTOAN__MaHoa__160F4887">
+        <Association Name="FK__THANHTOAN__MaHoa__17F790F9">
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="1" />
           <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -331,7 +333,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__THANHTOAN__MSSV__151B244E">
+        <Association Name="FK__THANHTOAN__MSSV__17036CC0">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -356,67 +358,67 @@
           <EntitySet Name="TAIKHOAN" EntityType="Self.TAIKHOAN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TAMVANG" EntityType="Self.TAMVANG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="THANHTOAN" EntityType="Self.THANHTOAN" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK__DONDANGKY__MSSV__6FE99F9F" Association="Self.FK__DONDANGKY__MSSV__6FE99F9F">
+          <AssociationSet Name="FK__DONDANGKY__MSSV__70DDC3D8" Association="Self.FK__DONDANGKY__MSSV__70DDC3D8">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="DONDANGKY" EntitySet="DONDANGKY" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MaHopDon__0F624AF8" Association="Self.FK__HOADON__MaHopDon__0F624AF8">
+          <AssociationSet Name="FK__HOADON__MaHopDon__114A936A" Association="Self.FK__HOADON__MaHopDon__114A936A">
             <End Role="HOPDONG" EntitySet="HOPDONG" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MSSV__0E6E26BF" Association="Self.FK__HOADON__MSSV__0E6E26BF">
+          <AssociationSet Name="FK__HOADON__MSSV__10566F31" Association="Self.FK__HOADON__MSSV__10566F31">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOPDONG__MaPHG__76969D2E" Association="Self.FK__HOPDONG__MaPHG__76969D2E">
+          <AssociationSet Name="FK__HOPDONG__MaPHG__787EE5A0" Association="Self.FK__HOPDONG__MaPHG__787EE5A0">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="HOPDONG" EntitySet="HOPDONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOPDONG__MSSV__75A278F5" Association="Self.FK__HOPDONG__MSSV__75A278F5">
+          <AssociationSet Name="FK__HOPDONG__MSSV__778AC167" Association="Self.FK__HOPDONG__MSSV__778AC167">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="HOPDONG" EntitySet="HOPDONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__LUUTRU__MaPHG__7D439ABD" Association="Self.FK__LUUTRU__MaPHG__7D439ABD">
+          <AssociationSet Name="FK__LUUTRU__MaPHG__7F2BE32F" Association="Self.FK__LUUTRU__MaPHG__7F2BE32F">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="LUUTRU" EntitySet="LUUTRU" />
           </AssociationSet>
-          <AssociationSet Name="FK__LUUTRU__MSSV__7C4F7684" Association="Self.FK__LUUTRU__MSSV__7C4F7684">
+          <AssociationSet Name="FK__LUUTRU__MSSV__7E37BEF6" Association="Self.FK__LUUTRU__MSSV__7E37BEF6">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="LUUTRU" EntitySet="LUUTRU" />
           </AssociationSet>
-          <AssociationSet Name="FK__PHONG__MaKV__5AEE82B9" Association="Self.FK__PHONG__MaKV__5AEE82B9">
+          <AssociationSet Name="FK__PHONG__MaKV__5BE2A6F2" Association="Self.FK__PHONG__MaKV__5BE2A6F2">
             <End Role="KHUVUC" EntitySet="KHUVUC" />
             <End Role="PHONG" EntitySet="PHONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__SINHVIEN__MaLoai__68487DD7" Association="Self.FK__SINHVIEN__MaLoai__68487DD7">
+          <AssociationSet Name="FK__SINHVIEN__MaLoai__693CA210" Association="Self.FK__SINHVIEN__MaLoai__693CA210">
             <End Role="DOITUONGUUTIEN" EntitySet="DOITUONGUUTIEN" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SINHVIEN__MaPHG__6754599E" Association="Self.FK__SINHVIEN__MaPHG__6754599E">
+          <AssociationSet Name="FK__SINHVIEN__MaPHG__68487DD7" Association="Self.FK__SINHVIEN__MaPHG__68487DD7">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SINHVIEN__MaTK__66603565" Association="Self.FK__SINHVIEN__MaTK__66603565">
+          <AssociationSet Name="FK__SINHVIEN__MaTK__6754599E" Association="Self.FK__SINHVIEN__MaTK__6754599E">
             <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MaPHG__1F98B2C1" Association="Self.FK__SUCO__MaPHG__1F98B2C1">
+          <AssociationSet Name="FK__SUCO__MaPHG__2180FB33" Association="Self.FK__SUCO__MaPHG__2180FB33">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="SUCO" EntitySet="SUCO" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MSSV__1EA48E88" Association="Self.FK__SUCO__MSSV__1EA48E88">
+          <AssociationSet Name="FK__SUCO__MSSV__208CD6FA" Association="Self.FK__SUCO__MSSV__208CD6FA">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="SUCO" EntitySet="SUCO" />
           </AssociationSet>
-          <AssociationSet Name="FK__TAMVANG__MSSV__02FC7413" Association="Self.FK__TAMVANG__MSSV__02FC7413">
+          <AssociationSet Name="FK__TAMVANG__MSSV__04E4BC85" Association="Self.FK__TAMVANG__MSSV__04E4BC85">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="TAMVANG" EntitySet="TAMVANG" />
           </AssociationSet>
-          <AssociationSet Name="FK__THANHTOAN__MaHoa__160F4887" Association="Self.FK__THANHTOAN__MaHoa__160F4887">
+          <AssociationSet Name="FK__THANHTOAN__MaHoa__17F790F9" Association="Self.FK__THANHTOAN__MaHoa__17F790F9">
             <End Role="HOADON" EntitySet="HOADON" />
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
-          <AssociationSet Name="FK__THANHTOAN__MSSV__151B244E" Association="Self.FK__THANHTOAN__MSSV__151B244E">
+          <AssociationSet Name="FK__THANHTOAN__MSSV__17036CC0" Association="Self.FK__THANHTOAN__MSSV__17036CC0">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
@@ -456,9 +458,9 @@
           <Property Name="MaHopDong" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Thang" Type="Int32" Nullable="false" />
           <Property Name="Nam" Type="Int32" Nullable="false" />
-          <Property Name="TienPhong" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="TienDien" Type="Decimal" Precision="12" Scale="2" />
-          <Property Name="TienNuoc" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="TienPhong" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TienDien" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TienNuoc" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="TongTien" Type="Decimal" Precision="14" Scale="2" annotation:StoreGeneratedPattern="Computed" />
           <Property Name="TrangThaiHD" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="NgayHH" Type="DateTime" Nullable="false" Precision="0" />
@@ -482,6 +484,7 @@
           <NavigationProperty Name="HOADONs" Relationship="Self.FK__HOADON__MaHopDon__0F624AF8" FromRole="HOPDONG" ToRole="HOADON" />
           <NavigationProperty Name="PHONG" Relationship="Self.FK__HOPDONG__MaPHG__76969D2E" FromRole="HOPDONG" ToRole="PHONG" />
           <NavigationProperty Name="SINHVIEN" Relationship="Self.FK__HOPDONG__MSSV__75A278F5" FromRole="HOPDONG" ToRole="SINHVIEN" />
+          <Property Name="MucPhi" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
         </EntityType>
         <EntityType Name="KHUVUC">
           <Key>
@@ -521,6 +524,7 @@
           <NavigationProperty Name="LUUTRUs" Relationship="Self.FK__LUUTRU__MaPHG__7D439ABD" FromRole="PHONG" ToRole="LUUTRU" />
           <NavigationProperty Name="SINHVIENs" Relationship="Self.FK__SINHVIEN__MaPHG__6754599E" FromRole="PHONG" ToRole="SINHVIEN" />
           <NavigationProperty Name="SUCOes" Relationship="Self.FK__SUCO__MaPHG__1F98B2C1" FromRole="PHONG" ToRole="SUCO" />
+          <Property Name="GiaPhong" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
         </EntityType>
         <EntityType Name="SINHVIEN">
           <Key>
@@ -922,6 +926,7 @@
           <EntitySetMapping Name="HOPDONGs">
             <EntityTypeMapping TypeName="DMIS_databaseModel.HOPDONG">
               <MappingFragment StoreEntitySet="HOPDONG">
+                <ScalarProperty Name="MucPhi" ColumnName="MucPhi" />
                 <ScalarProperty Name="MaHD" ColumnName="MaHD" />
                 <ScalarProperty Name="MSSV" ColumnName="MSSV" />
                 <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
@@ -958,6 +963,7 @@
           <EntitySetMapping Name="PHONGs">
             <EntityTypeMapping TypeName="DMIS_databaseModel.PHONG">
               <MappingFragment StoreEntitySet="PHONG">
+                <ScalarProperty Name="GiaPhong" ColumnName="GiaPhong" />
                 <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
                 <ScalarProperty Name="MaKV" ColumnName="MaKV" />
                 <ScalarProperty Name="SucChua" ColumnName="SucChua" />

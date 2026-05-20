@@ -29,6 +29,7 @@ namespace DMIS.DataAccess
         public int SoLuongHienTai { get; set; }
         public string TrangThaiPHG { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
+        public decimal GiaPhong { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<HOPDONG> HOPDONGs { get; set; }
