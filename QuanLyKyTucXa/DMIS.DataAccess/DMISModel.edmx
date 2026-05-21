@@ -25,6 +25,17 @@
           <Property Name="TrangThaiDK" Type="varchar" MaxLength="20" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
+        <EntityType Name="DONTRAPHONG">
+          <Key>
+            <PropertyRef Name="MaTraPHG" />
+          </Key>
+          <Property Name="MaTraPHG" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MSSV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="NgayTraPHG" Type="date" Nullable="false" />
+          <Property Name="DieuKienHpD" Type="nvarchar" MaxLength="500" />
+          <Property Name="KQTraPHG" Type="varchar" MaxLength="20" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
         <EntityType Name="HOADON">
           <Key>
             <PropertyRef Name="MaHD" />
@@ -166,7 +177,19 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MaHopDon__114A936A">
+        <Association Name="FK__DONTRAPHON__MSSV__0C85DE4D">
+          <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
+          <End Role="DONTRAPHONG" Type="Self.DONTRAPHONG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SINHVIEN">
+              <PropertyRef Name="MSSV" />
+            </Principal>
+            <Dependent Role="DONTRAPHONG">
+              <PropertyRef Name="MSSV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__HOADON__MaHopDon__18EBB532">
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -178,7 +201,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MSSV__10566F31">
+        <Association Name="FK__HOADON__MSSV__17F790F9">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -190,7 +213,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOPDONG__MaPHG__787EE5A0">
+        <Association Name="FK__HOPDONG__MaPHG__797309D9">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -202,7 +225,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOPDONG__MSSV__778AC167">
+        <Association Name="FK__HOPDONG__MSSV__787EE5A0">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -214,7 +237,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__LUUTRU__MaPHG__7F2BE32F">
+        <Association Name="FK__LUUTRU__MaPHG__00200768">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="LUUTRU" Type="Self.LUUTRU" Multiplicity="*" />
           <ReferentialConstraint>
@@ -226,7 +249,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__LUUTRU__MSSV__7E37BEF6">
+        <Association Name="FK__LUUTRU__MSSV__7F2BE32F">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="LUUTRU" Type="Self.LUUTRU" Multiplicity="*" />
           <ReferentialConstraint>
@@ -286,7 +309,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MaPHG__2180FB33">
+        <Association Name="FK__SUCO__MaPHG__29221CFB">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
           <ReferentialConstraint>
@@ -298,7 +321,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MSSV__208CD6FA">
+        <Association Name="FK__SUCO__MSSV__282DF8C2">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
           <ReferentialConstraint>
@@ -310,7 +333,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__TAMVANG__MSSV__04E4BC85">
+        <Association Name="FK__TAMVANG__MSSV__05D8E0BE">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="TAMVANG" Type="Self.TAMVANG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -322,7 +345,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__THANHTOAN__MaHoa__17F790F9">
+        <Association Name="FK__THANHTOAN__MaHoa__1F98B2C1">
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="1" />
           <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -334,7 +357,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__THANHTOAN__MSSV__17036CC0">
+        <Association Name="FK__THANHTOAN__MSSV__1EA48E88">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -346,9 +369,60 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="sp_BaoCaoTongHop" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Nam" Type="int" Mode="In" />
+          <Parameter Name="Thang" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_DangKyKTX" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MSSV" Type="varchar" Mode="In" />
+          <Parameter Name="MaLoaiUT" Type="varchar" Mode="In" />
+          <Parameter Name="MinhChung" Type="nvarchar" Mode="In" />
+          <Parameter Name="MaDK_OUT" Type="varchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_DuyetTamVang" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaDonTV" Type="varchar" Mode="In" />
+          <Parameter Name="KetQua" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_KiemTraVaCapNhatQuaHan" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_PhanPhongChoSV" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MSSV" Type="varchar" Mode="In" />
+          <Parameter Name="KetQua_OUT" Type="varchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_SinhHoaDonThang" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Thang" Type="int" Mode="In" />
+          <Parameter Name="Nam" Type="int" Mode="In" />
+          <Parameter Name="MucPhiPhong" Type="decimal" Mode="In" />
+          <Parameter Name="DonGiaDien" Type="decimal" Mode="In" />
+          <Parameter Name="DonGiaNuoc" Type="decimal" Mode="In" />
+          <Parameter Name="NgayHH" Type="date" Mode="In" />
+        </Function>
+        <Function Name="sp_TaoHopDong" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MSSV" Type="varchar" Mode="In" />
+          <Parameter Name="NgayBD" Type="date" Mode="In" />
+          <Parameter Name="NgayKT" Type="date" Mode="In" />
+          <Parameter Name="MucPhi" Type="decimal" Mode="In" />
+          <Parameter Name="DieuKhoan" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="MaHD_OUT" Type="varchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_ThanhToanHoaDon" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MSSV" Type="varchar" Mode="In" />
+          <Parameter Name="MaHD" Type="varchar" Mode="In" />
+          <Parameter Name="SoTien" Type="decimal" Mode="In" />
+          <Parameter Name="MaTT_OUT" Type="varchar" Mode="InOut" />
+        </Function>
+        <Function Name="sp_XetDuyetDonDangKy" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaDK" Type="varchar" Mode="In" />
+          <Parameter Name="KetQua" Type="varchar" Mode="In" />
+          <Parameter Name="LyDoTuChoi" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_XuLyTraPhong" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MSSV" Type="varchar" Mode="In" />
+          <Parameter Name="KetQua" Type="varchar" Mode="In" />
+        </Function>
         <EntityContainer Name="DMIS_databaseModelStoreContainer">
           <EntitySet Name="DOITUONGUUTIEN" EntityType="Self.DOITUONGUUTIEN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DONDANGKY" EntityType="Self.DONDANGKY" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DONTRAPHONG" EntityType="Self.DONTRAPHONG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HOADON" EntityType="Self.HOADON" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HOPDONG" EntityType="Self.HOPDONG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="KHUVUC" EntityType="Self.KHUVUC" Schema="dbo" store:Type="Tables" />
@@ -363,27 +437,31 @@
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="DONDANGKY" EntitySet="DONDANGKY" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MaHopDon__114A936A" Association="Self.FK__HOADON__MaHopDon__114A936A">
+          <AssociationSet Name="FK__DONTRAPHON__MSSV__0C85DE4D" Association="Self.FK__DONTRAPHON__MSSV__0C85DE4D">
+            <End Role="SINHVIEN" EntitySet="SINHVIEN" />
+            <End Role="DONTRAPHONG" EntitySet="DONTRAPHONG" />
+          </AssociationSet>
+          <AssociationSet Name="FK__HOADON__MaHopDon__18EBB532" Association="Self.FK__HOADON__MaHopDon__18EBB532">
             <End Role="HOPDONG" EntitySet="HOPDONG" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MSSV__10566F31" Association="Self.FK__HOADON__MSSV__10566F31">
+          <AssociationSet Name="FK__HOADON__MSSV__17F790F9" Association="Self.FK__HOADON__MSSV__17F790F9">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOPDONG__MaPHG__787EE5A0" Association="Self.FK__HOPDONG__MaPHG__787EE5A0">
+          <AssociationSet Name="FK__HOPDONG__MaPHG__797309D9" Association="Self.FK__HOPDONG__MaPHG__797309D9">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="HOPDONG" EntitySet="HOPDONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOPDONG__MSSV__778AC167" Association="Self.FK__HOPDONG__MSSV__778AC167">
+          <AssociationSet Name="FK__HOPDONG__MSSV__787EE5A0" Association="Self.FK__HOPDONG__MSSV__787EE5A0">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="HOPDONG" EntitySet="HOPDONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__LUUTRU__MaPHG__7F2BE32F" Association="Self.FK__LUUTRU__MaPHG__7F2BE32F">
+          <AssociationSet Name="FK__LUUTRU__MaPHG__00200768" Association="Self.FK__LUUTRU__MaPHG__00200768">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="LUUTRU" EntitySet="LUUTRU" />
           </AssociationSet>
-          <AssociationSet Name="FK__LUUTRU__MSSV__7E37BEF6" Association="Self.FK__LUUTRU__MSSV__7E37BEF6">
+          <AssociationSet Name="FK__LUUTRU__MSSV__7F2BE32F" Association="Self.FK__LUUTRU__MSSV__7F2BE32F">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="LUUTRU" EntitySet="LUUTRU" />
           </AssociationSet>
@@ -403,23 +481,23 @@
             <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MaPHG__2180FB33" Association="Self.FK__SUCO__MaPHG__2180FB33">
+          <AssociationSet Name="FK__SUCO__MaPHG__29221CFB" Association="Self.FK__SUCO__MaPHG__29221CFB">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="SUCO" EntitySet="SUCO" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MSSV__208CD6FA" Association="Self.FK__SUCO__MSSV__208CD6FA">
+          <AssociationSet Name="FK__SUCO__MSSV__282DF8C2" Association="Self.FK__SUCO__MSSV__282DF8C2">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="SUCO" EntitySet="SUCO" />
           </AssociationSet>
-          <AssociationSet Name="FK__TAMVANG__MSSV__04E4BC85" Association="Self.FK__TAMVANG__MSSV__04E4BC85">
+          <AssociationSet Name="FK__TAMVANG__MSSV__05D8E0BE" Association="Self.FK__TAMVANG__MSSV__05D8E0BE">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="TAMVANG" EntitySet="TAMVANG" />
           </AssociationSet>
-          <AssociationSet Name="FK__THANHTOAN__MaHoa__17F790F9" Association="Self.FK__THANHTOAN__MaHoa__17F790F9">
+          <AssociationSet Name="FK__THANHTOAN__MaHoa__1F98B2C1" Association="Self.FK__THANHTOAN__MaHoa__1F98B2C1">
             <End Role="HOADON" EntitySet="HOADON" />
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
-          <AssociationSet Name="FK__THANHTOAN__MSSV__17036CC0" Association="Self.FK__THANHTOAN__MSSV__17036CC0">
+          <AssociationSet Name="FK__THANHTOAN__MSSV__1EA48E88" Association="Self.FK__THANHTOAN__MSSV__1EA48E88">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
@@ -556,6 +634,7 @@
           <NavigationProperty Name="TAMVANGs" Relationship="Self.FK__TAMVANG__MSSV__02FC7413" FromRole="SINHVIEN" ToRole="TAMVANG" />
           <NavigationProperty Name="THANHTOANs" Relationship="Self.FK__THANHTOAN__MSSV__151B244E" FromRole="SINHVIEN" ToRole="THANHTOAN" />
           <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="DONTRAPHONGs" Relationship="DMIS_databaseModel.FK__DONTRAPHON__MSSV__0B91BA14" FromRole="SINHVIEN" ToRole="DONTRAPHONG" />
         </EntityType>
         <EntityType Name="SUCO">
           <Key>
@@ -878,7 +957,170 @@
             <End Role="SINHVIEN" EntitySet="SINHVIENs" />
             <End Role="THANHTOAN" EntitySet="THANHTOANs" />
           </AssociationSet>
+          <EntitySet Name="DONTRAPHONGs" EntityType="DMIS_databaseModel.DONTRAPHONG" />
+          <AssociationSet Name="FK__DONTRAPHON__MSSV__0B91BA14" Association="DMIS_databaseModel.FK__DONTRAPHON__MSSV__0B91BA14">
+            <End Role="SINHVIEN" EntitySet="SINHVIENs" />
+            <End Role="DONTRAPHONG" EntitySet="DONTRAPHONGs" />
+          </AssociationSet>
+          <FunctionImport Name="sp_BaoCaoTongHop" ReturnType="Collection(DMIS_databaseModel.sp_BaoCaoTongHop_Result)">
+            <Parameter Name="Nam" Mode="In" Type="Int32" />
+            <Parameter Name="Thang" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DangKyKTX">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="MaLoaiUT" Mode="In" Type="String" />
+            <Parameter Name="MinhChung" Mode="In" Type="String" />
+            <Parameter Name="MaDK_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DuyetTamVang">
+            <Parameter Name="MaDonTV" Mode="In" Type="String" />
+            <Parameter Name="KetQua" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_KiemTraVaCapNhatQuaHan" ReturnType="Collection(DMIS_databaseModel.sp_KiemTraVaCapNhatQuaHan_Result)" />
+          <FunctionImport Name="sp_PhanPhongChoSV">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="KetQua_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_SinhHoaDonThang">
+            <Parameter Name="Thang" Mode="In" Type="Int32" />
+            <Parameter Name="Nam" Mode="In" Type="Int32" />
+            <Parameter Name="MucPhiPhong" Mode="In" Type="Decimal" />
+            <Parameter Name="DonGiaDien" Mode="In" Type="Decimal" />
+            <Parameter Name="DonGiaNuoc" Mode="In" Type="Decimal" />
+            <Parameter Name="NgayHH" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="sp_TaoHopDong">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="NgayBD" Mode="In" Type="DateTime" />
+            <Parameter Name="NgayKT" Mode="In" Type="DateTime" />
+            <Parameter Name="MucPhi" Mode="In" Type="Decimal" />
+            <Parameter Name="DieuKhoan" Mode="In" Type="String" />
+            <Parameter Name="MaHD_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ThanhToanHoaDon">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="MaHD" Mode="In" Type="String" />
+            <Parameter Name="SoTien" Mode="In" Type="Decimal" />
+            <Parameter Name="MaTT_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_XetDuyetDonDangKy">
+            <Parameter Name="MaDK" Mode="In" Type="String" />
+            <Parameter Name="KetQua" Mode="In" Type="String" />
+            <Parameter Name="LyDoTuChoi" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_XuLyTraPhong">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="KetQua" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_BaoCaoTongHop1" ReturnType="Collection(DMIS_databaseModel.sp_BaoCaoTongHop1_Result)">
+            <Parameter Name="Nam" Mode="In" Type="Int32" />
+            <Parameter Name="Thang" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DangKyKTX1">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="MaLoaiUT" Mode="In" Type="String" />
+            <Parameter Name="MinhChung" Mode="In" Type="String" />
+            <Parameter Name="MaDK_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DuyetTamVang1">
+            <Parameter Name="MaDonTV" Mode="In" Type="String" />
+            <Parameter Name="KetQua" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_KiemTraVaCapNhatQuaHan1" ReturnType="Collection(DMIS_databaseModel.sp_KiemTraVaCapNhatQuaHan1_Result)" />
+          <FunctionImport Name="sp_PhanPhongChoSV1">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="KetQua_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_SinhHoaDonThang1">
+            <Parameter Name="Thang" Mode="In" Type="Int32" />
+            <Parameter Name="Nam" Mode="In" Type="Int32" />
+            <Parameter Name="MucPhiPhong" Mode="In" Type="Decimal" />
+            <Parameter Name="DonGiaDien" Mode="In" Type="Decimal" />
+            <Parameter Name="DonGiaNuoc" Mode="In" Type="Decimal" />
+            <Parameter Name="NgayHH" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="sp_TaoHopDong1">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="NgayBD" Mode="In" Type="DateTime" />
+            <Parameter Name="NgayKT" Mode="In" Type="DateTime" />
+            <Parameter Name="MucPhi" Mode="In" Type="Decimal" />
+            <Parameter Name="DieuKhoan" Mode="In" Type="String" />
+            <Parameter Name="MaHD_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ThanhToanHoaDon1">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="MaHD" Mode="In" Type="String" />
+            <Parameter Name="SoTien" Mode="In" Type="Decimal" />
+            <Parameter Name="MaTT_OUT" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_XetDuyetDonDangKy1">
+            <Parameter Name="MaDK" Mode="In" Type="String" />
+            <Parameter Name="KetQua" Mode="In" Type="String" />
+            <Parameter Name="LyDoTuChoi" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_XuLyTraPhong1">
+            <Parameter Name="MSSV" Mode="In" Type="String" />
+            <Parameter Name="KetQua" Mode="In" Type="String" />
+          </FunctionImport>
         </EntityContainer>
+        <EntityType Name="DONTRAPHONG">
+          <Key>
+            <PropertyRef Name="MaTraPHG" />
+          </Key>
+          <Property Name="MaTraPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MSSV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayTraPHG" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DieuKienHpD" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="KQTraPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="SINHVIEN" Relationship="DMIS_databaseModel.FK__DONTRAPHON__MSSV__0B91BA14" FromRole="DONTRAPHONG" ToRole="SINHVIEN" />
+        </EntityType>
+        <Association Name="FK__DONTRAPHON__MSSV__0B91BA14">
+          <End Type="DMIS_databaseModel.SINHVIEN" Role="SINHVIEN" Multiplicity="1" />
+          <End Type="DMIS_databaseModel.DONTRAPHONG" Role="DONTRAPHONG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SINHVIEN">
+              <PropertyRef Name="MSSV" />
+            </Principal>
+            <Dependent Role="DONTRAPHONG">
+              <PropertyRef Name="MSSV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="sp_BaoCaoTongHop_Result">
+          <Property Type="Int32" Name="TongSVDangO" Nullable="true" />
+          <Property Type="Int32" Name="SoPhongConTrong" Nullable="true" />
+          <Property Type="Int32" Name="SoPhongDay" Nullable="true" />
+          <Property Type="Int32" Name="SuCoChuaXuLy" Nullable="true" />
+          <Property Type="Int32" Name="HoaDonQuaHan" Nullable="true" />
+          <Property Type="Decimal" Name="DoanhThuKyNay" Nullable="true" Precision="38" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="sp_KiemTraVaCapNhatQuaHan_Result">
+          <Property Type="String" Name="MSSV" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="HoTen" Nullable="false" MaxLength="101" />
+          <Property Type="String" Name="EmailEdu" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="MaPHG" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="SoHoaDonQuaHan" Nullable="true" />
+          <Property Type="Decimal" Name="TongTienNo" Nullable="true" Precision="38" Scale="2" />
+          <Property Type="Int32" Name="SoNgayQuaHanMax" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_BaoCaoTongHop1_Result">
+          <Property Type="Int32" Name="TongSVDangO" Nullable="true" />
+          <Property Type="Int32" Name="SoPhongConTrong" Nullable="true" />
+          <Property Type="Int32" Name="SoPhongDay" Nullable="true" />
+          <Property Type="Int32" Name="SuCoChuaXuLy" Nullable="true" />
+          <Property Type="Int32" Name="HoaDonQuaHan" Nullable="true" />
+          <Property Type="Decimal" Name="DoanhThuKyNay" Nullable="true" Precision="38" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="sp_KiemTraVaCapNhatQuaHan1_Result">
+          <Property Type="String" Name="MSSV" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="HoTen" Nullable="false" MaxLength="101" />
+          <Property Type="String" Name="EmailEdu" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="MaPHG" Nullable="true" MaxLength="20" />
+          <Property Type="Int32" Name="SoHoaDonQuaHan" Nullable="true" />
+          <Property Type="Decimal" Name="TongTienNo" Nullable="true" Precision="38" Scale="2" />
+          <Property Type="Int32" Name="SoNgayQuaHanMax" Nullable="true" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1046,7 +1288,52 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-        </EntityContainerMapping>
+          <EntitySetMapping Name="DONTRAPHONGs">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.DONTRAPHONG">
+              <MappingFragment StoreEntitySet="DONTRAPHONG">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="KQTraPHG" ColumnName="KQTraPHG" />
+                <ScalarProperty Name="DieuKienHpD" ColumnName="DieuKienHpD" />
+                <ScalarProperty Name="NgayTraPHG" ColumnName="NgayTraPHG" />
+                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
+                <ScalarProperty Name="MaTraPHG" ColumnName="MaTraPHG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_BaoCaoTongHop1" FunctionName="DMIS_databaseModel.Store.sp_BaoCaoTongHop">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMIS_databaseModel.sp_BaoCaoTongHop1_Result">
+                <ScalarProperty Name="TongSVDangO" ColumnName="TongSVDangO" />
+                <ScalarProperty Name="SoPhongConTrong" ColumnName="SoPhongConTrong" />
+                <ScalarProperty Name="SoPhongDay" ColumnName="SoPhongDay" />
+                <ScalarProperty Name="SuCoChuaXuLy" ColumnName="SuCoChuaXuLy" />
+                <ScalarProperty Name="HoaDonQuaHan" ColumnName="HoaDonQuaHan" />
+                <ScalarProperty Name="DoanhThuKyNay" ColumnName="DoanhThuKyNay" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_DangKyKTX1" FunctionName="DMIS_databaseModel.Store.sp_DangKyKTX" />
+          <FunctionImportMapping FunctionImportName="sp_DuyetTamVang1" FunctionName="DMIS_databaseModel.Store.sp_DuyetTamVang" />
+          <FunctionImportMapping FunctionImportName="sp_KiemTraVaCapNhatQuaHan1" FunctionName="DMIS_databaseModel.Store.sp_KiemTraVaCapNhatQuaHan">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DMIS_databaseModel.sp_KiemTraVaCapNhatQuaHan1_Result">
+                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="EmailEdu" ColumnName="EmailEdu" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="SoHoaDonQuaHan" ColumnName="SoHoaDonQuaHan" />
+                <ScalarProperty Name="TongTienNo" ColumnName="TongTienNo" />
+                <ScalarProperty Name="SoNgayQuaHanMax" ColumnName="SoNgayQuaHanMax" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_PhanPhongChoSV1" FunctionName="DMIS_databaseModel.Store.sp_PhanPhongChoSV" />
+          <FunctionImportMapping FunctionImportName="sp_SinhHoaDonThang1" FunctionName="DMIS_databaseModel.Store.sp_SinhHoaDonThang" />
+          <FunctionImportMapping FunctionImportName="sp_TaoHopDong1" FunctionName="DMIS_databaseModel.Store.sp_TaoHopDong" />
+          <FunctionImportMapping FunctionImportName="sp_ThanhToanHoaDon1" FunctionName="DMIS_databaseModel.Store.sp_ThanhToanHoaDon" />
+          <FunctionImportMapping FunctionImportName="sp_XetDuyetDonDangKy1" FunctionName="DMIS_databaseModel.Store.sp_XetDuyetDonDangKy" />
+          <FunctionImportMapping FunctionImportName="sp_XuLyTraPhong1" FunctionName="DMIS_databaseModel.Store.sp_XuLyTraPhong" />
+          </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
   </edmx:Runtime>

@@ -1,5 +1,5 @@
 /* ============================================================
-   DMIS DATABASE v3.0 — 10_TRANSACTIONS.sql
+   DMIS DATABASE v3.0 — 08_TRANSACTIONS.sql
    Hệ Thống Quản Lý Ký Túc Xá — Trường ĐH Mở TP.HCM
 
    MỤC ĐÍCH: Minh họa và kiểm thử các giao dịch (Transaction)
@@ -20,7 +20,7 @@
 USE DMIS_database;
 GO
 
-PRINT '=== DMIS TRANSACTIONS — Chạy từng SCENARIO riêng trong SSMS ===';
+PRINT N'=== DMIS TRANSACTIONS — Chạy từng SCENARIO riêng trong SSMS ===';
 GO
 
 /* ============================================================

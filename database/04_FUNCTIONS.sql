@@ -1,5 +1,5 @@
 /* ============================================================
-   DMIS DATABASE v3.0 — 06_FUNCTIONS.sql
+   DMIS DATABASE v3.0 — 04_FUNCTIONS.sql
    Hệ Thống Quản Lý Ký Túc Xá — Trường ĐH Mở TP.HCM
 
    MỤC ĐÍCH: Định nghĩa các hàm (User-Defined Functions) phục vụ
@@ -20,7 +20,17 @@
 
 USE DMIS_database;
 GO
-
+DROP FUNCTION IF EXISTS dbo.fn_TinhDiemUuTien;
+DROP FUNCTION IF EXISTS dbo.fn_KiemTraEmailHopLe;
+DROP FUNCTION IF EXISTS dbo.fn_DemSVTrongPhong;
+DROP FUNCTION IF EXISTS dbo.fn_PhongConCho;
+DROP FUNCTION IF EXISTS dbo.fn_GetPhongPhuHopChoSV;
+DROP FUNCTION IF EXISTS dbo.fn_TinhTienDien;
+DROP FUNCTION IF EXISTS dbo.fn_TinhTienNuoc;
+DROP FUNCTION IF EXISTS dbo.fn_KiemTraHopDongHoatDong;
+DROP FUNCTION IF EXISTS dbo.fn_GetMaHoaDonMoi;
+DROP FUNCTION IF EXISTS dbo.fn_GetTongNoHoaDon;
+GO
 /* ============================================================
    FUNCTION 1: fn_TinhDiemUuTien
    Input : @MaLoaiUT VARCHAR(20)
@@ -245,7 +255,6 @@ BEGIN
 END;
 GO
 
--- Test: SELECT dbo.fn_KiemTraHopDongHoatDong('2151060001'); -- 1
 
 
 /* ============================================================
@@ -276,8 +285,6 @@ BEGIN
 END;
 GO
 
--- Test: SELECT dbo.fn_GetMaHoaDonMoi('2151060001', 5, 2026);
--- Result: HD2605_2151060001
 
 
 /* ============================================================
@@ -320,5 +327,5 @@ WHERE ROUTINE_CATALOG = 'DMIS_database'
 ORDER BY ROUTINE_NAME;
 GO
 
-PRINT 'FILE 06_FUNCTIONS.sql — Tạo 10 Function hoàn tất.';
+PRINT 'FILE 04_FUNCTIONS.sql — Tạo 10 Function hoàn tất.';
 GO

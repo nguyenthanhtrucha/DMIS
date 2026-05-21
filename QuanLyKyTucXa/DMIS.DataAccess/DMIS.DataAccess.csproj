@@ -75,6 +75,9 @@
     <Compile Include="DONDANGKY.cs">
       <DependentUpon>DMISModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="DONTRAPHONG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="HOADON.cs">
       <DependentUpon>DMISModel.tt</DependentUpon>
     </Compile>
@@ -92,6 +95,18 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SINHVIEN.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_BaoCaoTongHop1_Result.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_BaoCaoTongHop_Result.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_KiemTraVaCapNhatQuaHan1_Result.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_KiemTraVaCapNhatQuaHan_Result.cs">
       <DependentUpon>DMISModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SUCO.cs">

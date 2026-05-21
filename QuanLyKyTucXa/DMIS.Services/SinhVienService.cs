@@ -52,7 +52,13 @@ namespace DMIS.Services
                     .ToList();
             }
         }
-
+        public object LayDanhSachDoiTuongUuTien()
+        {
+            using (var db = new DMIS_dbEntities())
+            {
+                return db.DOITUONGUUTIENs.OrderByDescending(x => x.DiemUT).ToList();
+            }
+        }
         public object TimSinhVien(string key)
         {
             using (var db = new DMIS_dbEntities())
@@ -60,8 +66,7 @@ namespace DMIS.Services
                 return db.SINHVIENs
                     .Where(sv =>
                         sv.MSSV.Contains(key) ||
-                        sv.HoLot.Contains(key) ||
-                        sv.Ten.Contains(key) ||
+                        sv.Ten.Equals(key) ||
                         sv.MaPHG.Contains(key))
                     .Select(sv => new
                     {
@@ -258,6 +263,8 @@ namespace DMIS.Services
 
                 db.SaveChanges();
             }
+                      
+
         }
     }
 }

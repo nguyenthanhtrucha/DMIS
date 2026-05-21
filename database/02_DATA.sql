@@ -22819,4 +22819,67 @@ DATEFROMPARTS(
 );
 SET NOCOUNT OFF;
 GO
-SELECT 'INSERT dữ liệu mẫu DMIS hoàn tất!' AS KetQua;
+
+
+/* =============================================================
+   DONTRAPHONG — Dữ liệu mẫu đơn trả phòng
+   Phù hợp với DanhSachSinhVien.xlsx
+============================================================= */
+
+DELETE FROM DONTRAPHONG;
+GO
+
+INSERT INTO DONTRAPHONG
+(MaTraPHG, MSSV, NgayTraPHG, DieuKienHpD, KQTraPHG, CreatedAt)
+VALUES
+('TP260001', '2151010261', '2026-05-01', N'Sinh viên xin trả phòng do chuyển nơi ở.', 'PENDING', GETDATE()),
+('TP260002', '2151010739', '2026-05-02', N'Sinh viên xin trả phòng cuối học kỳ.', 'PENDING', GETDATE()),
+('TP260003', '2151011742', '2026-05-03', N'Sinh viên muốn kết thúc lưu trú trước hạn.', 'PENDING', GETDATE()),
+('TP260004', '2151014763', '2026-05-04', N'Sinh viên đang tạm vắng và xin trả phòng.', 'PENDING', GETDATE()),
+('TP260005', '2151015538', '2026-05-05', N'Sinh viên tạm vắng dài hạn nên xin trả phòng.', 'PENDING', GETDATE()),
+
+('TP260006', '2151024751', '2026-05-06', N'Sinh viên đã rời ký túc xá, xác nhận hoàn tất trả phòng.', 'APPROVED', GETDATE()),
+('TP260007', '2151028352', '2026-05-07', N'Hợp đồng đã hết hạn, sinh viên trả phòng.', 'APPROVED', GETDATE()),
+('TP260008', '2151030002', '2026-05-08', N'Hợp đồng đã chấm dứt, sinh viên trả phòng.', 'APPROVED', GETDATE()),
+('TP260009', '2151039379', '2026-05-09', N'Sinh viên đã hoàn tất thủ tục rời phòng.', 'APPROVED', GETDATE()),
+('TP260010', '2152036106', '2026-05-10', N'Sinh viên đã trả phòng theo quy định.', 'APPROVED', GETDATE()),
+
+('TP260011', '2151015711', '2026-05-11', N'Sinh viên chưa hoàn tất nghĩa vụ tài chính.', 'REJECTED', GETDATE()),
+('TP260012', '2151016566', '2026-05-12', N'Sinh viên chưa bàn giao tài sản phòng.', 'REJECTED', GETDATE()),
+('TP260013', '2151016801', '2026-05-13', N'Đơn trả phòng chưa đủ thông tin xác nhận.', 'REJECTED', GETDATE()),
+('TP260014', '2151018057', '2026-05-14', N'Sinh viên còn hợp đồng đang hiệu lực.', 'REJECTED', GETDATE()),
+('TP260015', '2151018306', '2026-05-15', N'Sinh viên chưa được ban quản lý xác nhận trả phòng.', 'REJECTED', GETDATE());
+GO
+
+SELECT N'INSERT dữ liệu mẫu DMIS hoàn tất!' AS KetQua;
+
+/* =============================================================
+   DONTRAPHONG — Dữ liệu mẫu đơn trả phòng
+   Phù hợp với DanhSachSinhVien.xlsx
+============================================================= */
+
+DELETE FROM DONTRAPHONG;
+GO
+
+
+INSERT INTO DONTRAPHONG
+(MaTraPHG, MSSV, NgayTraPHG, DieuKienHpD, KQTraPHG, CreatedAt)
+VALUES
+('TP260001', '2151010261', '2026-05-01', N'Sinh viên xin trả phòng do chuyển nơi ở.', 'PENDING', GETDATE()),
+('TP260002', '2151010739', '2026-05-02', N'Sinh viên xin trả phòng cuối học kỳ.', 'PENDING', GETDATE()),
+('TP260003', '2151011742', '2026-05-03', N'Sinh viên muốn kết thúc lưu trú trước hạn.', 'PENDING', GETDATE()),
+('TP260004', '2151014763', '2026-05-04', N'Sinh viên đang tạm vắng và xin trả phòng.', 'PENDING', GETDATE()),
+('TP260005', '2151015538', '2026-05-05', N'Sinh viên tạm vắng dài hạn nên xin trả phòng.', 'PENDING', GETDATE()),
+
+('TP260006', '2151024751', '2026-05-06', N'Sinh viên đã rời ký túc xá, xác nhận hoàn tất trả phòng.', 'APPROVED', GETDATE()),
+('TP260007', '2151028352', '2026-05-07', N'Hợp đồng đã hết hạn, sinh viên trả phòng.', 'APPROVED', GETDATE()),
+('TP260008', '2151030002', '2026-05-08', N'Hợp đồng đã chấm dứt, sinh viên trả phòng.', 'APPROVED', GETDATE()),
+('TP260009', '2151039379', '2026-05-09', N'Sinh viên đã hoàn tất thủ tục rời phòng.', 'APPROVED', GETDATE()),
+('TP260010', '2152036106', '2026-05-10', N'Sinh viên đã trả phòng theo quy định.', 'APPROVED', GETDATE()),
+
+('TP260011', '2151015711', '2026-05-11', N'Sinh viên chưa hoàn tất nghĩa vụ tài chính.', 'REJECTED', GETDATE()),
+('TP260012', '2151016566', '2026-05-12', N'Sinh viên chưa bàn giao tài sản phòng.', 'REJECTED', GETDATE()),
+('TP260013', '2151016801', '2026-05-13', N'Đơn trả phòng chưa đủ thông tin xác nhận.', 'REJECTED', GETDATE()),
+('TP260014', '2151018057', '2026-05-14', N'Sinh viên còn hợp đồng đang hiệu lực.', 'REJECTED', GETDATE()),
+('TP260015', '2151018306', '2026-05-15', N'Sinh viên chưa được ban quản lý xác nhận trả phòng.', 'REJECTED', GETDATE());
+GO

@@ -12,6 +12,8 @@ namespace DMIS.DataAccess
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Entity.Core.Objects;
+    using System.Linq;
     
     public partial class DMIS_dbEntities : DbContext
     {
@@ -37,5 +39,322 @@ namespace DMIS.DataAccess
         public virtual DbSet<TAIKHOAN> TAIKHOANs { get; set; }
         public virtual DbSet<TAMVANG> TAMVANGs { get; set; }
         public virtual DbSet<THANHTOAN> THANHTOANs { get; set; }
+        public virtual DbSet<DONTRAPHONG> DONTRAPHONGs { get; set; }
+    
+        public virtual ObjectResult<sp_BaoCaoTongHop_Result> sp_BaoCaoTongHop(Nullable<int> nam, Nullable<int> thang)
+        {
+            var namParameter = nam.HasValue ?
+                new ObjectParameter("Nam", nam) :
+                new ObjectParameter("Nam", typeof(int));
+    
+            var thangParameter = thang.HasValue ?
+                new ObjectParameter("Thang", thang) :
+                new ObjectParameter("Thang", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_BaoCaoTongHop_Result>("sp_BaoCaoTongHop", namParameter, thangParameter);
+        }
+    
+        public virtual int sp_DangKyKTX(string mSSV, string maLoaiUT, string minhChung, ObjectParameter maDK_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var maLoaiUTParameter = maLoaiUT != null ?
+                new ObjectParameter("MaLoaiUT", maLoaiUT) :
+                new ObjectParameter("MaLoaiUT", typeof(string));
+    
+            var minhChungParameter = minhChung != null ?
+                new ObjectParameter("MinhChung", minhChung) :
+                new ObjectParameter("MinhChung", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_DangKyKTX", mSSVParameter, maLoaiUTParameter, minhChungParameter, maDK_OUT);
+        }
+    
+        public virtual int sp_DuyetTamVang(string maDonTV, string ketQua)
+        {
+            var maDonTVParameter = maDonTV != null ?
+                new ObjectParameter("MaDonTV", maDonTV) :
+                new ObjectParameter("MaDonTV", typeof(string));
+    
+            var ketQuaParameter = ketQua != null ?
+                new ObjectParameter("KetQua", ketQua) :
+                new ObjectParameter("KetQua", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_DuyetTamVang", maDonTVParameter, ketQuaParameter);
+        }
+    
+        public virtual ObjectResult<sp_KiemTraVaCapNhatQuaHan_Result> sp_KiemTraVaCapNhatQuaHan()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_KiemTraVaCapNhatQuaHan_Result>("sp_KiemTraVaCapNhatQuaHan");
+        }
+    
+        public virtual int sp_PhanPhongChoSV(string mSSV, ObjectParameter ketQua_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_PhanPhongChoSV", mSSVParameter, ketQua_OUT);
+        }
+    
+        public virtual int sp_SinhHoaDonThang(Nullable<int> thang, Nullable<int> nam, Nullable<decimal> mucPhiPhong, Nullable<decimal> donGiaDien, Nullable<decimal> donGiaNuoc, Nullable<System.DateTime> ngayHH)
+        {
+            var thangParameter = thang.HasValue ?
+                new ObjectParameter("Thang", thang) :
+                new ObjectParameter("Thang", typeof(int));
+    
+            var namParameter = nam.HasValue ?
+                new ObjectParameter("Nam", nam) :
+                new ObjectParameter("Nam", typeof(int));
+    
+            var mucPhiPhongParameter = mucPhiPhong.HasValue ?
+                new ObjectParameter("MucPhiPhong", mucPhiPhong) :
+                new ObjectParameter("MucPhiPhong", typeof(decimal));
+    
+            var donGiaDienParameter = donGiaDien.HasValue ?
+                new ObjectParameter("DonGiaDien", donGiaDien) :
+                new ObjectParameter("DonGiaDien", typeof(decimal));
+    
+            var donGiaNuocParameter = donGiaNuoc.HasValue ?
+                new ObjectParameter("DonGiaNuoc", donGiaNuoc) :
+                new ObjectParameter("DonGiaNuoc", typeof(decimal));
+    
+            var ngayHHParameter = ngayHH.HasValue ?
+                new ObjectParameter("NgayHH", ngayHH) :
+                new ObjectParameter("NgayHH", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_SinhHoaDonThang", thangParameter, namParameter, mucPhiPhongParameter, donGiaDienParameter, donGiaNuocParameter, ngayHHParameter);
+        }
+    
+        public virtual int sp_TaoHopDong(string mSSV, Nullable<System.DateTime> ngayBD, Nullable<System.DateTime> ngayKT, Nullable<decimal> mucPhi, string dieuKhoan, ObjectParameter maHD_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var ngayBDParameter = ngayBD.HasValue ?
+                new ObjectParameter("NgayBD", ngayBD) :
+                new ObjectParameter("NgayBD", typeof(System.DateTime));
+    
+            var ngayKTParameter = ngayKT.HasValue ?
+                new ObjectParameter("NgayKT", ngayKT) :
+                new ObjectParameter("NgayKT", typeof(System.DateTime));
+    
+            var mucPhiParameter = mucPhi.HasValue ?
+                new ObjectParameter("MucPhi", mucPhi) :
+                new ObjectParameter("MucPhi", typeof(decimal));
+    
+            var dieuKhoanParameter = dieuKhoan != null ?
+                new ObjectParameter("DieuKhoan", dieuKhoan) :
+                new ObjectParameter("DieuKhoan", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_TaoHopDong", mSSVParameter, ngayBDParameter, ngayKTParameter, mucPhiParameter, dieuKhoanParameter, maHD_OUT);
+        }
+    
+        public virtual int sp_ThanhToanHoaDon(string mSSV, string maHD, Nullable<decimal> soTien, ObjectParameter maTT_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var maHDParameter = maHD != null ?
+                new ObjectParameter("MaHD", maHD) :
+                new ObjectParameter("MaHD", typeof(string));
+    
+            var soTienParameter = soTien.HasValue ?
+                new ObjectParameter("SoTien", soTien) :
+                new ObjectParameter("SoTien", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_ThanhToanHoaDon", mSSVParameter, maHDParameter, soTienParameter, maTT_OUT);
+        }
+    
+        public virtual int sp_XetDuyetDonDangKy(string maDK, string ketQua, string lyDoTuChoi)
+        {
+            var maDKParameter = maDK != null ?
+                new ObjectParameter("MaDK", maDK) :
+                new ObjectParameter("MaDK", typeof(string));
+    
+            var ketQuaParameter = ketQua != null ?
+                new ObjectParameter("KetQua", ketQua) :
+                new ObjectParameter("KetQua", typeof(string));
+    
+            var lyDoTuChoiParameter = lyDoTuChoi != null ?
+                new ObjectParameter("LyDoTuChoi", lyDoTuChoi) :
+                new ObjectParameter("LyDoTuChoi", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_XetDuyetDonDangKy", maDKParameter, ketQuaParameter, lyDoTuChoiParameter);
+        }
+    
+        public virtual int sp_XuLyTraPhong(string mSSV, string ketQua)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var ketQuaParameter = ketQua != null ?
+                new ObjectParameter("KetQua", ketQua) :
+                new ObjectParameter("KetQua", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_XuLyTraPhong", mSSVParameter, ketQuaParameter);
+        }
+    
+        public virtual ObjectResult<sp_BaoCaoTongHop1_Result> sp_BaoCaoTongHop1(Nullable<int> nam, Nullable<int> thang)
+        {
+            var namParameter = nam.HasValue ?
+                new ObjectParameter("Nam", nam) :
+                new ObjectParameter("Nam", typeof(int));
+    
+            var thangParameter = thang.HasValue ?
+                new ObjectParameter("Thang", thang) :
+                new ObjectParameter("Thang", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_BaoCaoTongHop1_Result>("sp_BaoCaoTongHop1", namParameter, thangParameter);
+        }
+    
+        public virtual int sp_DangKyKTX1(string mSSV, string maLoaiUT, string minhChung, ObjectParameter maDK_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var maLoaiUTParameter = maLoaiUT != null ?
+                new ObjectParameter("MaLoaiUT", maLoaiUT) :
+                new ObjectParameter("MaLoaiUT", typeof(string));
+    
+            var minhChungParameter = minhChung != null ?
+                new ObjectParameter("MinhChung", minhChung) :
+                new ObjectParameter("MinhChung", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_DangKyKTX1", mSSVParameter, maLoaiUTParameter, minhChungParameter, maDK_OUT);
+        }
+    
+        public virtual int sp_DuyetTamVang1(string maDonTV, string ketQua)
+        {
+            var maDonTVParameter = maDonTV != null ?
+                new ObjectParameter("MaDonTV", maDonTV) :
+                new ObjectParameter("MaDonTV", typeof(string));
+    
+            var ketQuaParameter = ketQua != null ?
+                new ObjectParameter("KetQua", ketQua) :
+                new ObjectParameter("KetQua", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_DuyetTamVang1", maDonTVParameter, ketQuaParameter);
+        }
+    
+        public virtual ObjectResult<sp_KiemTraVaCapNhatQuaHan1_Result> sp_KiemTraVaCapNhatQuaHan1()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_KiemTraVaCapNhatQuaHan1_Result>("sp_KiemTraVaCapNhatQuaHan1");
+        }
+    
+        public virtual int sp_PhanPhongChoSV1(string mSSV, ObjectParameter ketQua_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_PhanPhongChoSV1", mSSVParameter, ketQua_OUT);
+        }
+    
+        public virtual int sp_SinhHoaDonThang1(Nullable<int> thang, Nullable<int> nam, Nullable<decimal> mucPhiPhong, Nullable<decimal> donGiaDien, Nullable<decimal> donGiaNuoc, Nullable<System.DateTime> ngayHH)
+        {
+            var thangParameter = thang.HasValue ?
+                new ObjectParameter("Thang", thang) :
+                new ObjectParameter("Thang", typeof(int));
+    
+            var namParameter = nam.HasValue ?
+                new ObjectParameter("Nam", nam) :
+                new ObjectParameter("Nam", typeof(int));
+    
+            var mucPhiPhongParameter = mucPhiPhong.HasValue ?
+                new ObjectParameter("MucPhiPhong", mucPhiPhong) :
+                new ObjectParameter("MucPhiPhong", typeof(decimal));
+    
+            var donGiaDienParameter = donGiaDien.HasValue ?
+                new ObjectParameter("DonGiaDien", donGiaDien) :
+                new ObjectParameter("DonGiaDien", typeof(decimal));
+    
+            var donGiaNuocParameter = donGiaNuoc.HasValue ?
+                new ObjectParameter("DonGiaNuoc", donGiaNuoc) :
+                new ObjectParameter("DonGiaNuoc", typeof(decimal));
+    
+            var ngayHHParameter = ngayHH.HasValue ?
+                new ObjectParameter("NgayHH", ngayHH) :
+                new ObjectParameter("NgayHH", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_SinhHoaDonThang1", thangParameter, namParameter, mucPhiPhongParameter, donGiaDienParameter, donGiaNuocParameter, ngayHHParameter);
+        }
+    
+        public virtual int sp_TaoHopDong1(string mSSV, Nullable<System.DateTime> ngayBD, Nullable<System.DateTime> ngayKT, Nullable<decimal> mucPhi, string dieuKhoan, ObjectParameter maHD_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var ngayBDParameter = ngayBD.HasValue ?
+                new ObjectParameter("NgayBD", ngayBD) :
+                new ObjectParameter("NgayBD", typeof(System.DateTime));
+    
+            var ngayKTParameter = ngayKT.HasValue ?
+                new ObjectParameter("NgayKT", ngayKT) :
+                new ObjectParameter("NgayKT", typeof(System.DateTime));
+    
+            var mucPhiParameter = mucPhi.HasValue ?
+                new ObjectParameter("MucPhi", mucPhi) :
+                new ObjectParameter("MucPhi", typeof(decimal));
+    
+            var dieuKhoanParameter = dieuKhoan != null ?
+                new ObjectParameter("DieuKhoan", dieuKhoan) :
+                new ObjectParameter("DieuKhoan", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_TaoHopDong1", mSSVParameter, ngayBDParameter, ngayKTParameter, mucPhiParameter, dieuKhoanParameter, maHD_OUT);
+        }
+    
+        public virtual int sp_ThanhToanHoaDon1(string mSSV, string maHD, Nullable<decimal> soTien, ObjectParameter maTT_OUT)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var maHDParameter = maHD != null ?
+                new ObjectParameter("MaHD", maHD) :
+                new ObjectParameter("MaHD", typeof(string));
+    
+            var soTienParameter = soTien.HasValue ?
+                new ObjectParameter("SoTien", soTien) :
+                new ObjectParameter("SoTien", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_ThanhToanHoaDon1", mSSVParameter, maHDParameter, soTienParameter, maTT_OUT);
+        }
+    
+        public virtual int sp_XetDuyetDonDangKy1(string maDK, string ketQua, string lyDoTuChoi)
+        {
+            var maDKParameter = maDK != null ?
+                new ObjectParameter("MaDK", maDK) :
+                new ObjectParameter("MaDK", typeof(string));
+    
+            var ketQuaParameter = ketQua != null ?
+                new ObjectParameter("KetQua", ketQua) :
+                new ObjectParameter("KetQua", typeof(string));
+    
+            var lyDoTuChoiParameter = lyDoTuChoi != null ?
+                new ObjectParameter("LyDoTuChoi", lyDoTuChoi) :
+                new ObjectParameter("LyDoTuChoi", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_XetDuyetDonDangKy1", maDKParameter, ketQuaParameter, lyDoTuChoiParameter);
+        }
+    
+        public virtual int sp_XuLyTraPhong1(string mSSV, string ketQua)
+        {
+            var mSSVParameter = mSSV != null ?
+                new ObjectParameter("MSSV", mSSV) :
+                new ObjectParameter("MSSV", typeof(string));
+    
+            var ketQuaParameter = ketQua != null ?
+                new ObjectParameter("KetQua", ketQua) :
+                new ObjectParameter("KetQua", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_XuLyTraPhong1", mSSVParameter, ketQuaParameter);
+        }
     }
 }

@@ -1,5 +1,5 @@
 /* ============================================================
-   DMIS DATABASE v3.0 — 09_REPORT_QUERIES.sql
+   DMIS DATABASE v3.0 — 07_REPORT_QUERIES.sql
    Hệ Thống Quản Lý Ký Túc Xá — Trường ĐH Mở TP.HCM
 
    MỤC ĐÍCH: Tập hợp các câu truy vấn phục vụ báo cáo nghiệp vụ,
@@ -28,8 +28,8 @@
 USE DMIS_database;
 GO
 
-PRINT '=== DMIS REPORT QUERIES v3.0 ===';
-PRINT '=== Chạy từng block QUERY riêng lẻ trong SSMS ===';
+PRINT N'=== DMIS REPORT QUERIES v3.0 ===';
+PRINT N'=== Chạy từng block QUERY riêng lẻ trong SSMS ===';
 GO
 
 /* ============================================================

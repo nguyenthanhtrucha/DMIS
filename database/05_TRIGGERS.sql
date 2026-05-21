@@ -1,5 +1,5 @@
 /* ============================================================
-   DMIS DATABASE v3.0 — 07_TRIGGERS.sql
+   DMIS DATABASE v3.0 — 05_TRIGGERS.sql
    Hệ Thống Quản Lý Ký Túc Xá — Trường ĐH Mở TP.HCM
 
    MỤC ĐÍCH: Tự động hóa các business rule thông qua Trigger,
@@ -24,7 +24,15 @@
 
 USE DMIS_database;
 GO
-
+DROP TRIGGER IF EXISTS TR_SINHVIEN_KiemTraPhong;
+DROP TRIGGER IF EXISTS TR_PHONG_AutoCapNhatTrangThai;
+DROP TRIGGER IF EXISTS TR_THANHTOAN_CapNhatTrangThaiHD;
+DROP TRIGGER IF EXISTS TR_HOADON_KiemTraTrungThang;
+DROP TRIGGER IF EXISTS TR_DONDANGKY_KiemTraTrungDot;
+DROP TRIGGER IF EXISTS TR_SINHVIEN_AutoTaoLuuTru;
+DROP TRIGGER IF EXISTS TR_SINHVIEN_LogTraPhong;
+DROP TRIGGER IF EXISTS TR_HOPDONG_AutoExpire;
+GO
 /* ============================================================
    TR01: TR_SINHVIEN_KiemTraPhong
    Loại: INSTEAD OF INSERT, UPDATE trên SINHVIEN
@@ -300,9 +308,8 @@ GO
 
 /* ============================================================
    TR07: TR_SINHVIEN_LogTraPhong
-   Loại: AFTER UPDATE trên SINHVIEN
-   Mục đích: Khi TrangThai SV chuyển sang 'LEFT',
-   tự động đóng bản ghi LUUTRU hiện tại và trả về phòng.
+   Mục đích: Khi SV chuyển sang LEFT, tự động đóng LUUTRU hiện tại.
+   Lưu ý: Không giảm SoLuongHienTai ở đây để tránh trừ phòng 2 lần.
 ============================================================ */
 CREATE OR ALTER TRIGGER TR_SINHVIEN_LogTraPhong
 ON SINHVIEN
@@ -311,37 +318,19 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- Chỉ xử lý khi TrangThai thay đổi sang 'LEFT'
     IF NOT UPDATE(TrangThai) RETURN;
 
-    -- Đóng LUUTRU
     UPDATE lt
     SET lt.NgayRoi   = CAST(GETDATE() AS DATE),
         lt.TrangThai = 'LEFT'
     FROM LUUTRU lt
     JOIN inserted i ON lt.MSSV = i.MSSV
-    WHERE i.TrangThai  = 'LEFT'
-      AND lt.TrangThai = 'ACTIVE';
-
-    -- Giảm SoLuongHienTai của phòng tương ứng
-    UPDATE p
-    SET p.SoLuongHienTai = p.SoLuongHienTai - 1
-    FROM PHONG p
-    JOIN deleted d ON p.MaPHG = d.MaPHG
-    JOIN inserted i ON d.MSSV = i.MSSV
+    JOIN deleted  d ON i.MSSV = d.MSSV
     WHERE i.TrangThai = 'LEFT'
-      AND d.MaPHG IS NOT NULL
-      AND p.SoLuongHienTai > 0;
-
-    -- Xóa liên kết phòng khỏi SINHVIEN
-    UPDATE SINHVIEN
-    SET MaPHG = NULL
-    FROM SINHVIEN sv
-    JOIN inserted i ON sv.MSSV = i.MSSV
-    WHERE i.TrangThai = 'LEFT';
+      AND d.TrangThai <> 'LEFT'
+      AND lt.TrangThai = 'ACTIVE';
 END;
 GO
-
 
 /* ============================================================
    TR08: TR_HOPDONG_AutoExpire
@@ -383,5 +372,5 @@ WHERE t.parent_class = 1  -- Table triggers
 ORDER BY o.name, t.name;
 GO
 
-PRINT 'FILE 07_TRIGGERS.sql — Tạo 8 Trigger hoàn tất.';
+PRINT 'FILE 05_TRIGGERS.sql — Tạo 8 Trigger hoàn tất.';
 GO

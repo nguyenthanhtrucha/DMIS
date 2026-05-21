@@ -28,6 +28,7 @@ GO
 DROP TABLE IF EXISTS THANHTOAN;
 DROP TABLE IF EXISTS HOADON;
 DROP TABLE IF EXISTS TAMVANG;
+DROP TABLE IF EXISTS DONTRAPHONG;
 DROP TABLE IF EXISTS LUUTRU;
 DROP TABLE IF EXISTS SUCO;
 DROP TABLE IF EXISTS HOPDONG;
@@ -210,7 +211,8 @@ CREATE TABLE HOPDONG
 
     NgayKT DATE NOT NULL,
 
-    MucPhi DECIMAL(12,2) NOT NULL DEFAULT 0,
+    MucPhi DECIMAL(12,2) NOT NULL DEFAULT 500000
+        CHECK (MucPhi > 0),
 
     DieuKhoan NVARCHAR(MAX),
 
@@ -305,6 +307,38 @@ CREATE TABLE TAMVANG
 
 GO
 
+/* =========================================================
+   DON TRA PHONG
+========================================================= */
+
+CREATE TABLE DONTRAPHONG
+(
+    MaTraPHG VARCHAR(20) PRIMARY KEY,
+
+    MSSV VARCHAR(20) NOT NULL,
+
+    NgayTraPHG DATE NOT NULL DEFAULT GETDATE(),
+
+    DieuKienHpD NVARCHAR(500),
+
+    KQTraPHG VARCHAR(20)
+    DEFAULT 'PENDING'
+    CHECK (
+        KQTraPHG IN
+        (
+            'PENDING',
+            'APPROVED',
+            'REJECTED'
+        )
+    ),
+
+    CreatedAt DATETIME DEFAULT GETDATE(),
+
+    FOREIGN KEY (MSSV)
+        REFERENCES SINHVIEN(MSSV)
+);
+
+GO
 /* =========================================================
    HOA DON
 ========================================================= */
@@ -439,9 +473,9 @@ ALTER TABLE DONDANGKY
 ALTER COLUMN MinhChung NVARCHAR(500) NULL;
 GO
 
-
 USE DMIS_database;
 GO
 
 ALTER TABLE SINHVIEN
 ADD NgaySinh DATE;
+ GO

@@ -24,6 +24,7 @@ namespace DMIS.DataAccess
             this.SUCOes = new HashSet<SUCO>();
             this.TAMVANGs = new HashSet<TAMVANG>();
             this.THANHTOANs = new HashSet<THANHTOAN>();
+            this.DONTRAPHONGs = new HashSet<DONTRAPHONG>();
         }
     
         public string MSSV { get; set; }
@@ -59,5 +60,7 @@ namespace DMIS.DataAccess
         public virtual ICollection<TAMVANG> TAMVANGs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<THANHTOAN> THANHTOANs { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DONTRAPHONG> DONTRAPHONGs { get; set; }
     }
 }

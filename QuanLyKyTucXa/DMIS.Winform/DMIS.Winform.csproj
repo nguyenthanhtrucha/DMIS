@@ -108,6 +108,12 @@
     <Compile Include="Forms\FrmAdminDashBoard.Designer.cs">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmADQuanLyHopDong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyHopDong.Designer.cs">
+      <DependentUpon>FrmADQuanLyHopDong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmADQuanLyPhong.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -119,6 +125,12 @@
     </Compile>
     <Compile Include="Forms\FrmADQuanLySinhVien.Designer.cs">
       <DependentUpon>FrmADQuanLySinhVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmADTaoHopDong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADTaoHopDong.Designer.cs">
+      <DependentUpon>FrmADTaoHopDong.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmDangKy.cs">
       <SubType>Form</SubType>
@@ -145,11 +157,17 @@
     <EmbeddedResource Include="Forms\FrmAdminDashBoard.resx">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADQuanLyHopDong.resx">
+      <DependentUpon>FrmADQuanLyHopDong.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmADQuanLyPhong.resx">
       <DependentUpon>FrmADQuanLyPhong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmADQuanLySinhVien.resx">
       <DependentUpon>FrmADQuanLySinhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADTaoHopDong.resx">
+      <DependentUpon>FrmADTaoHopDong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmDangKy.resx">
       <DependentUpon>FrmDangKy.cs</DependentUpon>

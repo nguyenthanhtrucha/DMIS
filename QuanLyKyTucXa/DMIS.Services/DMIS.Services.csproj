@@ -53,6 +53,7 @@
   <ItemGroup>
     <Compile Include="AuthService.cs" />
     <Compile Include="DangKyService.cs" />
+    <Compile Include="HopDongService.cs" />
     <Compile Include="PhongService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SinhVienService.cs" />

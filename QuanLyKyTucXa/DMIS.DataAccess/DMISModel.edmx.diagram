@@ -33,6 +33,8 @@
         <AssociationConnector Association="DMIS_databaseModel.FK__SUCO__MSSV__1EA48E88" ManuallyRouted="false" />
         <AssociationConnector Association="DMIS_databaseModel.FK__TAMVANG__MSSV__02FC7413" ManuallyRouted="false" />
         <AssociationConnector Association="DMIS_databaseModel.FK__THANHTOAN__MSSV__151B244E" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.DONTRAPHONG" Width="1.5" PointX="10.875" PointY="6.75" />
+        <AssociationConnector Association="DMIS_databaseModel.FK__DONTRAPHON__MSSV__0B91BA14" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

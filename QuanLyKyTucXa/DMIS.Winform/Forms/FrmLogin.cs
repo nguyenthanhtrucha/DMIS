@@ -77,13 +77,8 @@ namespace DMIS.Winform
             }
 
             SessionHelper.CurrentUser = user;
-
-            using (var db = new DMIS_dbEntities())
-            {
-                SessionHelper.CurrentSV = db.SINHVIENs
-                    .FirstOrDefault(x => x.MaTK == user.MaTK);
-            }
-
+            SessionHelper.CurrentSV = null;
+                    
             if (user.VaiTro == "ADMIN")
             {
                 OpenAdmin();

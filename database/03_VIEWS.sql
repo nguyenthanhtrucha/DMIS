@@ -1,5 +1,5 @@
 /* ============================================================
-   DMIS DATABASE v3.0 — 05_VIEWS.sql
+   DMIS DATABASE v3.0 — 03_VIEWS.sql
    Hệ Thống Quản Lý Ký Túc Xá — Trường ĐH Mở TP.HCM
    
    MỤC ĐÍCH: Tạo các VIEW phục vụ truy vấn thường xuyên,
@@ -22,7 +22,19 @@
 
 USE DMIS_database;
 GO
-
+DROP VIEW IF EXISTS VW_BIEU_DO_DOANH_THU_QUY;
+DROP VIEW IF EXISTS VW_DOANH_THU_THANG;
+DROP VIEW IF EXISTS VW_DONDANGKY_CHO_DUYET;
+DROP VIEW IF EXISTS VW_HOADON_CHUA_DONG;
+DROP VIEW IF EXISTS VW_HOADON_QUA_HAN;
+DROP VIEW IF EXISTS VW_LUUTRU_LICH_SU;
+DROP VIEW IF EXISTS VW_PHONG_TONG_QUAN;
+DROP VIEW IF EXISTS VW_SINHVIEN_DANG_O;
+DROP VIEW IF EXISTS VW_SINHVIEN_TAM_VANG;
+DROP VIEW IF EXISTS VW_SUCO_CHUA_XU_LY;
+DROP VIEW IF EXISTS VW_THONG_KE_PHONG_KHU;
+DROP VIEW IF EXISTS VW_TOP_SV_NO_HOA_DON;
+GO
 /* ============================================================
    VIEW 1: VW_SINHVIEN_DANG_O
    Mục đích: Danh sách sinh viên đang cư trú ACTIVE,
@@ -315,10 +327,10 @@ SELECT
         THEN DATEDIFF(DAY, lt.NgayVao, GETDATE())
         ELSE DATEDIFF(DAY, lt.NgayVao, lt.NgayRoi)
     END                                  AS SoNgayLuuTru,
-    CASE lt.NgayRoi
-        WHEN NULL THEN N'Đang ở'
-        ELSE N'Đã rời'
-    END                                  AS TrangThaiMoTa
+    CASE
+    WHEN lt.NgayRoi IS NULL THEN N'Đang ở'
+    ELSE N'Đã rời'
+    END AS TrangThaiMoTa
 FROM LUUTRU lt
 JOIN SINHVIEN sv ON lt.MSSV  = sv.MSSV
 JOIN PHONG    p  ON lt.MaPHG = p.MaPHG;
@@ -399,5 +411,5 @@ WHERE TABLE_CATALOG = 'DMIS_database'
 ORDER BY TABLE_NAME;
 GO
 
-PRINT 'FILE 05_VIEWS.sql — Tạo 12 VIEW hoàn tất.';
+PRINT 'FILE 03_VIEWS.sql — Tạo 12 VIEW hoàn tất.';
 GO

@@ -9,12 +9,22 @@ namespace DMIS.Services
     {
         public TAIKHOAN DangNhap(string maTK, string matKhau)
         {
-            // EF:dùng DMISEntities (từ EDMX)
-            using (var db=new DMIS_dbEntities())
+            using (var db = new DMIS_dbEntities())
             {
-                return db.TAIKHOANs.FirstOrDefault(x => x.MaTK == maTK && x.MatKhau == matKhau);
+                return db.TAIKHOANs
+                    .FirstOrDefault(x => x.MaTK == maTK && x.MatKhau == matKhau);
             }
         }
+
+        public SINHVIEN LaySinhVienTheoMaTK(string maTK)
+        {
+            using (var db = new DMIS_dbEntities())
+            {
+                return db.SINHVIENs.FirstOrDefault(x => x.MaTK == maTK);
+            }
+        }
+
+
     }
 
 }

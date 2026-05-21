@@ -1,15 +1,9 @@
 ﻿using DMIS.DataAccess;
-using DMIS.Winform.Forms;
 using DMIS.Winform.Helpers;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using DMIS.Services;
 
@@ -17,6 +11,7 @@ namespace DMIS.Winform.Forms
 {
     public partial class FrmDangKy: Form
     {
+        private readonly DangKyService dangKyService=new DangKyService();
         private string selectedImagePath = "";
         public FrmDangKy()
         {
@@ -96,9 +91,7 @@ namespace DMIS.Winform.Forms
             string randomPassword = PasswordHelper.GenerateRandomPassword();
             string minhChungPath = SaveMinhChungImage(selectedImagePath, mssv);
 
-            DangKyService service = new DangKyService();
-
-            var result = service.GuiDonDangKy(mssv,hoLot,ten,email,sdt,gioiTinh,namSinh,tinh,diaChiChiTiet,maLoaiUT,minhChungPath,randomPassword);
+            var result = dangKyService.GuiDonDangKy(mssv,hoLot,ten,email,sdt,gioiTinh,namSinh,tinh,diaChiChiTiet,maLoaiUT,minhChungPath,randomPassword);
 
             if (!result.Success)
             {
@@ -141,20 +134,11 @@ namespace DMIS.Winform.Forms
 
             cbTinh.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
 
-            using (var db = new DMIS_dbEntities())
-            {
-                var ds = db.DOITUONGUUTIENs.ToList();
+            var ds = dangKyService.LayDanhSachDoiTuongUuTien();
 
-                foreach (var item in ds)
-                {
-                    if (item.TenLoaiUT.Contains("Tỉnh xa"))
-                        item.TenLoaiUT = "Tỉnh xa";
-                }
-
-                cbDTUT.DataSource = ds;
-                cbDTUT.DisplayMember = "TenLoaiUT";
-                cbDTUT.ValueMember = "MaLoaiUT";
-            }
+            cbDTUT.DataSource = ds;
+            cbDTUT.DisplayMember = "TenLoaiUT";
+            cbDTUT.ValueMember = "MaLoaiUT";
         }
     }
 }

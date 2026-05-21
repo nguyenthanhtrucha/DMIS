@@ -1,5 +1,5 @@
 /* ============================================================
-   DMIS DATABASE v3.0 — 08_STORED_PROCEDURES.sql
+   DMIS DATABASE v3.0 — 06_STORED_PROCEDURES.sql
    Hệ Thống Quản Lý Ký Túc Xá — Trường ĐH Mở TP.HCM
 
    MỤC ĐÍCH: Đóng gói các nghiệp vụ phức tạp thành Stored Procedure,
@@ -22,6 +22,20 @@
 USE DMIS_database;
 GO
 
+DROP PROCEDURE IF EXISTS sp_DangKyKTX;
+DROP PROCEDURE IF EXISTS sp_XetDuyetDonDangKy;
+DROP PROCEDURE IF EXISTS sp_PhanPhongChoSV;
+DROP PROCEDURE IF EXISTS sp_TaoHopDong;
+DROP PROCEDURE IF EXISTS sp_SinhHoaDonThang;
+DROP PROCEDURE IF EXISTS sp_ThanhToanHoaDon;
+DROP PROCEDURE IF EXISTS sp_KiemTraVaCapNhatQuaHan;
+DROP PROCEDURE IF EXISTS sp_XuLyTraPhong;
+DROP PROCEDURE IF EXISTS sp_DuyetTamVang;
+DROP PROCEDURE IF EXISTS sp_BaoCaoTongHop;
+GO
+
+USE DMIS_database;
+GO
 /* ============================================================
    SP01: sp_DangKyKTX
    Mục đích: Sinh viên nộp đơn đăng ký KTX trực tuyến.
@@ -97,76 +111,7 @@ GO
 
 
 /* ============================================================
-   SP02: sp_XetDuyetDonDangKy
-   Mục đích: Admin xét duyệt đơn đăng ký (APPROVED / REJECTED).
-   Input   : MaDK, KetQua ('APPROVED' | 'REJECTED'), LyDoTuChoi
-   BR-04   : Sau khi duyệt → gọi sp_PhanPhongChoSV tự động
-============================================================ */
-CREATE OR ALTER PROCEDURE sp_XetDuyetDonDangKy
-    @MaDK        VARCHAR(20),
-    @KetQua      VARCHAR(20),   -- 'APPROVED' hoặc 'REJECTED'
-    @LyDoTuChoi  NVARCHAR(200) = NULL
-AS
-BEGIN
-    SET NOCOUNT ON;
-
-    -- Validate input
-    IF @KetQua NOT IN ('APPROVED', 'REJECTED')
-    BEGIN
-        RAISERROR(N'[SP02-E01] KetQua phải là APPROVED hoặc REJECTED.', 16, 1);
-        RETURN;
-    END;
-
-    IF NOT EXISTS (SELECT 1 FROM DONDANGKY WHERE MaDK = @MaDK AND TrangThaiDK = 'PENDING')
-    BEGIN
-        RAISERROR(N'[SP02-E02] Đơn %s không tồn tại hoặc đã được xử lý.', 16, 1, @MaDK);
-        RETURN;
-    END;
-
-    DECLARE @MSSV VARCHAR(20);
-    SELECT @MSSV = MSSV FROM DONDANGKY WHERE MaDK = @MaDK;
-
-    BEGIN TRY
-        BEGIN TRANSACTION;
-
-        -- Cập nhật trạng thái đơn
-        UPDATE DONDANGKY
-        SET TrangThaiDK = @KetQua
-        WHERE MaDK = @MaDK;
-
-        IF @KetQua = 'APPROVED'
-        BEGIN
-            -- Tự động phân phòng sau khi duyệt
-            DECLARE @KetQuaPhanPhong VARCHAR(100);
-            EXEC sp_PhanPhongChoSV @MSSV = @MSSV, @KetQua_OUT = @KetQuaPhanPhong OUTPUT;
-
-            IF LEFT(@KetQuaPhanPhong, 3) = 'LOI'
-            BEGIN
-                ROLLBACK TRANSACTION;
-                RAISERROR(N'[SP02-E03] Duyệt thành công nhưng phân phòng thất bại: %s', 16, 1, @KetQuaPhanPhong);
-                RETURN;
-            END;
-
-            PRINT N'[SP02-OK] Đơn ' + @MaDK + N' đã được DUYỆT. ' + @KetQuaPhanPhong;
-        END
-        ELSE
-        BEGIN
-            PRINT N'[SP02-OK] Đơn ' + @MaDK + N' đã bị TỪ CHỐI. Lý do: ' + ISNULL(@LyDoTuChoi, N'Không đủ điều kiện');
-        END;
-
-        COMMIT TRANSACTION;
-    END TRY
-    BEGIN CATCH
-        ROLLBACK TRANSACTION;
-        DECLARE @ErrMsg NVARCHAR(500) = ERROR_MESSAGE();
-        RAISERROR(N'[SP02-ERR] %s', 16, 1, @ErrMsg);
-    END CATCH;
-END;
-GO
-
-
-/* ============================================================
-   SP03: sp_PhanPhongChoSV
+   SP02: sp_PhanPhongChoSV
    Mục đích: Phân phòng tự động cho SV sau khi đơn được duyệt.
    Input   : MSSV
    Output  : @KetQua_OUT — 'OK:MaPHG' hoặc 'LOI:...'
@@ -243,6 +188,74 @@ BEGIN
 END;
 GO
 
+/* ============================================================
+   SP03: sp_XetDuyetDonDangKy
+   Mục đích: Admin xét duyệt đơn đăng ký (APPROVED / REJECTED).
+   Input   : MaDK, KetQua ('APPROVED' | 'REJECTED'), LyDoTuChoi
+   BR-04   : Sau khi duyệt → gọi sp_PhanPhongChoSV tự động
+============================================================ */
+CREATE OR ALTER PROCEDURE sp_XetDuyetDonDangKy
+    @MaDK        VARCHAR(20),
+    @KetQua      VARCHAR(20),   -- 'APPROVED' hoặc 'REJECTED'
+    @LyDoTuChoi  NVARCHAR(200) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Validate input
+    IF @KetQua NOT IN ('APPROVED', 'REJECTED')
+    BEGIN
+        RAISERROR(N'[SP02-E01] KetQua phải là APPROVED hoặc REJECTED.', 16, 1);
+        RETURN;
+    END;
+
+    IF NOT EXISTS (SELECT 1 FROM DONDANGKY WHERE MaDK = @MaDK AND TrangThaiDK = 'PENDING')
+    BEGIN
+        RAISERROR(N'[SP02-E02] Đơn %s không tồn tại hoặc đã được xử lý.', 16, 1, @MaDK);
+        RETURN;
+    END;
+
+    DECLARE @MSSV VARCHAR(20);
+    SELECT @MSSV = MSSV FROM DONDANGKY WHERE MaDK = @MaDK;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        -- Cập nhật trạng thái đơn
+        UPDATE DONDANGKY
+        SET TrangThaiDK = @KetQua
+        WHERE MaDK = @MaDK;
+
+        IF @KetQua = 'APPROVED'
+        BEGIN
+            -- Tự động phân phòng sau khi duyệt
+            DECLARE @KetQuaPhanPhong VARCHAR(100);
+            EXEC sp_PhanPhongChoSV @MSSV = @MSSV, @KetQua_OUT = @KetQuaPhanPhong OUTPUT;
+
+            IF LEFT(@KetQuaPhanPhong, 3) = 'LOI'
+            BEGIN
+                ROLLBACK TRANSACTION;
+                RAISERROR(N'[SP02-E03] Duyệt thành công nhưng phân phòng thất bại: %s', 16, 1, @KetQuaPhanPhong);
+                RETURN;
+            END;
+
+            PRINT N'[SP02-OK] Đơn ' + @MaDK + N' đã được DUYỆT. ' + @KetQuaPhanPhong;
+        END
+        ELSE
+        BEGIN
+            PRINT N'[SP02-OK] Đơn ' + @MaDK + N' đã bị TỪ CHỐI. Lý do: ' + ISNULL(@LyDoTuChoi, N'Không đủ điều kiện');
+        END;
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION;
+        DECLARE @ErrMsg NVARCHAR(500) = ERROR_MESSAGE();
+        RAISERROR(N'[SP02-ERR] %s', 16, 1, @ErrMsg);
+    END CATCH;
+END;
+GO
+
 
 /* ============================================================
    SP04: sp_TaoHopDong
@@ -254,52 +267,60 @@ CREATE OR ALTER PROCEDURE sp_TaoHopDong
     @MSSV       VARCHAR(20),
     @NgayBD     DATE,
     @NgayKT     DATE,
-    @MucPhi     DECIMAL(12,2) = 550000,
+    @MucPhi     DECIMAL(12,2) = 500000,
     @DieuKhoan  NVARCHAR(MAX) = NULL,
     @MaHD_OUT   VARCHAR(20) OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
 
+    IF @MucPhi IS NULL OR @MucPhi <= 0
+        SET @MucPhi = 500000;
+
     DECLARE @MaPHG VARCHAR(20);
     SELECT @MaPHG = MaPHG FROM SINHVIEN WHERE MSSV = @MSSV;
 
-    -- BR-05: SV phải có phòng
     IF @MaPHG IS NULL
     BEGIN
         RAISERROR(N'[BR-05] SV %s chưa được phân phòng, không thể tạo hợp đồng.', 16, 1, @MSSV);
-        SET @MaHD_OUT = NULL; RETURN;
+        SET @MaHD_OUT = NULL;
+        RETURN;
     END;
 
-    -- Validate ngày
     IF @NgayKT <= @NgayBD
     BEGIN
         RAISERROR(N'[SP04-E01] NgayKT phải sau NgayBD.', 16, 1);
-        SET @MaHD_OUT = NULL; RETURN;
+        SET @MaHD_OUT = NULL;
+        RETURN;
     END;
 
-    -- Kiểm tra chưa có HĐ ACTIVE
     IF EXISTS (
         SELECT 1 FROM HOPDONG
         WHERE MSSV = @MSSV AND TrangThaiHD = 'ACTIVE'
     )
     BEGIN
         RAISERROR(N'[SP04-E02] SV %s đang có hợp đồng ACTIVE. Không tạo trùng.', 16, 1, @MSSV);
-        SET @MaHD_OUT = NULL; RETURN;
+        SET @MaHD_OUT = NULL;
+        RETURN;
     END;
 
     DECLARE @MaHD VARCHAR(20);
-    SET @MaHD = 'HD' + FORMAT(GETDATE(), 'yyyyMMdd') + '_' + RIGHT(@MSSV, 6);
+    SET @MaHD = 'HD' + FORMAT(GETDATE(), 'yyyyMMddHHmmss') + '_' + RIGHT(@MSSV, 6);
 
-    INSERT INTO HOPDONG (MaHD, MSSV, MaPHG, NgayBD, NgayKT, DieuKhoan, TrangThaiHD, CreatedAt)
-    VALUES (@MaHD, @MSSV, @MaPHG, @NgayBD, @NgayKT, @DieuKhoan, 'ACTIVE', GETDATE());
+    INSERT INTO HOPDONG
+    (
+        MaHD, MSSV, MaPHG, NgayBD, NgayKT,
+        MucPhi, DieuKhoan, TrangThaiHD, CreatedAt
+    )
+    VALUES
+    (
+        @MaHD, @MSSV, @MaPHG, @NgayBD, @NgayKT,
+        @MucPhi, @DieuKhoan, 'ACTIVE', GETDATE()
+    );
 
     SET @MaHD_OUT = @MaHD;
-    PRINT N'[SP04-OK] Hợp đồng ' + @MaHD + N' cho SV ' + @MSSV + N' đã được tạo.';
 END;
 GO
-
-
 /* ============================================================
    SP05: sp_SinhHoaDonThang
    Mục đích: Sinh hàng loạt hóa đơn tháng cho TẤT CẢ SV ACTIVE.
@@ -385,8 +406,13 @@ BEGIN
 
     END TRY
     BEGIN CATCH
+    IF @@TRANCOUNT > 0
         ROLLBACK TRANSACTION;
-        RAISERROR(N'[SP05-ERR] %s', 16, 1, ERROR_MESSAGE());
+
+    DECLARE @ErrMsg NVARCHAR(4000);
+    SET @ErrMsg = ERROR_MESSAGE();
+
+    RAISERROR(N'[SP05-ERR] %s', 16, 1, @ErrMsg);
     END CATCH;
 END;
 GO
@@ -441,10 +467,14 @@ BEGIN
         PRINT N'[SP06-OK] Thanh toán ' + @MaTT + N' ghi nhận thành công.';
 
     END TRY
-    BEGIN CATCH
+   BEGIN CATCH
+    IF @@TRANCOUNT > 0
         ROLLBACK TRANSACTION;
-        RAISERROR(N'[SP06-ERR] %s', 16, 1, ERROR_MESSAGE());
-        SET @MaTT_OUT = NULL;
+
+    DECLARE @ErrMsg NVARCHAR(4000);
+    SET @ErrMsg = ERROR_MESSAGE();
+
+    RAISERROR(N'[SP06-ERR] %s', 16, 1, @ErrMsg);
     END CATCH;
 END;
 GO
@@ -548,8 +578,13 @@ BEGIN
 
         END TRY
         BEGIN CATCH
-            ROLLBACK TRANSACTION;
-            RAISERROR(N'[SP08-ERR] %s', 16, 1, ERROR_MESSAGE());
+            IF @@TRANCOUNT > 0
+                ROLLBACK TRANSACTION;
+
+            DECLARE @ErrMsg NVARCHAR(4000);
+            SET @ErrMsg = ERROR_MESSAGE();
+
+            RAISERROR(N'[SP08-ERR] %s', 16, 1, @ErrMsg);
         END CATCH;
     END
     ELSE

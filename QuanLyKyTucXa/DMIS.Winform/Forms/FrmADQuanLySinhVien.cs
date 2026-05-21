@@ -1,8 +1,5 @@
 ﻿using DMIS.Services;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -35,16 +32,11 @@ namespace DMIS.Winform.Forms
             cbGioiTinh.Items.Add("Nam");
             cbGioiTinh.Items.Add("Nữ");
 
-            using (var db = new DMIS_dbEntities())
-            {
-                cbDTUT.DataSource = db.DOITUONGUUTIENs.ToList();
-                cbDTUT.DisplayMember = "TenLoaiUT";
-                cbDTUT.ValueMember = "MaLoaiUT";
-                cbDTUT.SelectedIndex = -1;
-            }
-
-            cbTinh.Items.Clear();
-           
+            cbDTUT.DataSource = sinhVienService.LayDanhSachDoiTuongUuTien();
+            cbDTUT.DisplayMember = "TenLoaiUT";
+            cbDTUT.ValueMember = "MaLoaiUT";
+            cbDTUT.SelectedIndex = -1;
+                            
         }
         private void LoadTinh()
         {
@@ -109,19 +101,24 @@ namespace DMIS.Winform.Forms
             dgvSinhVien.Columns["NgayKT"].HeaderText = "Ngày kết thúc";
             dgvSinhVien.Columns["TrangThaiHD"].HeaderText = "TT Hợp Đồng";
 
-            dgvSinhVien.AutoSizeColumnsMode =DataGridViewAutoSizeColumnsMode.Fill;
-            
+            dgvSinhVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSinhVien.ScrollBars = ScrollBars.Both;
-            dgvSinhVien.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+
+            dgvSinhVien.Font = new Font("Times New Roman", 13, FontStyle.Regular);
+            dgvSinhVien.DefaultCellStyle.Font = new Font("Times New Roman", 8, FontStyle.Regular);
 
             dgvSinhVien.EnableHeadersVisualStyles = false;
-
+            dgvSinhVien.ColumnHeadersDefaultCellStyle.Font = new Font("Times New Roman", 10, FontStyle.Bold);
             dgvSinhVien.ColumnHeadersDefaultCellStyle.BackColor = Color.Teal;
+            dgvSinhVien.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
 
-            dgvSinhVien.ColumnHeadersDefaultCellStyle.ForeColor =Color.White;
+            dgvSinhVien.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvSinhVien.ColumnHeadersHeight = 40;
 
-
-            dgvSinhVien.RowTemplate.Height = 40;
+            dgvSinhVien.RowTemplate.Height = 35;
+            dgvSinhVien.ReadOnly = true;
+            dgvSinhVien.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvSinhVien.MultiSelect = false;
         }
 
         private bool KiemTraNhap()
