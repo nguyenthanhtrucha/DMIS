@@ -128,6 +128,7 @@
             this.btnQuanLyHopDong.Size = new System.Drawing.Size(343, 66);
             this.btnQuanLyHopDong.TabIndex = 15;
             this.btnQuanLyHopDong.Text = "Quản lý Hợp Đồng";
+            this.btnQuanLyHopDong.Click += new System.EventHandler(this.btnQuanLyHopDong_Click);
             // 
             // btnDonDangKy
             // 
