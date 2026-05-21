@@ -41,9 +41,9 @@
             this.btnDonGiaHan = new Guna.UI2.WinForms.Guna2Button();
             this.btnQuanLyPhong = new Guna.UI2.WinForms.Guna2Button();
             this.panelTopAD = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.lbTitleAD = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.panelFormAD = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.panelLeftAD.SuspendLayout();
             this.panelTopAD.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
@@ -161,6 +161,7 @@
             this.btnQuanLySuCo.Size = new System.Drawing.Size(343, 66);
             this.btnQuanLySuCo.TabIndex = 14;
             this.btnQuanLySuCo.Text = "Quản lý Sự Cố";
+            this.btnQuanLySuCo.Click += new System.EventHandler(this.btnQuanLySuCo_Click);
             // 
             // btnAdminDangXuat
             // 
@@ -239,17 +240,6 @@
             this.panelTopAD.Size = new System.Drawing.Size(1924, 100);
             this.panelTopAD.TabIndex = 17;
             // 
-            // guna2PictureBox1
-            // 
-            this.guna2PictureBox1.Image = global::DMIS.Winform.Properties.Resources.ouwhite;
-            this.guna2PictureBox1.ImageRotate = 0F;
-            this.guna2PictureBox1.Location = new System.Drawing.Point(2, 4);
-            this.guna2PictureBox1.Name = "guna2PictureBox1";
-            this.guna2PictureBox1.Size = new System.Drawing.Size(366, 75);
-            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.guna2PictureBox1.TabIndex = 1;
-            this.guna2PictureBox1.TabStop = false;
-            // 
             // lbTitleAD
             // 
             this.lbTitleAD.AutoSize = false;
@@ -268,6 +258,17 @@
             this.panelFormAD.Name = "panelFormAD";
             this.panelFormAD.Size = new System.Drawing.Size(1534, 838);
             this.panelFormAD.TabIndex = 18;
+            // 
+            // guna2PictureBox1
+            // 
+            this.guna2PictureBox1.Image = global::DMIS.Winform.Properties.Resources.ouwhite;
+            this.guna2PictureBox1.ImageRotate = 0F;
+            this.guna2PictureBox1.Location = new System.Drawing.Point(2, 4);
+            this.guna2PictureBox1.Name = "guna2PictureBox1";
+            this.guna2PictureBox1.Size = new System.Drawing.Size(366, 75);
+            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.guna2PictureBox1.TabIndex = 1;
+            this.guna2PictureBox1.TabStop = false;
             // 
             // FrmAdminDashBoard
             // 
