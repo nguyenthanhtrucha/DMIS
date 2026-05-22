@@ -72,5 +72,11 @@ namespace DMIS.Winform.Forms
             OpenChildForm(new FrmADQuanLyHopDong());
             lbTitleAD.Text = btnQuanLyHopDong.Text;
         }
+
+        private void btnQuanLySuCo_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmADQuanLySuCo());
+            lbTitleAD.Text = btnQuanLySuCo.Text;
+        }
     }
 }
