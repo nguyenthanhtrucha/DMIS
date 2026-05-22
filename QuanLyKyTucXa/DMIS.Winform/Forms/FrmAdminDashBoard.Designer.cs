@@ -96,6 +96,7 @@
             this.btnQuanLyHoaDon.Size = new System.Drawing.Size(343, 66);
             this.btnQuanLyHoaDon.TabIndex = 17;
             this.btnQuanLyHoaDon.Text = "Quản lý Hóa Đơn";
+            this.btnQuanLyHoaDon.Click += new System.EventHandler(this.btnQuanLyHoaDon_Click);
             // 
             // btnThongKe
             // 

@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace DMIS.Winform.Forms
 {
-    public partial class FrmStudentDashBoard: Form
+    public partial class FrmStudentDashBoard : Form
     {
         public FrmStudentDashBoard()
         {
@@ -22,7 +22,7 @@ namespace DMIS.Winform.Forms
 
         private void OpenChildForm(Form childForm)
         {
-            if(currentFormChild != null)
+            if (currentFormChild != null)
             {
                 currentFormChild.Close();
             }
@@ -35,7 +35,7 @@ namespace DMIS.Winform.Forms
             childForm.BringToFront();
             childForm.Show();
         }
-        
+
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -56,13 +56,19 @@ namespace DMIS.Winform.Forms
         private void btnThongTinLT_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmSDLuuTru());
-            lbTitleSD.Text = btnThongTinLT.Text;       
+            lbTitleSD.Text = btnThongTinLT.Text;
         }
 
         private void btnBaoCaoSuCo_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmSDBaoCaoSuCo());
             lbTitleSD.Text = btnBaoCaoSuCo.Text;
+        }
+
+        private void btnThongTinHD_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmSDThongTinHoaDon());
+            lbTitleSD.Text = btnThongTinHD.Text;
         }
     }
 }
