@@ -94,6 +94,7 @@
             this.btnThongTinHD.Size = new System.Drawing.Size(277, 66);
             this.btnThongTinHD.TabIndex = 11;
             this.btnThongTinHD.Text = "Thông tin Hóa Đơn";
+            this.btnThongTinHD.Click += new System.EventHandler(this.btnThongTinHD_Click);
             // 
             // btnBaoCaoSuCo
             // 
