@@ -11,8 +11,7 @@ namespace DMIS.Services
         {
             using (var db = new DMIS_dbEntities())
             {
-                return db.TAIKHOANs
-                    .FirstOrDefault(x => x.MaTK == maTK && x.MatKhau == matKhau);
+                return db.TAIKHOANs.FirstOrDefault(x => x.MaTK == maTK && x.MatKhau == matKhau);
             }
         }
 

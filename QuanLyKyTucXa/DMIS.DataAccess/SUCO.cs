@@ -23,6 +23,7 @@ namespace DMIS.DataAccess
         public string TrangThaiSC { get; set; }
         public Nullable<System.DateTime> NgayBC { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
+        public byte[] HinhAnh { get; set; }
     
         public virtual PHONG PHONG { get; set; }
         public virtual SINHVIEN SINHVIEN { get; set; }

@@ -19,13 +19,8 @@ namespace DMIS.Winform.Forms
         private void FrmADQuanLyHopDong_Load(object sender, EventArgs e)
         {
             SetStyleDgv();
-            LoadData();
-
-            dgvHopDong.CellClick += dgvHopDong_CellClick;
-
-            btnReset.Click += btnReset_Click;
-            btnKetThucHopDong.Click += btnKetThucHopDong_Click;
-            btnXuat.Click += btnXuatDanhSach_Click;
+            LoadData();         
+          
         }
 
         private void LoadData()

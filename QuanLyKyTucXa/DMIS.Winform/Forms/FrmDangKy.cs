@@ -59,7 +59,7 @@ namespace DMIS.Winform.Forms
             string email = txtEmail.Text.Trim();
             string sdt = txtSDT.Text.Trim();
             string gioiTinh = rbNam.Checked ? "Nam" : "Nu";
-            int namSinh = dtNgaySinh.Value.Year;
+            DateTime ngaySinh = dtNgaySinh.Value.Date;
             string tinh = cbTinh.Text.Trim();
             string diaChiChiTiet = txtDiaChiChiTiet.Text.Trim();
             string maLoaiUT = cbDTUT.SelectedValue?.ToString();
@@ -88,10 +88,17 @@ namespace DMIS.Winform.Forms
                 return;
             }
 
-            string randomPassword = PasswordHelper.GenerateRandomPassword();
-            string minhChungPath = SaveMinhChungImage(selectedImagePath, mssv);
+            if (mssv.Length < 4)
+            {
+                MessageBox.Show("MSSV không hợp lệ!");
+                return;
+            }
 
-            var result = dangKyService.GuiDonDangKy(mssv,hoLot,ten,email,sdt,gioiTinh,namSinh,tinh,diaChiChiTiet,maLoaiUT,minhChungPath,randomPassword);
+            // Mật khẩu: SV@ + 4 số cuối MSSV
+            string randomPassword = "SV@" + mssv.Substring(mssv.Length - 4);
+
+            string minhChungPath = SaveMinhChungImage(selectedImagePath, mssv);
+            var result = dangKyService.GuiDonDangKy(mssv,hoLot,ten,email,sdt,gioiTinh,ngaySinh,tinh,diaChiChiTiet,maLoaiUT,minhChungPath,randomPassword);
 
             if (!result.Success)
             {

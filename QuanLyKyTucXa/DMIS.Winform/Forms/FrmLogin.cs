@@ -43,18 +43,10 @@ namespace DMIS.Winform
 
         private void OpenStudent()
         {
-            MessageBox.Show("Đăng nhập sinh viên thành công!");
-
-            // Khi có form sinh viên thì thay bằng:
-            // FrmStudentDashBoard frm = new FrmStudentDashBoard();
-            // frm.FormClosed += (s, args) =>
-            // {
-            //     SessionHelper.Clear();
-            //     txtPassword.Clear();
-            //     this.Show();
-            // };
-            // frm.Show();
-            // this.Hide();
+            FrmStudentDashBoard frm = new FrmStudentDashBoard();
+            
+            frm.Show();
+            this.Hide();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -85,12 +77,18 @@ namespace DMIS.Winform
             }
             else if (user.VaiTro == "STUDENT")
             {
+                var sv = authService.LaySinhVienTheoMaTK(user.MaTK);
+
+                if (sv == null)
+                {
+                    MessageBox.Show("Tài khoản sinh viên chưa liên kết với thông tin sinh viên!");
+                    return;
+                }
+
+                SessionHelper.CurrentSV = sv;
                 OpenStudent();
-            }
-            else
-            {
-                MessageBox.Show("Vai trò không hợp lệ!");
-            }
+            }          
+
         }
 
         private void btnDangky_Click(object sender, EventArgs e)

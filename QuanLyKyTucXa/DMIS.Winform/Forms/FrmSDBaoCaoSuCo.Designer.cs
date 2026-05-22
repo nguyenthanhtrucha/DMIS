@@ -40,13 +40,13 @@
             this.rbKhanCap = new Guna.UI2.WinForms.Guna2RadioButton();
             this.label4 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.picSuCo = new Guna.UI2.WinForms.Guna2PictureBox();
             this.label3 = new System.Windows.Forms.Label();
             this.dgvSuCo = new Guna.UI2.WinForms.Guna2DataGridView();
             this.label5 = new System.Windows.Forms.Label();
-            this.picSuCo = new Guna.UI2.WinForms.Guna2PictureBox();
             this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSuCo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picSuCo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSuCo)).BeginInit();
             this.SuspendLayout();
             // 
             // txtMoTaSuCo
@@ -113,11 +113,12 @@
             this.btnGuiSuCo.FillColor = System.Drawing.Color.MidnightBlue;
             this.btnGuiSuCo.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGuiSuCo.ForeColor = System.Drawing.Color.White;
-            this.btnGuiSuCo.Location = new System.Drawing.Point(1179, 283);
+            this.btnGuiSuCo.Location = new System.Drawing.Point(1165, 292);
             this.btnGuiSuCo.Name = "btnGuiSuCo";
             this.btnGuiSuCo.Size = new System.Drawing.Size(117, 45);
             this.btnGuiSuCo.TabIndex = 13;
             this.btnGuiSuCo.Text = "Gửi";
+            this.btnGuiSuCo.Click += new System.EventHandler(this.btnGuiSuCo_Click);
             // 
             // rbBinhThuong
             // 
@@ -174,6 +175,15 @@
             this.label2.Size = new System.Drawing.Size(301, 28);
             this.label2.TabIndex = 9;
             this.label2.Text = "-- Hình ảnh minh họa (nếu có) --";
+            // 
+            // picSuCo
+            // 
+            this.picSuCo.ImageRotate = 0F;
+            this.picSuCo.Location = new System.Drawing.Point(641, 93);
+            this.picSuCo.Name = "picSuCo";
+            this.picSuCo.Size = new System.Drawing.Size(412, 244);
+            this.picSuCo.TabIndex = 8;
+            this.picSuCo.TabStop = false;
             // 
             // label3
             // 
@@ -236,6 +246,7 @@
             this.dgvSuCo.ThemeStyle.RowsStyle.Height = 24;
             this.dgvSuCo.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             this.dgvSuCo.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            this.dgvSuCo.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSuCo_CellClick);
             // 
             // label5
             // 
@@ -246,15 +257,6 @@
             this.label5.Size = new System.Drawing.Size(335, 25);
             this.label5.TabIndex = 11;
             this.label5.Text = "--Danh sách sự cố đã gửi và trạng thái --";
-            // 
-            // picSuCo
-            // 
-            this.picSuCo.ImageRotate = 0F;
-            this.picSuCo.Location = new System.Drawing.Point(641, 93);
-            this.picSuCo.Name = "picSuCo";
-            this.picSuCo.Size = new System.Drawing.Size(412, 244);
-            this.picSuCo.TabIndex = 8;
-            this.picSuCo.TabStop = false;
             // 
             // FrmSDBaoCaoSuCo
             // 
@@ -270,8 +272,8 @@
             this.Text = "FrmSDBaoCaoSuCo";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSuCo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picSuCo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSuCo)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

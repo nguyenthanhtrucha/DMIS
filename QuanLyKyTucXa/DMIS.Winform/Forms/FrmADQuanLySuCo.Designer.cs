@@ -28,20 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtMucDo = new Guna.UI2.WinForms.Guna2TextBox();
+            this.btnTiepNhan = new Guna.UI2.WinForms.Guna2Button();
             this.btnXacNhan = new Guna.UI2.WinForms.Guna2Button();
             this.label4 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.picSuCo = new Guna.UI2.WinForms.Guna2PictureBox();
             this.txtMoTaSuCo = new System.Windows.Forms.RichTextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.picSuCo = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.txtMucDo = new Guna.UI2.WinForms.Guna2TextBox();
             this.dgvSuCo = new Guna.UI2.WinForms.Guna2DataGridView();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.cbBoLoc = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.btnIn = new Guna.UI2.WinForms.Guna2Button();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picSuCo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSuCo)).BeginInit();
@@ -51,6 +53,7 @@
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.txtMucDo);
+            this.groupBox1.Controls.Add(this.btnTiepNhan);
             this.groupBox1.Controls.Add(this.btnXacNhan);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.label2);
@@ -64,70 +67,6 @@
             this.groupBox1.TabIndex = 10;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin Sự Cố";
-            // 
-            // btnXacNhan
-            // 
-            this.btnXacNhan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnXacNhan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnXacNhan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnXacNhan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnXacNhan.FillColor = System.Drawing.Color.MidnightBlue;
-            this.btnXacNhan.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXacNhan.ForeColor = System.Drawing.Color.White;
-            this.btnXacNhan.Location = new System.Drawing.Point(1128, 292);
-            this.btnXacNhan.Name = "btnXacNhan";
-            this.btnXacNhan.Size = new System.Drawing.Size(199, 45);
-            this.btnXacNhan.TabIndex = 13;
-            this.btnXacNhan.Text = "Xác nhận xử lý";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(1123, 51);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(244, 28);
-            this.label4.TabIndex = 10;
-            this.label4.Text = "-- Mức độ nghiêm trọng --";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(627, 51);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(231, 28);
-            this.label2.TabIndex = 9;
-            this.label2.Text = "-- Hình ảnh minh họa  --";
-            // 
-            // txtMoTaSuCo
-            // 
-            this.txtMoTaSuCo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMoTaSuCo.Location = new System.Drawing.Point(44, 93);
-            this.txtMoTaSuCo.Name = "txtMoTaSuCo";
-            this.txtMoTaSuCo.ReadOnly = true;
-            this.txtMoTaSuCo.Size = new System.Drawing.Size(515, 244);
-            this.txtMoTaSuCo.TabIndex = 5;
-            this.txtMoTaSuCo.Text = "";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(49, 51);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(152, 28);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "--Mô tả sự cố --";
-            // 
-            // picSuCo
-            // 
-            this.picSuCo.ImageRotate = 0F;
-            this.picSuCo.Location = new System.Drawing.Point(641, 93);
-            this.picSuCo.Name = "picSuCo";
-            this.picSuCo.Size = new System.Drawing.Size(412, 244);
-            this.picSuCo.TabIndex = 8;
-            this.picSuCo.TabStop = false;
             // 
             // txtMucDo
             // 
@@ -149,28 +88,112 @@
             this.txtMucDo.Size = new System.Drawing.Size(200, 37);
             this.txtMucDo.TabIndex = 14;
             // 
+            // btnTiepNhan
+            // 
+            this.btnTiepNhan.BorderThickness = 1;
+            this.btnTiepNhan.CustomBorderThickness = new System.Windows.Forms.Padding(2);
+            this.btnTiepNhan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnTiepNhan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnTiepNhan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnTiepNhan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnTiepNhan.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.btnTiepNhan.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTiepNhan.ForeColor = System.Drawing.Color.White;
+            this.btnTiepNhan.Location = new System.Drawing.Point(1129, 225);
+            this.btnTiepNhan.Name = "btnTiepNhan";
+            this.btnTiepNhan.Size = new System.Drawing.Size(199, 45);
+            this.btnTiepNhan.TabIndex = 13;
+            this.btnTiepNhan.Text = "Tiếp nhận xử lý";
+            this.btnTiepNhan.Click += new System.EventHandler(this.btnTiepNhan_Click);
+            // 
+            // btnXacNhan
+            // 
+            this.btnXacNhan.BorderThickness = 1;
+            this.btnXacNhan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnXacNhan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnXacNhan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnXacNhan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnXacNhan.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.btnXacNhan.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnXacNhan.ForeColor = System.Drawing.Color.White;
+            this.btnXacNhan.Location = new System.Drawing.Point(1129, 292);
+            this.btnXacNhan.Name = "btnXacNhan";
+            this.btnXacNhan.Size = new System.Drawing.Size(199, 45);
+            this.btnXacNhan.TabIndex = 13;
+            this.btnXacNhan.Text = "Xác nhận xử lý";
+            this.btnXacNhan.Click += new System.EventHandler(this.btnXacNhan_Click);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(1123, 51);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(244, 28);
+            this.label4.TabIndex = 10;
+            this.label4.Text = "-- Mức độ nghiêm trọng --";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(627, 51);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(231, 28);
+            this.label2.TabIndex = 9;
+            this.label2.Text = "-- Hình ảnh minh họa  --";
+            // 
+            // picSuCo
+            // 
+            this.picSuCo.ImageRotate = 0F;
+            this.picSuCo.Location = new System.Drawing.Point(641, 93);
+            this.picSuCo.Name = "picSuCo";
+            this.picSuCo.Size = new System.Drawing.Size(412, 244);
+            this.picSuCo.TabIndex = 8;
+            this.picSuCo.TabStop = false;
+            // 
+            // txtMoTaSuCo
+            // 
+            this.txtMoTaSuCo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMoTaSuCo.Location = new System.Drawing.Point(44, 93);
+            this.txtMoTaSuCo.Name = "txtMoTaSuCo";
+            this.txtMoTaSuCo.ReadOnly = true;
+            this.txtMoTaSuCo.Size = new System.Drawing.Size(515, 244);
+            this.txtMoTaSuCo.TabIndex = 5;
+            this.txtMoTaSuCo.Text = "";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(49, 51);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(152, 28);
+            this.label3.TabIndex = 8;
+            this.label3.Text = "--Mô tả sự cố --";
+            // 
             // dgvSuCo
             // 
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.White;
-            this.dgvSuCo.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSuCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle16.BackColor = System.Drawing.Color.White;
+            this.dgvSuCo.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle17.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle17.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSuCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
             this.dgvSuCo.ColumnHeadersHeight = 4;
             this.dgvSuCo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvSuCo.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle18.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvSuCo.DefaultCellStyle = dataGridViewCellStyle18;
             this.dgvSuCo.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             this.dgvSuCo.Location = new System.Drawing.Point(30, 554);
             this.dgvSuCo.Name = "dgvSuCo";
@@ -200,6 +223,7 @@
             this.dgvSuCo.ThemeStyle.RowsStyle.Height = 24;
             this.dgvSuCo.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             this.dgvSuCo.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            this.dgvSuCo.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSuCo_CellClick);
             // 
             // groupBox2
             // 
@@ -233,6 +257,24 @@
             this.cbBoLoc.Size = new System.Drawing.Size(185, 36);
             this.cbBoLoc.StartIndex = 0;
             this.cbBoLoc.TabIndex = 3;
+            this.cbBoLoc.SelectedIndexChanged += new System.EventHandler(this.cbBoLoc_SelectedIndexChanged);
+            // 
+            // btnIn
+            // 
+            this.btnIn.BorderThickness = 1;
+            this.btnIn.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnIn.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnIn.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnIn.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnIn.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.btnIn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnIn.ForeColor = System.Drawing.Color.White;
+            this.btnIn.Location = new System.Drawing.Point(284, 470);
+            this.btnIn.Name = "btnIn";
+            this.btnIn.Size = new System.Drawing.Size(206, 45);
+            this.btnIn.TabIndex = 13;
+            this.btnIn.Text = "In danh sách";
+            this.btnIn.Click += new System.EventHandler(this.btnIn_Click);
             // 
             // FrmADQuanLySuCo
             // 
@@ -241,10 +283,12 @@
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.ClientSize = new System.Drawing.Size(1924, 1055);
             this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this.btnIn);
             this.Controls.Add(this.dgvSuCo);
             this.Controls.Add(this.groupBox1);
             this.Name = "FrmADQuanLySuCo";
             this.Text = "FrmADQuanLySuCo";
+            this.Load += new System.EventHandler(this.FrmADQuanLySuCo_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picSuCo)).EndInit();
@@ -267,5 +311,7 @@
         private Guna.UI2.WinForms.Guna2DataGridView dgvSuCo;
         private System.Windows.Forms.GroupBox groupBox2;
         private Guna.UI2.WinForms.Guna2ComboBox cbBoLoc;
+        private Guna.UI2.WinForms.Guna2Button btnIn;
+        private Guna.UI2.WinForms.Guna2Button btnTiepNhan;
     }
 }

@@ -32,7 +32,7 @@ namespace DMIS.Services
             }
         }
 
-        public DangKyResult GuiDonDangKy(string mssv,string hoLot, string ten,string email,string sdt,string gioiTinh,int namSinh,string tinh, string diaChiChiTiet,string maLoaiUT,string minhChungPath,string matKhauRandom)
+        public DangKyResult GuiDonDangKy(string mssv,string hoLot, string ten,string email,string sdt,string gioiTinh,DateTime ngaySinh,string tinh, string diaChiChiTiet,string maLoaiUT,string minhChungPath,string matKhauRandom)
         {
             using (var db = new DMIS_dbEntities())
             using (var tran = db.Database.BeginTransaction())
@@ -63,7 +63,7 @@ namespace DMIS.Services
                         HoLot = hoLot,
                         Ten = ten,
                         GioiTinh = gioiTinh,
-                        NamSinh = namSinh,
+                        NgaySinh = ngaySinh,
                         EmailEdu = email,
                         SDT = sdt,
                         DiaChi_Tinh = tinh,
@@ -150,8 +150,13 @@ namespace DMIS.Services
                         MaHD = "HD" + DateTime.Now.ToString("yyyyMMddHHmmss"),
                         MSSV = mssv,
                         MaPHG = phongDuocCap.MaPHG,
+
                         NgayBD = DateTime.Now.Date,
                         NgayKT = DateTime.Now.Date.AddMonths(6),
+
+                        // THÊM DÒNG NÀY
+                        MucPhi = 550000,
+
                         DieuKhoan = "Hợp đồng lưu trú KTX",
                         TrangThaiHD = "ACTIVE",
                         CreatedAt = DateTime.Now
@@ -180,7 +185,7 @@ namespace DMIS.Services
                     return new DangKyResult
                     {
                         Success = true,
-                        Message = "Đăng ký thành công! Hệ thống đã tự động duyệt, cấp tài khoản, phân phòng và tạo hợp đồng.",
+                        Message = "Đăng ký thành công! Hệ thống đã duyệt đơn đăng ký. ",
                         TaiKhoan = mssv,
                         MatKhau = matKhauRandom,
                         MaPhong = phongDuocCap.MaPHG

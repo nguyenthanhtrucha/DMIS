@@ -12,11 +12,9 @@ namespace DMIS.Winform.Helpers
         public static TAIKHOAN CurrentUser { get; set; }
         public static SINHVIEN CurrentSV { get; set; }
 
-        public static bool IsAdmin =>
-        CurrentUser != null && CurrentUser.VaiTro == "ADMIN";
+        public static bool IsAdmin =>CurrentUser != null && CurrentUser.VaiTro == "ADMIN";
 
-        public static bool IsStudent =>
-        CurrentUser != null && CurrentUser.VaiTro == "STUDENT";
+        public static bool IsStudent =>CurrentUser != null && CurrentUser.VaiTro == "STUDENT";
 
         public static void Clear()
         {

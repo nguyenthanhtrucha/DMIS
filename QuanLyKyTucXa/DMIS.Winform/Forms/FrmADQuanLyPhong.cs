@@ -304,6 +304,11 @@ namespace DMIS.Winform.Forms
             dgvPhong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPhong.ReadOnly = true;
             dgvPhong.AllowUserToAddRows = false;
+
+            dgvPhong.DefaultCellStyle.Font = new Font("Times New Roman", 13);
+            dgvPhong.ColumnHeadersDefaultCellStyle.Font = new Font("Times New Roman", 13, FontStyle.Bold);
+
+            dgvPhong.RowTemplate.Height = 35;
         }
     }
 }

@@ -1,11 +1,30 @@
-﻿using System;
+﻿using DMIS.DataAccess;
+using System;
 using System.Linq;
-using DMIS.DataAccess;
+using static DMIS.Services.SinhVienService;
 
 namespace DMIS.Services
 {
-    public class SinhVienService
+    public class SVInfo
     {
+        public string MSSV { get; set; }
+        public string HoLot { get; set; }
+        public string Ten { get; set; }
+        public string SDT { get; set; }
+        public string EmailEdu { get; set; }
+        public DateTime? NgaySinh { get; set; }
+        public string GioiTinh { get; set; }
+        public string DoiTuongUuTien { get; set; }
+        public string DiaChi_ChiTiet { get; set; }
+        public string DiaChi_Tinh { get; set; }
+
+        public string MaPHG { get; set; }
+        public DateTime? NgayBD { get; set; }
+        public DateTime? NgayKT { get; set; }
+        public string TrangThaiHD { get; set; }
+    }
+    public class SinhVienService
+    {       
         public object LayDanhSachSinhVien()
         {
             using (var db = new DMIS_dbEntities())
@@ -193,22 +212,54 @@ namespace DMIS.Services
                 db.SaveChanges();
             }
         }
-
-        public void XoaSinhVien(string mssv)
+        public SVInfo LaySvInfo(string mssv)
         {
-           // using (var db = new DMIS_dbEntities())
-            //{
-            //    var sv = db.SINHVIENs.FirstOrDefault(x => x.MSSV == mssv);
+            using (var db = new DMIS_dbEntities())
+            {
+                return db.SINHVIENs
+                    .Where(sv => sv.MSSV == mssv)
+                    .Select(sv => new SVInfo
+                    {
+                        MSSV = sv.MSSV,
+                        HoLot = sv.HoLot,
+                        Ten = sv.Ten,
+                        SDT = sv.SDT,
+                        EmailEdu = sv.EmailEdu,
+                        NgaySinh = sv.NgaySinh,
+                        GioiTinh = sv.GioiTinh,
 
-            //    if (sv == null)
-            //        throw new Exception("Không tìm thấy sinh viên.");
+                        DoiTuongUuTien = db.DOITUONGUUTIENs
+                            .Where(ut => ut.MaLoaiUT == sv.MaLoaiUT)
+                            .Select(ut => ut.TenLoaiUT)
+                            .FirstOrDefault(),
 
-            //    sv.TrangThai = "LEFT";
-            //    sv.MaPHG = null;
+                        DiaChi_ChiTiet = sv.DiaChi_ChiTiet,
+                        DiaChi_Tinh = sv.DiaChi_Tinh,
+                        MaPHG = sv.MaPHG,
 
-            //    db.SaveChanges();
-            //}
+                        NgayBD = db.HOPDONGs
+                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "ACTIVE")
+                            .OrderByDescending(hd => hd.NgayBD)
+                            .Select(hd => (DateTime?)hd.NgayBD)
+                            .FirstOrDefault(),
 
+                        NgayKT = db.HOPDONGs
+                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "ACTIVE")
+                            .OrderByDescending(hd => hd.NgayBD)
+                            .Select(hd => (DateTime?)hd.NgayKT)
+                            .FirstOrDefault(),
+
+                        TrangThaiHD = db.HOPDONGs
+                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "ACTIVE")
+                            .OrderByDescending(hd => hd.NgayBD)
+                            .Select(hd => hd.TrangThaiHD)
+                            .FirstOrDefault()
+                    })
+                    .FirstOrDefault();
+            }
+        }
+        public void XoaSinhVien(string mssv)
+        {          
             using (var db = new DMIS_dbEntities())
             {
                 var sv = db.SINHVIENs.FirstOrDefault(x => x.MSSV == mssv);

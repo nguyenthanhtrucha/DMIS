@@ -35,11 +35,11 @@ namespace DMIS.DataAccess
         public virtual DbSet<LUUTRU> LUUTRUs { get; set; }
         public virtual DbSet<PHONG> PHONGs { get; set; }
         public virtual DbSet<SINHVIEN> SINHVIENs { get; set; }
-        public virtual DbSet<SUCO> SUCOes { get; set; }
         public virtual DbSet<TAIKHOAN> TAIKHOANs { get; set; }
         public virtual DbSet<TAMVANG> TAMVANGs { get; set; }
         public virtual DbSet<THANHTOAN> THANHTOANs { get; set; }
         public virtual DbSet<DONTRAPHONG> DONTRAPHONGs { get; set; }
+        public virtual DbSet<SUCO> SUCOes { get; set; }
     
         public virtual ObjectResult<sp_BaoCaoTongHop_Result> sp_BaoCaoTongHop(Nullable<int> nam, Nullable<int> thang)
         {

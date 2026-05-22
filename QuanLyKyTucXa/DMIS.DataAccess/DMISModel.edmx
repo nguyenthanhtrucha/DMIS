@@ -132,6 +132,7 @@
           <Property Name="TrangThaiSC" Type="varchar" MaxLength="20" />
           <Property Name="NgayBC" Type="date" />
           <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="HinhAnh" Type="varbinary(max)" />
         </EntityType>
         <EntityType Name="TAIKHOAN">
           <Key>
@@ -602,8 +603,8 @@
           <NavigationProperty Name="KHUVUC" Relationship="Self.FK__PHONG__MaKV__5AEE82B9" FromRole="PHONG" ToRole="KHUVUC" />
           <NavigationProperty Name="LUUTRUs" Relationship="Self.FK__LUUTRU__MaPHG__7D439ABD" FromRole="PHONG" ToRole="LUUTRU" />
           <NavigationProperty Name="SINHVIENs" Relationship="Self.FK__SINHVIEN__MaPHG__6754599E" FromRole="PHONG" ToRole="SINHVIEN" />
-          <NavigationProperty Name="SUCOes" Relationship="Self.FK__SUCO__MaPHG__1F98B2C1" FromRole="PHONG" ToRole="SUCO" />
           <Property Name="GiaPhong" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <NavigationProperty Name="SUCOes" Relationship="DMIS_databaseModel.FK__SUCO__MaPHG__29221CFB" FromRole="PHONG" ToRole="SUCO" />
         </EntityType>
         <EntityType Name="SINHVIEN">
           <Key>
@@ -630,27 +631,11 @@
           <NavigationProperty Name="LUUTRUs" Relationship="Self.FK__LUUTRU__MSSV__7C4F7684" FromRole="SINHVIEN" ToRole="LUUTRU" />
           <NavigationProperty Name="PHONG" Relationship="Self.FK__SINHVIEN__MaPHG__6754599E" FromRole="SINHVIEN" ToRole="PHONG" />
           <NavigationProperty Name="TAIKHOAN" Relationship="Self.FK__SINHVIEN__MaTK__66603565" FromRole="SINHVIEN" ToRole="TAIKHOAN" />
-          <NavigationProperty Name="SUCOes" Relationship="Self.FK__SUCO__MSSV__1EA48E88" FromRole="SINHVIEN" ToRole="SUCO" />
           <NavigationProperty Name="TAMVANGs" Relationship="Self.FK__TAMVANG__MSSV__02FC7413" FromRole="SINHVIEN" ToRole="TAMVANG" />
           <NavigationProperty Name="THANHTOANs" Relationship="Self.FK__THANHTOAN__MSSV__151B244E" FromRole="SINHVIEN" ToRole="THANHTOAN" />
           <Property Name="NgaySinh" Type="DateTime" Precision="0" />
           <NavigationProperty Name="DONTRAPHONGs" Relationship="DMIS_databaseModel.FK__DONTRAPHON__MSSV__0B91BA14" FromRole="SINHVIEN" ToRole="DONTRAPHONG" />
-        </EntityType>
-        <EntityType Name="SUCO">
-          <Key>
-            <PropertyRef Name="MaSC" />
-          </Key>
-          <Property Name="MaSC" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="MSSV" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="MaPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="MoTa" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="ViTri" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="MucDo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="TrangThaiSC" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="NgayBC" Type="DateTime" Precision="0" />
-          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
-          <NavigationProperty Name="PHONG" Relationship="Self.FK__SUCO__MaPHG__1F98B2C1" FromRole="SUCO" ToRole="PHONG" />
-          <NavigationProperty Name="SINHVIEN" Relationship="Self.FK__SUCO__MSSV__1EA48E88" FromRole="SUCO" ToRole="SINHVIEN" />
+          <NavigationProperty Name="SUCOes" Relationship="DMIS_databaseModel.FK__SUCO__MSSV__282DF8C2" FromRole="SINHVIEN" ToRole="SUCO" />
         </EntityType>
         <EntityType Name="TAIKHOAN">
           <Key>
@@ -820,18 +805,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MaPHG__1F98B2C1">
-          <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
-          <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PHONG">
-              <PropertyRef Name="MaPHG" />
-            </Principal>
-            <Dependent Role="SUCO">
-              <PropertyRef Name="MaPHG" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK__SINHVIEN__MaTK__66603565">
           <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
@@ -841,18 +814,6 @@
             </Principal>
             <Dependent Role="SINHVIEN">
               <PropertyRef Name="MaTK" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__SUCO__MSSV__1EA48E88">
-          <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
-          <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SINHVIEN">
-              <PropertyRef Name="MSSV" />
-            </Principal>
-            <Dependent Role="SUCO">
-              <PropertyRef Name="MSSV" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -889,7 +850,6 @@
           <EntitySet Name="LUUTRUs" EntityType="Self.LUUTRU" />
           <EntitySet Name="PHONGs" EntityType="Self.PHONG" />
           <EntitySet Name="SINHVIENs" EntityType="Self.SINHVIEN" />
-          <EntitySet Name="SUCOes" EntityType="Self.SUCO" />
           <EntitySet Name="TAIKHOANs" EntityType="Self.TAIKHOAN" />
           <EntitySet Name="TAMVANGs" EntityType="Self.TAMVANG" />
           <EntitySet Name="THANHTOANs" EntityType="Self.THANHTOAN" />
@@ -937,17 +897,9 @@
             <End Role="PHONG" EntitySet="PHONGs" />
             <End Role="SINHVIEN" EntitySet="SINHVIENs" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MaPHG__1F98B2C1" Association="Self.FK__SUCO__MaPHG__1F98B2C1">
-            <End Role="PHONG" EntitySet="PHONGs" />
-            <End Role="SUCO" EntitySet="SUCOes" />
-          </AssociationSet>
           <AssociationSet Name="FK__SINHVIEN__MaTK__66603565" Association="Self.FK__SINHVIEN__MaTK__66603565">
             <End Role="TAIKHOAN" EntitySet="TAIKHOANs" />
             <End Role="SINHVIEN" EntitySet="SINHVIENs" />
-          </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MSSV__1EA48E88" Association="Self.FK__SUCO__MSSV__1EA48E88">
-            <End Role="SINHVIEN" EntitySet="SINHVIENs" />
-            <End Role="SUCO" EntitySet="SUCOes" />
           </AssociationSet>
           <AssociationSet Name="FK__TAMVANG__MSSV__02FC7413" Association="Self.FK__TAMVANG__MSSV__02FC7413">
             <End Role="SINHVIEN" EntitySet="SINHVIENs" />
@@ -1062,6 +1014,15 @@
             <Parameter Name="MSSV" Mode="In" Type="String" />
             <Parameter Name="KetQua" Mode="In" Type="String" />
           </FunctionImport>
+          <EntitySet Name="SUCOes" EntityType="DMIS_databaseModel.SUCO" />
+          <AssociationSet Name="FK__SUCO__MaPHG__29221CFB" Association="DMIS_databaseModel.FK__SUCO__MaPHG__29221CFB">
+            <End Role="PHONG" EntitySet="PHONGs" />
+            <End Role="SUCO" EntitySet="SUCOes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SUCO__MSSV__282DF8C2" Association="DMIS_databaseModel.FK__SUCO__MSSV__282DF8C2">
+            <End Role="SINHVIEN" EntitySet="SINHVIENs" />
+            <End Role="SUCO" EntitySet="SUCOes" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="DONTRAPHONG">
           <Key>
@@ -1121,6 +1082,47 @@
           <Property Type="Decimal" Name="TongTienNo" Nullable="true" Precision="38" Scale="2" />
           <Property Type="Int32" Name="SoNgayQuaHanMax" Nullable="true" />
         </ComplexType>
+        <EntityType Name="SUCO">
+          <Key>
+            <PropertyRef Name="MaSC" />
+          </Key>
+          <Property Name="MaSC" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MSSV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MoTa" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ViTri" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MucDo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TrangThaiSC" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayBC" Type="DateTime" Precision="0" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="HinhAnh" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <NavigationProperty Name="PHONG" Relationship="DMIS_databaseModel.FK__SUCO__MaPHG__29221CFB" FromRole="SUCO" ToRole="PHONG" />
+          <NavigationProperty Name="SINHVIEN" Relationship="DMIS_databaseModel.FK__SUCO__MSSV__282DF8C2" FromRole="SUCO" ToRole="SINHVIEN" />
+        </EntityType>
+        <Association Name="FK__SUCO__MaPHG__29221CFB">
+          <End Type="DMIS_databaseModel.PHONG" Role="PHONG" Multiplicity="1" />
+          <End Type="DMIS_databaseModel.SUCO" Role="SUCO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PHONG">
+              <PropertyRef Name="MaPHG" />
+            </Principal>
+            <Dependent Role="SUCO">
+              <PropertyRef Name="MaPHG" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SUCO__MSSV__282DF8C2">
+          <End Type="DMIS_databaseModel.SINHVIEN" Role="SINHVIEN" Multiplicity="1" />
+          <End Type="DMIS_databaseModel.SUCO" Role="SUCO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SINHVIEN">
+              <PropertyRef Name="MSSV" />
+            </Principal>
+            <Dependent Role="SUCO">
+              <PropertyRef Name="MSSV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1238,21 +1240,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="SUCOes">
-            <EntityTypeMapping TypeName="DMIS_databaseModel.SUCO">
-              <MappingFragment StoreEntitySet="SUCO">
-                <ScalarProperty Name="MaSC" ColumnName="MaSC" />
-                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
-                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
-                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
-                <ScalarProperty Name="ViTri" ColumnName="ViTri" />
-                <ScalarProperty Name="MucDo" ColumnName="MucDo" />
-                <ScalarProperty Name="TrangThaiSC" ColumnName="TrangThaiSC" />
-                <ScalarProperty Name="NgayBC" ColumnName="NgayBC" />
-                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TAIKHOANs">
             <EntityTypeMapping TypeName="DMIS_databaseModel.TAIKHOAN">
               <MappingFragment StoreEntitySet="TAIKHOAN">
@@ -1333,6 +1320,22 @@
           <FunctionImportMapping FunctionImportName="sp_ThanhToanHoaDon1" FunctionName="DMIS_databaseModel.Store.sp_ThanhToanHoaDon" />
           <FunctionImportMapping FunctionImportName="sp_XetDuyetDonDangKy1" FunctionName="DMIS_databaseModel.Store.sp_XetDuyetDonDangKy" />
           <FunctionImportMapping FunctionImportName="sp_XuLyTraPhong1" FunctionName="DMIS_databaseModel.Store.sp_XuLyTraPhong" />
+          <EntitySetMapping Name="SUCOes">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.SUCO">
+              <MappingFragment StoreEntitySet="SUCO">
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="NgayBC" ColumnName="NgayBC" />
+                <ScalarProperty Name="TrangThaiSC" ColumnName="TrangThaiSC" />
+                <ScalarProperty Name="MucDo" ColumnName="MucDo" />
+                <ScalarProperty Name="ViTri" ColumnName="ViTri" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
+                <ScalarProperty Name="MaSC" ColumnName="MaSC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
