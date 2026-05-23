@@ -70,5 +70,17 @@ namespace DMIS.Winform.Forms
             OpenChildForm(new FrmSDThongTinHoaDon());
             lbTitleSD.Text = btnThongTinHD.Text;
         }
+
+        private void btnDangKyGiaHan_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmSDDangKyGiaHan());
+            lbTitleSD.Text = btnDangKyGiaHan.Text;
+        }
+
+        private void btnDangKyTraPhong_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmSDDangKyTraPhong());
+            lbTitleSD.Text = btnDangKyTraPhong.Text;
+        }
     }
 }

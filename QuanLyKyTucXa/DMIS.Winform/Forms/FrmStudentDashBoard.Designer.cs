@@ -37,9 +37,10 @@
             this.btnDangKyTraPhong = new Guna.UI2.WinForms.Guna2Button();
             this.panelLeftSD = new Guna.UI2.WinForms.Guna2Panel();
             this.panelTopSD = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.lbTitleSD = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.panelFormSD = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnDangKyTamVang = new Guna.UI2.WinForms.Guna2Button();
+            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.panelLeftSD.SuspendLayout();
             this.panelTopSD.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
@@ -54,7 +55,7 @@
             this.btnDangXuat.FillColor = System.Drawing.Color.LightCoral;
             this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI Semibold", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDangXuat.ForeColor = System.Drawing.Color.White;
-            this.btnDangXuat.Location = new System.Drawing.Point(25, 373);
+            this.btnDangXuat.Location = new System.Drawing.Point(25, 445);
             this.btnDangXuat.Name = "btnDangXuat";
             this.btnDangXuat.Size = new System.Drawing.Size(277, 45);
             this.btnDangXuat.TabIndex = 9;
@@ -127,6 +128,7 @@
             this.btnDangKyGiaHan.Size = new System.Drawing.Size(277, 66);
             this.btnDangKyGiaHan.TabIndex = 13;
             this.btnDangKyGiaHan.Text = "Đăng ký gia hạn";
+            this.btnDangKyGiaHan.Click += new System.EventHandler(this.btnDangKyGiaHan_Click);
             // 
             // btnDangKyTraPhong
             // 
@@ -143,10 +145,12 @@
             this.btnDangKyTraPhong.Size = new System.Drawing.Size(277, 66);
             this.btnDangKyTraPhong.TabIndex = 14;
             this.btnDangKyTraPhong.Text = "Đăng ký trả phòng";
+            this.btnDangKyTraPhong.Click += new System.EventHandler(this.btnDangKyTraPhong_Click);
             // 
             // panelLeftSD
             // 
             this.panelLeftSD.BackColor = System.Drawing.Color.MidnightBlue;
+            this.panelLeftSD.Controls.Add(this.btnDangKyTamVang);
             this.panelLeftSD.Controls.Add(this.btnThongTinLT);
             this.panelLeftSD.Controls.Add(this.btnDangKyTraPhong);
             this.panelLeftSD.Controls.Add(this.btnDangXuat);
@@ -155,7 +159,7 @@
             this.panelLeftSD.Controls.Add(this.btnBaoCaoSuCo);
             this.panelLeftSD.Location = new System.Drawing.Point(0, 106);
             this.panelLeftSD.Name = "panelLeftSD";
-            this.panelLeftSD.Size = new System.Drawing.Size(329, 431);
+            this.panelLeftSD.Size = new System.Drawing.Size(329, 510);
             this.panelLeftSD.TabIndex = 15;
             // 
             // panelTopSD
@@ -168,16 +172,6 @@
             this.panelTopSD.Name = "panelTopSD";
             this.panelTopSD.Size = new System.Drawing.Size(1924, 100);
             this.panelTopSD.TabIndex = 16;
-            // 
-            // guna2PictureBox1
-            // 
-            this.guna2PictureBox1.ImageRotate = 0F;
-            this.guna2PictureBox1.Location = new System.Drawing.Point(12, 12);
-            this.guna2PictureBox1.Name = "guna2PictureBox1";
-            this.guna2PictureBox1.Size = new System.Drawing.Size(317, 63);
-            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.guna2PictureBox1.TabIndex = 1;
-            this.guna2PictureBox1.TabStop = false;
             // 
             // lbTitleSD
             // 
@@ -198,6 +192,33 @@
             this.panelFormSD.Name = "panelFormSD";
             this.panelFormSD.Size = new System.Drawing.Size(1534, 878);
             this.panelFormSD.TabIndex = 17;
+            // 
+            // btnDangKyTamVang
+            // 
+            this.btnDangKyTamVang.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnDangKyTamVang.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnDangKyTamVang.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnDangKyTamVang.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnDangKyTamVang.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnDangKyTamVang.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.btnDangKyTamVang.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDangKyTamVang.ForeColor = System.Drawing.Color.Black;
+            this.btnDangKyTamVang.Location = new System.Drawing.Point(25, 373);
+            this.btnDangKyTamVang.Name = "btnDangKyTamVang";
+            this.btnDangKyTamVang.Size = new System.Drawing.Size(277, 66);
+            this.btnDangKyTamVang.TabIndex = 15;
+            this.btnDangKyTamVang.Text = "Đăng ký tạm vắng";
+            // 
+            // guna2PictureBox1
+            // 
+            this.guna2PictureBox1.Image = global::DMIS.Winform.Properties.Resources.ouwhite;
+            this.guna2PictureBox1.ImageRotate = 0F;
+            this.guna2PictureBox1.Location = new System.Drawing.Point(12, 12);
+            this.guna2PictureBox1.Name = "guna2PictureBox1";
+            this.guna2PictureBox1.Size = new System.Drawing.Size(317, 63);
+            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.guna2PictureBox1.TabIndex = 1;
+            this.guna2PictureBox1.TabStop = false;
             // 
             // FrmStudentDashBoard
             // 
@@ -232,5 +253,6 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel lbTitleSD;
         private Guna.UI2.WinForms.Guna2Panel panelFormSD;
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox1;
+        private Guna.UI2.WinForms.Guna2Button btnDangKyTamVang;
     }
 }
