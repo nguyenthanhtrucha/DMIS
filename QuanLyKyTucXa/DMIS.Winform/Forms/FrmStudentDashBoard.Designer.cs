@@ -128,6 +128,7 @@
             this.btnDangKyGiaHan.Size = new System.Drawing.Size(277, 66);
             this.btnDangKyGiaHan.TabIndex = 13;
             this.btnDangKyGiaHan.Text = "Đăng ký gia hạn";
+            this.btnDangKyGiaHan.Click += new System.EventHandler(this.btnDangKyGiaHan_Click);
             // 
             // btnDangKyTraPhong
             // 
@@ -144,6 +145,7 @@
             this.btnDangKyTraPhong.Size = new System.Drawing.Size(277, 66);
             this.btnDangKyTraPhong.TabIndex = 14;
             this.btnDangKyTraPhong.Text = "Đăng ký trả phòng";
+            this.btnDangKyTraPhong.Click += new System.EventHandler(this.btnDangKyTraPhong_Click);
             // 
             // panelLeftSD
             // 
