@@ -17,7 +17,6 @@ namespace DMIS.Winform.Forms
         public FrmSDThongTinHoaDon()
         {
             InitializeComponent();
-            this.Load += FrmSDThongTinHoaDon_Load;
             dgvHoaDon.CellClick += dgvHoaDon_CellClick;
         }
 
@@ -91,18 +90,24 @@ namespace DMIS.Winform.Forms
             dgvHoaDon.Columns["NgayHetHan"].HeaderText = "Ngày hết hạn";
 
             dgvHoaDon.EnableHeadersVisualStyles = false;
-            dgvHoaDon.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Times New Roman", 13, FontStyle.Bold);
+            dgvHoaDon.ColumnHeadersDefaultCellStyle.Font =new Font("Times New Roman", 13, FontStyle.Bold);
 
-            dgvHoaDon.DefaultCellStyle.Font =
-                new Font("Times New Roman", 13);
+            dgvHoaDon.DefaultCellStyle.Font =new Font("Times New Roman", 13);
 
-            dgvHoaDon.ColumnHeadersHeightSizeMode =
-                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
+            dgvHoaDon.ColumnHeadersHeightSizeMode =DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvHoaDon.ColumnHeadersHeight = 35;
 
-            dgvHoaDon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvHoaDon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+
+            dgvHoaDon.Columns["MaHoaDon"].Width = 180;
+            dgvHoaDon.Columns["Thang"].Width = 70;
+            dgvHoaDon.Columns["Nam"].Width = 70;
+            dgvHoaDon.Columns["TienPhong"].Width = 120;
+            dgvHoaDon.Columns["TienDien"].Width = 120;
+            dgvHoaDon.Columns["TienNuoc"].Width = 120;
+            dgvHoaDon.Columns["TongTien"].Width = 120;
+            dgvHoaDon.Columns["TrangThai"].Width = 150;
+            dgvHoaDon.Columns["NgayHetHan"].Width = 150;
         }
     }
 }

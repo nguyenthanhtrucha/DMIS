@@ -36,7 +36,7 @@ namespace DMIS.Winform.Forms
             if (dgvHoaDon.Columns.Contains("MaHD"))
             {
                 dgvHoaDon.Columns["MaHD"].HeaderText = "Mã HĐ";
-                dgvHoaDon.Columns["MaHD"].Width = 120;
+                dgvHoaDon.Columns["MaHD"].Width = 180;
             }
 
             if (dgvHoaDon.Columns.Contains("MSSV"))

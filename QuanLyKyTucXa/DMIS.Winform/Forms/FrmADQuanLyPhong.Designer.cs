@@ -28,12 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmADQuanLyPhong));
             this.dgvPhong = new Guna.UI2.WinForms.Guna2DataGridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnInPhong = new Guna.UI2.WinForms.Guna2Button();
             this.btnXoaPhong = new Guna.UI2.WinForms.Guna2Button();
             this.btnThemPhong = new Guna.UI2.WinForms.Guna2Button();
             this.btnTimPhong = new Guna.UI2.WinForms.Guna2Button();
@@ -43,10 +44,9 @@
             this.btnDonTraPhong = new Guna.UI2.WinForms.Guna2Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.cbKhuVuc = new Guna.UI2.WinForms.Guna2ComboBox();
-            this.picChuong = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.btnInPhong = new Guna.UI2.WinForms.Guna2Button();
             this.printDocument1 = new System.Drawing.Printing.PrintDocument();
             this.printPreviewDialog1 = new System.Windows.Forms.PrintPreviewDialog();
+            this.picChuong = new Guna.UI2.WinForms.Guna2PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhong)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -56,28 +56,28 @@
             // 
             // dgvPhong
             // 
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
-            this.dgvPhong.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            this.dgvPhong.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvPhong.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvPhong.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(88)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvPhong.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvPhong.ColumnHeadersHeight = 4;
             this.dgvPhong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvPhong.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvPhong.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvPhong.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
             this.dgvPhong.Location = new System.Drawing.Point(30, 384);
             this.dgvPhong.Name = "dgvPhong";
@@ -123,6 +123,23 @@
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Nhập mã Phòng";
+            // 
+            // btnInPhong
+            // 
+            this.btnInPhong.BorderThickness = 1;
+            this.btnInPhong.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnInPhong.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnInPhong.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnInPhong.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnInPhong.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.btnInPhong.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnInPhong.ForeColor = System.Drawing.Color.White;
+            this.btnInPhong.Location = new System.Drawing.Point(575, 149);
+            this.btnInPhong.Name = "btnInPhong";
+            this.btnInPhong.Size = new System.Drawing.Size(107, 45);
+            this.btnInPhong.TabIndex = 4;
+            this.btnInPhong.Text = "In";
+            this.btnInPhong.Click += new System.EventHandler(this.btnInPhong_Click);
             // 
             // btnXoaPhong
             // 
@@ -242,6 +259,7 @@
             this.btnDonTraPhong.Size = new System.Drawing.Size(290, 45);
             this.btnDonTraPhong.TabIndex = 5;
             this.btnDonTraPhong.Text = "Đơn trả phòng";
+            this.btnDonTraPhong.Click += new System.EventHandler(this.btnDonTraPhong_Click);
             // 
             // groupBox3
             // 
@@ -275,35 +293,6 @@
             this.cbKhuVuc.TabIndex = 3;
             this.cbKhuVuc.SelectedIndexChanged += new System.EventHandler(this.cbKhuVuc_SelectedIndexChanged);
             // 
-            // picChuong
-            // 
-            this.picChuong.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.picChuong.Image = global::DMIS.Winform.Properties.Resources.Chuong;
-            this.picChuong.ImageRotate = 0F;
-            this.picChuong.Location = new System.Drawing.Point(1178, 21);
-            this.picChuong.Name = "picChuong";
-            this.picChuong.Size = new System.Drawing.Size(53, 45);
-            this.picChuong.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picChuong.TabIndex = 6;
-            this.picChuong.TabStop = false;
-            // 
-            // btnInPhong
-            // 
-            this.btnInPhong.BorderThickness = 1;
-            this.btnInPhong.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnInPhong.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnInPhong.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnInPhong.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnInPhong.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.btnInPhong.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInPhong.ForeColor = System.Drawing.Color.White;
-            this.btnInPhong.Location = new System.Drawing.Point(575, 149);
-            this.btnInPhong.Name = "btnInPhong";
-            this.btnInPhong.Size = new System.Drawing.Size(107, 45);
-            this.btnInPhong.TabIndex = 4;
-            this.btnInPhong.Text = "In";
-            this.btnInPhong.Click += new System.EventHandler(this.btnInPhong_Click);
-            // 
             // printDocument1
             // 
             this.printDocument1.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(this.printDocument1_PrintPage);
@@ -317,6 +306,18 @@
             this.printPreviewDialog1.Icon = ((System.Drawing.Icon)(resources.GetObject("printPreviewDialog1.Icon")));
             this.printPreviewDialog1.Name = "printPreviewDialog1";
             this.printPreviewDialog1.Visible = false;
+            // 
+            // picChuong
+            // 
+            this.picChuong.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picChuong.Image = global::DMIS.Winform.Properties.Resources.Chuong;
+            this.picChuong.ImageRotate = 0F;
+            this.picChuong.Location = new System.Drawing.Point(1178, 21);
+            this.picChuong.Name = "picChuong";
+            this.picChuong.Size = new System.Drawing.Size(53, 45);
+            this.picChuong.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picChuong.TabIndex = 6;
+            this.picChuong.TabStop = false;
             // 
             // FrmADQuanLyPhong
             // 

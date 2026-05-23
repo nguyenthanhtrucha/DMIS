@@ -79,7 +79,7 @@ CREATE TABLE KHUVUC
 (
     MaKV VARCHAR(10) PRIMARY KEY,
     TenKV NVARCHAR(50) NOT NULL,
-    GioiTinh VARCHAR(10) NOT NULL CHECK (GioiTinh IN ('Nam', 'Nu'))
+    GioiTinh NVARCHAR(10) NOT NULL CHECK (GioiTinh IN (N'Nam', N'Nữ'))
 );
 
 GO
@@ -101,15 +101,15 @@ GO
 
     GiaPhong DECIMAL(18,0) NOT NULL DEFAULT 600000,
 
-    TrangThaiPHG VARCHAR(20)
+    TrangThaiPHG NVARCHAR(20)
     NOT NULL
-    DEFAULT 'AVAILABLE'
+    DEFAULT N'Còn trống'
     CHECK (
         TrangThaiPHG IN
         (
-            'AVAILABLE',
-            'FULL',
-            'MAINTENANCE'
+            N'Còn trống',
+            N'Đã đầy',
+            N'Bảo trì'
         )
     ),
 
@@ -118,11 +118,9 @@ GO
     FOREIGN KEY (MaKV) REFERENCES KHUVUC(MaKV)
 );
 GO
-
 /* =========================================================
    SINHVIEN
 ========================================================= */
-
 CREATE TABLE SINHVIEN
 (
     MSSV VARCHAR(20) PRIMARY KEY,
@@ -131,7 +129,7 @@ CREATE TABLE SINHVIEN
 
     Ten NVARCHAR(50) NOT NULL,
 
-    GioiTinh VARCHAR(10) NOT NULL CHECK (GioiTinh IN ('Nam', 'Nu')),
+    GioiTinh NVARCHAR(10) NOT NULL CHECK (GioiTinh IN (N'Nam', N'Nữ')),
 
     NamSinh INT CHECK (NamSinh >= 1990),
 
@@ -142,8 +140,10 @@ CREATE TABLE SINHVIEN
 
     SDT VARCHAR(15),
 
-    TrangThai VARCHAR(20) DEFAULT 'ACTIVE' 
-        CHECK (TrangThai IN('ACTIVE','TEMPORARY_ABSENT','LEFT')),
+    TrangThai NVARCHAR(20) DEFAULT N'Đang ở'
+        CHECK (TrangThai IN (N'Đang ở', N'Tạm vắng', N'Đã rời')),
+
+    NgaySinh DATE NULL,
 
     MaTK VARCHAR(50) UNIQUE,
 
@@ -161,11 +161,9 @@ CREATE TABLE SINHVIEN
 );
 
 GO
-
 /* =========================================================
    DON DANG KY
 ========================================================= */
-
 CREATE TABLE DONDANGKY
 (
     MaDK VARCHAR(20) PRIMARY KEY,
@@ -176,16 +174,16 @@ CREATE TABLE DONDANGKY
 
     DiemUT FLOAT DEFAULT 0,
 
-    MinhChung NVARCHAR(255),
+    MinhChung NVARCHAR(500) NULL,
 
-    TrangThaiDK VARCHAR(20)
-    DEFAULT 'PENDING'
+    TrangThaiDK NVARCHAR(20)
+    DEFAULT N'Chờ duyệt'
     CHECK (
         TrangThaiDK IN
         (
-            'PENDING',
-            'APPROVED',
-            'REJECTED'
+            N'Chờ duyệt',
+            N'Đã duyệt',
+            N'Từ chối'
         )
     ),
 
@@ -216,14 +214,14 @@ CREATE TABLE HOPDONG
 
     DieuKhoan NVARCHAR(MAX),
 
-    TrangThaiHD VARCHAR(20)
-    DEFAULT 'ACTIVE'
+    TrangThaiHD NVARCHAR(20)
+    DEFAULT N'Còn hiệu lực'
     CHECK (
         TrangThaiHD IN
         (
-            'ACTIVE',
-            'EXPIRED',
-            'TERMINATED'
+            N'Còn hiệu lực',
+            N'Hết hạn',
+            N'Đã chấm dứt'
         )
     ),
 
@@ -250,14 +248,14 @@ CREATE TABLE LUUTRU
 
     NgayRoi DATE,
 
-    TrangThai VARCHAR(20)
-    DEFAULT 'ACTIVE'
+    TrangThai NVARCHAR(20)
+    DEFAULT N'Đang ở'
     CHECK (
         TrangThai IN
         (
-            'ACTIVE',
-            'TEMPORARY_ABSENT',
-            'LEFT'
+            N'Đang ở',
+            N'Tạm vắng',
+            N'Đã rời'
         )
     ),
 
@@ -288,14 +286,14 @@ CREATE TABLE TAMVANG
 
     NgayKT DATE NOT NULL,
 
-    TrangThai VARCHAR(20)
-    DEFAULT 'PENDING'
+    TrangThai NVARCHAR(20)
+    DEFAULT N'Chờ duyệt'
     CHECK (
         TrangThai IN
         (
-            'PENDING',
-            'APPROVED',
-            'REJECTED'
+            N'Chờ duyệt',
+            N'Đã duyệt',
+            N'Từ chối'
         )
     ),
 
@@ -306,11 +304,9 @@ CREATE TABLE TAMVANG
 );
 
 GO
-
 /* =========================================================
    DON TRA PHONG
 ========================================================= */
-
 CREATE TABLE DONTRAPHONG
 (
     MaTraPHG VARCHAR(20) PRIMARY KEY,
@@ -321,14 +317,14 @@ CREATE TABLE DONTRAPHONG
 
     DieuKienHpD NVARCHAR(500),
 
-    KQTraPHG VARCHAR(20)
-    DEFAULT 'PENDING'
+    KQTraPHG NVARCHAR(20)
+    DEFAULT N'Chờ duyệt'
     CHECK (
         KQTraPHG IN
         (
-            'PENDING',
-            'APPROVED',
-            'REJECTED'
+            N'Chờ duyệt',
+            N'Đã duyệt',
+            N'Từ chối'
         )
     ),
 
@@ -336,6 +332,91 @@ CREATE TABLE DONTRAPHONG
 
     FOREIGN KEY (MSSV)
         REFERENCES SINHVIEN(MSSV)
+);
+
+GO
+/* =========================================================
+   SU CO
+========================================================= */
+CREATE TABLE SUCO
+(
+    MaSC VARCHAR(20) PRIMARY KEY,
+
+    MSSV VARCHAR(20) NOT NULL,
+
+    MaPHG VARCHAR(20) NOT NULL,
+
+    MoTa NVARCHAR(500) NOT NULL,
+
+    ViTri NVARCHAR(200),
+
+    HinhAnh VARBINARY(MAX) NULL,
+
+    MucDo NVARCHAR(20)
+    DEFAULT N'Bình thường'
+    CHECK (
+        MucDo IN
+        (
+            N'Bình thường',
+            N'Khẩn cấp'
+        )
+    ),
+
+    TrangThaiSC NVARCHAR(20)
+    DEFAULT N'Chờ xử lý'
+    CHECK (
+        TrangThaiSC IN
+        (
+            N'Chờ xử lý',
+            N'Đang xử lý',
+            N'Đã xử lý'
+        )
+    ),
+
+    NgayBC DATE DEFAULT GETDATE(),
+
+    CreatedAt DATETIME DEFAULT GETDATE(),
+
+    FOREIGN KEY (MSSV)
+        REFERENCES SINHVIEN(MSSV),
+
+    FOREIGN KEY (MaPHG)
+        REFERENCES PHONG(MaPHG)
+);
+
+GO
+--DIENNUOC_PHONG======================================================
+ 
+CREATE TABLE DIENNUOC_PHONG
+(
+    MaDN VARCHAR(20) PRIMARY KEY,
+
+    MaPHG VARCHAR(20) NOT NULL,
+
+    Thang INT NOT NULL
+    CHECK (Thang BETWEEN 1 AND 12),
+
+    Nam INT NOT NULL CHECK (Nam >= 2024),
+
+    SoDien DECIMAL(12,2) NOT NULL DEFAULT 0,
+
+    DonGiaDien DECIMAL(12,2) NOT NULL DEFAULT 0,
+
+    SoNuoc DECIMAL(12,2) NOT NULL DEFAULT 0,
+
+    DonGiaNuoc DECIMAL(12,2) NOT NULL DEFAULT 0,
+
+    TienDienPhong AS (SoDien * DonGiaDien) PERSISTED,
+
+    TienNuocPhong AS (SoNuoc * DonGiaNuoc) PERSISTED,
+
+    CreatedAt DATETIME DEFAULT GETDATE(),
+
+    CONSTRAINT FK_DN_PHONG 
+    FOREIGN KEY (MaPHG) REFERENCES PHONG(MaPHG),
+
+    CONSTRAINT UQ_DN_PHONG_THANG_NAM 
+    UNIQUE (MaPHG, Thang, Nam)
 );
 
 GO
@@ -351,6 +432,8 @@ CREATE TABLE HOADON
 
     MaHopDong VARCHAR(20) NOT NULL,
 
+    MaDN VARCHAR(20) NULL,
+
     Thang INT NOT NULL
     CHECK (Thang BETWEEN 1 AND 12),
 
@@ -365,14 +448,14 @@ CREATE TABLE HOADON
 
     TongTien AS(TienPhong + TienDien +  TienNuoc) PERSISTED,
 
-    TrangThaiHD VARCHAR(20)
-    DEFAULT 'UNPAID'
+    TrangThaiHD NVARCHAR(20)
+    DEFAULT N'Chưa thanh toán'
     CHECK (
         TrangThaiHD IN
         (
-            'UNPAID',
-            'PAID',
-            'OVERDUE'
+            N'Chưa thanh toán',
+            N'Đã thanh toán',
+            N'Quá hạn'
         )
     ),
 
@@ -383,6 +466,8 @@ CREATE TABLE HOADON
     FOREIGN KEY (MSSV) REFERENCES SINHVIEN(MSSV),
 
     FOREIGN KEY (MaHopDong) REFERENCES HOPDONG(MaHD),
+
+    FOREIGN KEY (MaDN) REFERENCES DIENNUOC_PHONG(MaDN),
 
     CONSTRAINT UQ_HOADON UNIQUE (MSSV, Thang, Nam)
 );
@@ -417,65 +502,4 @@ CREATE TABLE THANHTOAN
 );
 
 GO
-
-/* =========================================================
-   SU CO
-========================================================= */
-
-CREATE TABLE SUCO
-(
-    MaSC VARCHAR(20) PRIMARY KEY,
-
-    MSSV VARCHAR(20) NOT NULL,
-
-    MaPHG VARCHAR(20) NOT NULL,
-
-    MoTa NVARCHAR(500) NOT NULL,
-
-    ViTri NVARCHAR(200),
-
-    MucDo VARCHAR(20)
-    DEFAULT 'NORMAL'
-    CHECK (
-        MucDo IN
-        (
-            'NORMAL',
-            'URGENT'
-        )
-    ),
-
-    TrangThaiSC VARCHAR(20)
-    DEFAULT 'PENDING'
-    CHECK (
-        TrangThaiSC IN
-        (
-            'PENDING',
-            'PROCESSING',
-            'DONE'
-        )
-    ),
-
-    NgayBC DATE DEFAULT GETDATE(),
-
-    CreatedAt DATETIME DEFAULT GETDATE(),
-
-    FOREIGN KEY (MSSV)
-        REFERENCES SINHVIEN(MSSV),
-
-    FOREIGN KEY (MaPHG)
-        REFERENCES PHONG(MaPHG)
-);
-
-USE DMIS_database;
-GO
-
-ALTER TABLE DONDANGKY
-ALTER COLUMN MinhChung NVARCHAR(500) NULL;
-GO
-
-USE DMIS_database;
-GO
-
-ALTER TABLE SINHVIEN
-ADD NgaySinh DATE;
- GO
+ 

@@ -163,6 +163,7 @@
             this.btnGuiGiaHan.Size = new System.Drawing.Size(128, 45);
             this.btnGuiGiaHan.TabIndex = 46;
             this.btnGuiGiaHan.Text = "Gửi ";
+            this.btnGuiGiaHan.Click += new System.EventHandler(this.btnGuiGiaHan_Click);
             // 
             // label3
             // 
@@ -192,6 +193,7 @@
             this.Controls.Add(this.label2);
             this.Name = "FrmSDDangKyGiaHan";
             this.Text = "FrmSDDangKyGiaHan";
+            this.Load += new System.EventHandler(this.FrmSDDangKyGiaHan_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

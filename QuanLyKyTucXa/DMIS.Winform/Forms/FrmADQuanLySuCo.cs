@@ -59,9 +59,7 @@ namespace DMIS.Winform.Forms
             if (dgvSuCo.Columns.Contains("ViTri"))
                 dgvSuCo.Columns["ViTri"].Visible = false;
 
-            if (dgvSuCo.Columns.Contains("HinhAnh"))
-                dgvSuCo.Columns["HinhAnh"].Visible = false;
-
+   
             dgvSuCo.EnableHeadersVisualStyles = false;
             dgvSuCo.ColumnHeadersDefaultCellStyle.Font =new System.Drawing.Font("Times New Roman", 13, System.Drawing.FontStyle.Bold);
             dgvSuCo.DefaultCellStyle.Font =new System.Drawing.Font("Times New Roman", 12, System.Drawing.FontStyle.Regular);
@@ -96,7 +94,7 @@ namespace DMIS.Winform.Forms
             txtMoTaSuCo.Text = row.Cells["MoTa"].Value?.ToString();
             txtMucDo.Text = row.Cells["MucDo"].Value?.ToString();
 
-            byte[] bytes = row.Cells["HinhAnh"].Value as byte[];
+            byte[] bytes = suCoService.LayHinhAnhSuCo(maSCDangChon);
             HienThiAnh(bytes);
 
             string trangThai = row.Cells["TrangThai"].Value?.ToString();
@@ -218,7 +216,8 @@ namespace DMIS.Winform.Forms
 
                     ws.Cell(excelRow, 4).Style.Alignment.WrapText = true;
 
-                    var imgBytes = row.Cells["HinhAnh"].Value as byte[];
+                    var maSC = row.Cells["MaSC"].Value?.ToString();
+                    var imgBytes = suCoService.LayHinhAnhSuCo(maSC);
 
                     if (imgBytes != null && imgBytes.Length > 0)
                     {

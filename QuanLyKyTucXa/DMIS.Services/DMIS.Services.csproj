@@ -91,12 +91,14 @@
   <ItemGroup>
     <Compile Include="AuthService.cs" />
     <Compile Include="DangKyService.cs" />
+    <Compile Include="GiaHanService.cs" />
     <Compile Include="HoaDonService.cs" />
     <Compile Include="HopDongService.cs" />
     <Compile Include="PhongService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SinhVienService.cs" />
     <Compile Include="SuCoService.cs" />
+    <Compile Include="TraPhongService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DMIS.DataAccess\DMIS.DataAccess.csproj">
@@ -111,6 +113,9 @@
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

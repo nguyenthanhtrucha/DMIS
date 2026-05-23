@@ -111,11 +111,23 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Forms\FrmADDonTraPhong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADDonTraPhong.Designer.cs">
+      <DependentUpon>FrmADDonTraPhong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmAdminDashBoard.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\FrmAdminDashBoard.Designer.cs">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyDonGiaHan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyDonGiaHan.Designer.cs">
+      <DependentUpon>FrmADQuanLyDonGiaHan.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmADQuanLyHoaDon.cs">
       <SubType>Form</SubType>
@@ -177,6 +189,18 @@
     <Compile Include="Forms\FrmSDBaoCaoSuCo.Designer.cs">
       <DependentUpon>FrmSDBaoCaoSuCo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmSDDangKyGiaHan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSDDangKyGiaHan.Designer.cs">
+      <DependentUpon>FrmSDDangKyGiaHan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSDDangKyTraPhong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSDDangKyTraPhong.Designer.cs">
+      <DependentUpon>FrmSDDangKyTraPhong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmSDLuuTru.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -205,8 +229,14 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Themes\ColorTheme.cs" />
+    <EmbeddedResource Include="Forms\FrmADDonTraPhong.resx">
+      <DependentUpon>FrmADDonTraPhong.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmAdminDashBoard.resx">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADQuanLyDonGiaHan.resx">
+      <DependentUpon>FrmADQuanLyDonGiaHan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmADQuanLyHoaDon.resx">
       <DependentUpon>FrmADQuanLyHoaDon.cs</DependentUpon>
@@ -237,6 +267,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmSDBaoCaoSuCo.resx">
       <DependentUpon>FrmSDBaoCaoSuCo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSDDangKyGiaHan.resx">
+      <DependentUpon>FrmSDDangKyGiaHan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSDDangKyTraPhong.resx">
+      <DependentUpon>FrmSDDangKyTraPhong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmSDLuuTru.resx">
       <DependentUpon>FrmSDLuuTru.cs</DependentUpon>

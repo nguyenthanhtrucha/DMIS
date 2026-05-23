@@ -112,6 +112,7 @@
             this.btnLuuGiaHan.Size = new System.Drawing.Size(128, 45);
             this.btnLuuGiaHan.TabIndex = 39;
             this.btnLuuGiaHan.Text = "Lưu";
+            this.btnLuuGiaHan.Click += new System.EventHandler(this.btnLuuGiaHan_Click);
             // 
             // label3
             // 
@@ -138,6 +139,7 @@
             this.Controls.Add(this.tsMoGiaHan);
             this.Name = "FrmADQuanLyDonGiaHan";
             this.Text = "FrmADQuanLyDonGiaHan";
+            this.Load += new System.EventHandler(this.FrmADQuanLyDonGiaHan_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

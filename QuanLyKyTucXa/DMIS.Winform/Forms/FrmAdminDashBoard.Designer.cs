@@ -194,6 +194,7 @@
             this.btnDonGiaHan.Size = new System.Drawing.Size(343, 66);
             this.btnDonGiaHan.TabIndex = 11;
             this.btnDonGiaHan.Text = "Quản lý Đơn Gia Hạn";
+            this.btnDonGiaHan.Click += new System.EventHandler(this.btnDonGiaHan_Click);
             // 
             // btnQuanLyPhong
             // 

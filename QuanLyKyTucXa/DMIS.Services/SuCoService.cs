@@ -83,7 +83,6 @@ namespace DMIS.Services
                         MucDo = sc.MucDo,
                         TrangThai = sc.TrangThaiSC,
                         NgayBaoCao = sc.NgayBC,
-                        HinhAnh = sc.HinhAnh
                     })
                     .ToList();
             }
@@ -132,6 +131,16 @@ namespace DMIS.Services
                 db.SaveChanges();
 
                 return true;
+            }
+        }
+        public byte[] LayHinhAnhSuCo(string maSC)
+        {
+            using (var db = new DMIS_dbEntities())
+            {
+                return db.SUCOes
+                    .Where(x => x.MaSC == maSC)
+                    .Select(x => x.HinhAnh)
+                    .FirstOrDefault();
             }
         }
     }

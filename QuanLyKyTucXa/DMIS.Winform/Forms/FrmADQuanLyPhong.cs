@@ -296,5 +296,12 @@ namespace DMIS.Winform.Forms
 
             dgvPhong.RowTemplate.Height = 35;
         }
+
+        private void btnDonTraPhong_Click(object sender, EventArgs e)
+        {
+            FrmADDonTraPhong frm=new FrmADDonTraPhong();
+            frm.Show();
+
+        }
     }
 }
