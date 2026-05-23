@@ -58,7 +58,7 @@ namespace DMIS.Winform.Forms
             string ten = txtTen.Text.Trim();
             string email = txtEmail.Text.Trim();
             string sdt = txtSDT.Text.Trim();
-            string gioiTinh = rbNam.Checked ? "Nam" : "Nu";
+            string gioiTinh = rbNam.Checked ? "Nam" : "Nữ";
             DateTime ngaySinh = dtNgaySinh.Value.Date;
             string tinh = cbTinh.Text.Trim();
             string diaChiChiTiet = txtDiaChiChiTiet.Text.Trim();
@@ -124,7 +124,6 @@ namespace DMIS.Winform.Forms
             cbTinh.Items.Clear();
 
             cbTinh.DropDownStyle = ComboBoxStyle.DropDown;
-            cbTinh.AutoCompleteMode = AutoCompleteMode.None;
             cbTinh.AutoCompleteSource = AutoCompleteSource.ListItems;
 
             cbTinh.Items.AddRange(new object[]

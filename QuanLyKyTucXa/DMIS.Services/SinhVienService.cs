@@ -43,9 +43,9 @@ namespace DMIS.Services
                         sv.MaLoaiUT,
                         sv.DiaChi_ChiTiet,
                         sv.DiaChi_Tinh,
-                        TrangThai = sv.TrangThai == "ACTIVE" ? "Đang ở" :
-                                    sv.TrangThai == "TEMPORARY_ABSENT" ? "Tạm vắng" :
-                                    sv.TrangThai == "LEFT" ? "Đã rời" :
+                        TrangThai = sv.TrangThai == "Đang ở" ? "Đang ở" :
+                                    sv.TrangThai == "Tạm vắng" ? "Tạm vắng" :
+                                    sv.TrangThai == "Đã rời" ? "Đã rời" :
                                     sv.TrangThai,
                         MaHopDong = db.HOPDONGs
                                 .Where(hd => hd.MSSV == sv.MSSV)
@@ -101,9 +101,9 @@ namespace DMIS.Services
                         sv.DiaChi_ChiTiet,
                         sv.DiaChi_Tinh,
 
-                        TrangThai = sv.TrangThai == "ACTIVE" ? "Đang ở" :
-                                    sv.TrangThai == "TEMPORARY_ABSENT" ? "Tạm vắng" :
-                                    sv.TrangThai == "LEFT" ? "Đã rời" :
+                        TrangThai = sv.TrangThai == "Đang ở" ? "Đang ở" :
+                                    sv.TrangThai == "Tạm vắng" ? "Tạm vắng" :
+                                    sv.TrangThai == "Đã rời" ? "Đã rời" :
                                     sv.TrangThai,
 
                         MaHopDong = db.HOPDONGs
@@ -184,14 +184,14 @@ namespace DMIS.Services
                 sv.TrangThai = svMoi.TrangThai;
 
                 var hd = db.HOPDONGs
-                    .FirstOrDefault(x => x.MSSV == svMoi.MSSV && x.TrangThaiHD == "ACTIVE");
+                    .FirstOrDefault(x => x.MSSV == svMoi.MSSV && x.TrangThaiHD == "Đang ở");
 
                 if (hd != null)
                 {
                     hd.MaPHG = svMoi.MaPHG;
                     hd.NgayBD = ngayBD.Date;
                     hd.NgayKT = ngayKT.Date;
-                    hd.TrangThaiHD = "ACTIVE";
+                    hd.TrangThaiHD = "Đang ở";
                 }
                 else if (!string.IsNullOrWhiteSpace(svMoi.MaPHG))
                 {
@@ -202,7 +202,7 @@ namespace DMIS.Services
                         MaPHG = svMoi.MaPHG,
                         NgayBD = ngayBD.Date,
                         NgayKT = ngayKT.Date,
-                        TrangThaiHD = "ACTIVE",
+                        TrangThaiHD = "Đang ở",
                         DieuKhoan = "Hợp đồng lưu trú ký túc xá"
                     };
 
@@ -238,20 +238,17 @@ namespace DMIS.Services
                         MaPHG = sv.MaPHG,
 
                         NgayBD = db.HOPDONGs
-                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "ACTIVE")
-                            .OrderByDescending(hd => hd.NgayBD)
+                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "Còn hiệu lực").OrderByDescending(hd => hd.NgayBD)
                             .Select(hd => (DateTime?)hd.NgayBD)
                             .FirstOrDefault(),
 
                         NgayKT = db.HOPDONGs
-                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "ACTIVE")
-                            .OrderByDescending(hd => hd.NgayBD)
+                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "Còn hiệu lực").OrderByDescending(hd => hd.NgayBD)
                             .Select(hd => (DateTime?)hd.NgayKT)
                             .FirstOrDefault(),
 
                         TrangThaiHD = db.HOPDONGs
-                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "ACTIVE")
-                            .OrderByDescending(hd => hd.NgayBD)
+                            .Where(hd => hd.MSSV == sv.MSSV && hd.TrangThaiHD == "Còn hiệu lực").OrderByDescending(hd => hd.NgayBD)
                             .Select(hd => hd.TrangThaiHD)
                             .FirstOrDefault()
                     })

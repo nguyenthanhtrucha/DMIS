@@ -117,6 +117,12 @@
     <Compile Include="Forms\FrmAdminDashBoard.Designer.cs">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmADQuanLyHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADQuanLyHoaDon.Designer.cs">
+      <DependentUpon>FrmADQuanLyHoaDon.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmADQuanLyHopDong.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -140,6 +146,12 @@
     </Compile>
     <Compile Include="Forms\FrmADQuanLySuCo.Designer.cs">
       <DependentUpon>FrmADQuanLySuCo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmADTaoHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmADTaoHoaDon.Designer.cs">
+      <DependentUpon>FrmADTaoHoaDon.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmADTaoHopDong.cs">
       <SubType>Form</SubType>
@@ -171,6 +183,12 @@
     <Compile Include="Forms\FrmSDLuuTru.Designer.cs">
       <DependentUpon>FrmSDLuuTru.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmSDThongTinHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSDThongTinHoaDon.Designer.cs">
+      <DependentUpon>FrmSDThongTinHoaDon.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmStudentDashBoard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -190,6 +208,9 @@
     <EmbeddedResource Include="Forms\FrmAdminDashBoard.resx">
       <DependentUpon>FrmAdminDashBoard.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADQuanLyHoaDon.resx">
+      <DependentUpon>FrmADQuanLyHoaDon.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmADQuanLyHopDong.resx">
       <DependentUpon>FrmADQuanLyHopDong.cs</DependentUpon>
     </EmbeddedResource>
@@ -201,6 +222,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmADQuanLySuCo.resx">
       <DependentUpon>FrmADQuanLySuCo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmADTaoHoaDon.resx">
+      <DependentUpon>FrmADTaoHoaDon.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmADTaoHopDong.resx">
       <DependentUpon>FrmADTaoHopDong.cs</DependentUpon>
@@ -216,6 +240,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmSDLuuTru.resx">
       <DependentUpon>FrmSDLuuTru.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSDThongTinHoaDon.resx">
+      <DependentUpon>FrmSDThongTinHoaDon.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmStudentDashBoard.resx">
       <DependentUpon>FrmStudentDashBoard.cs</DependentUpon>
@@ -252,6 +279,10 @@
     <ProjectReference Include="..\DMIS.DataAccess\DMIS.DataAccess.csproj">
       <Project>{b0d70d75-6cbb-4f19-a6d7-64587738a339}</Project>
       <Name>DMIS.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DMIS.Models\DMIS.Models.csproj">
+      <Project>{a810723e-b901-484d-ba13-8b0952be4811}</Project>
+      <Name>DMIS.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\DMIS.Services\DMIS.Services.csproj">
       <Project>{90f107cb-d7c2-4aa6-a140-5a124d7c5aea}</Project>

@@ -18,6 +18,7 @@ namespace DMIS.Services
             public DateTime? NgayBaoCao { get; set; }
             public byte[] HinhAnh { get; set; }
         }
+
         public void GuiSuCo(string mssv, string maPhong, string moTa, string mucDo, byte[] hinhAnh)
         {
             using (var db = new DMIS_dbEntities())
@@ -31,8 +32,9 @@ namespace DMIS.Services
                     ViTri = maPhong,
                     MucDo = mucDo,
                     HinhAnh = hinhAnh,
-                    TrangThaiSC = "PENDING",
-                    NgayBC = DateTime.Now
+                    TrangThaiSC = "Chờ xử lý",
+                    NgayBC = DateTime.Now.Date,
+                    CreatedAt = DateTime.Now
                 };
 
                 db.SUCOes.Add(suCo);
@@ -53,23 +55,23 @@ namespace DMIS.Services
                 }
                 else if (boLoc == "Khẩn cấp")
                 {
-                    query = query.Where(sc => sc.MucDo == "URGENT");
+                    query = query.Where(sc => sc.MucDo == "Khẩn cấp");
                 }
-                else if (boLoc == "Chưa xử lý")
+                else if (boLoc == "Chờ xử lý" || boLoc == "Chưa xử lý")
                 {
-                    query = query.Where(sc => sc.TrangThaiSC == "PENDING");
+                    query = query.Where(sc => sc.TrangThaiSC == "Chờ xử lý");
                 }
                 else if (boLoc == "Đang xử lý")
                 {
-                    query = query.Where(sc => sc.TrangThaiSC == "PROCESSING");
+                    query = query.Where(sc => sc.TrangThaiSC == "Đang xử lý");
                 }
                 else if (boLoc == "Đã xử lý")
                 {
-                    query = query.Where(sc => sc.TrangThaiSC == "DONE");
+                    query = query.Where(sc => sc.TrangThaiSC == "Đã xử lý");
                 }
 
                 return query
-                    .OrderBy(sc => sc.MucDo == "URGENT" ? 0 : 1)
+                    .OrderBy(sc => sc.MucDo == "Khẩn cấp" ? 0 : 1)
                     .ThenByDescending(sc => sc.NgayBC)
                     .Select(sc => new
                     {
@@ -77,38 +79,21 @@ namespace DMIS.Services
                         MSSV = sc.MSSV,
                         Phong = sc.MaPHG,
                         MoTa = sc.MoTa,
-
-                        MucDo = sc.MucDo == "URGENT" ? "Khẩn cấp" :
-                                sc.MucDo == "NORMAL" ? "Bình thường" :
-                                sc.MucDo,
-
-                        TrangThai = sc.TrangThaiSC == "PENDING" ? "Chưa xử lý" :
-                                    sc.TrangThaiSC == "PROCESSING" ? "Đang xử lý" :
-                                    sc.TrangThaiSC == "DONE" ? "Đã xử lý" :
-                                    sc.TrangThaiSC,
-
+                        ViTri = sc.ViTri,
+                        MucDo = sc.MucDo,
+                        TrangThai = sc.TrangThaiSC,
                         NgayBaoCao = sc.NgayBC,
                         HinhAnh = sc.HinhAnh
                     })
-.ToList();
+                    .ToList();
             }
         }
 
         public bool XacNhanXuLy(string maSC)
         {
-            using (var db = new DMIS_dbEntities())
-            {
-                var sc = db.SUCOes.FirstOrDefault(x => x.MaSC == maSC);
-
-                if (sc == null)
-                    return false;
-
-                sc.TrangThaiSC = "DONE";
-                db.SaveChanges();
-
-                return true;
-            }
+            return CapNhatTrangThai(maSC, "Đã xử lý");
         }
+
         public bool CapNhatHinhAnh(string maSC, byte[] hinhAnh)
         {
             using (var db = new DMIS_dbEntities())
@@ -134,9 +119,18 @@ namespace DMIS.Services
                 if (sc == null)
                     return false;
 
-                sc.TrangThaiSC = trangThai;
+                if (sc.TrangThaiSC == "Đã xử lý")
+                    return false;
 
+                if (trangThai == "Đang xử lý" && sc.TrangThaiSC != "Chờ xử lý")
+                    return false;
+
+                if (trangThai == "Đã xử lý" && sc.TrangThaiSC != "Đang xử lý")
+                    return false;
+
+                sc.TrangThaiSC = trangThai;
                 db.SaveChanges();
+
                 return true;
             }
         }

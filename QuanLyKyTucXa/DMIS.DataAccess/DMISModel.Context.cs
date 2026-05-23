@@ -40,6 +40,7 @@ namespace DMIS.DataAccess
         public virtual DbSet<THANHTOAN> THANHTOANs { get; set; }
         public virtual DbSet<DONTRAPHONG> DONTRAPHONGs { get; set; }
         public virtual DbSet<SUCO> SUCOes { get; set; }
+        public virtual DbSet<DIENNUOC_PHONG> DIENNUOC_PHONG { get; set; }
     
         public virtual ObjectResult<sp_BaoCaoTongHop_Result> sp_BaoCaoTongHop(Nullable<int> nam, Nullable<int> thang)
         {

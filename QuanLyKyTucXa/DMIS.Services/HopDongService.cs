@@ -22,10 +22,7 @@ namespace DMIS.Services
                         h.MaPHG,
                         h.NgayBD,
                         h.NgayKT,
-                        TrangThai =
-                            h.TrangThaiHD == "ACTIVE" ? "Còn hạn" :
-                            h.TrangThaiHD == "EXPIRED" ? "Hết hạn" :
-                            "Đã kết thúc"
+                        TrangThai = h.TrangThaiHD
                     })
                     .ToList();
             }
@@ -39,7 +36,7 @@ namespace DMIS.Services
                     .Where(h =>
                         h.MaHD.Contains(keyword) ||
                         h.MSSV.Contains(keyword) ||
-                        h.SINHVIEN.Ten.Equals(keyword) ||                        
+                        h.SINHVIEN.Ten.Equals(keyword) ||
                         h.MaPHG.Contains(keyword))
                     .Select(h => new
                     {
@@ -51,10 +48,7 @@ namespace DMIS.Services
                         h.MaPHG,
                         h.NgayBD,
                         h.NgayKT,
-                        TrangThai =
-                            h.TrangThaiHD == "ACTIVE" ? "Còn hạn" :
-                            h.TrangThaiHD == "EXPIRED" ? "Hết hạn" :
-                            "Đã kết thúc"
+                        TrangThai = h.TrangThaiHD
                     })
                     .ToList();
             }
@@ -69,7 +63,14 @@ namespace DMIS.Services
 
                 var maHDOut = new ObjectParameter("MaHD_OUT", typeof(string));
 
-                db.sp_TaoHopDong(mssv,ngayBD,ngayKT,tienCoc,"Hợp đồng lưu trú ký túc xá",maHDOut);
+                db.sp_TaoHopDong(
+                    mssv,
+                    ngayBD,
+                    ngayKT,
+                    tienCoc,
+                    "Hợp đồng lưu trú ký túc xá",
+                    maHDOut
+                );
 
                 return maHDOut.Value?.ToString();
             }
@@ -84,8 +85,8 @@ namespace DMIS.Services
                 if (hd == null)
                     throw new Exception("Không tìm thấy hợp đồng.");
 
-                if (hd.TrangThaiHD == "TERMINATED")
-                    throw new Exception("Hợp đồng đã kết thúc, không thể sửa.");
+                if (hd.TrangThaiHD == "Đã chấm dứt")
+                    throw new Exception("Hợp đồng đã chấm dứt, không thể sửa.");
 
                 if (ngayKT <= hd.NgayBD)
                     throw new Exception("Ngày kết thúc phải sau ngày bắt đầu.");
@@ -93,9 +94,9 @@ namespace DMIS.Services
                 hd.NgayKT = ngayKT;
 
                 if (ngayKT < DateTime.Now.Date)
-                    hd.TrangThaiHD = "EXPIRED";
+                    hd.TrangThaiHD = "Hết hạn";
                 else
-                    hd.TrangThaiHD = "ACTIVE";
+                    hd.TrangThaiHD = "Còn hiệu lực";
 
                 db.SaveChanges();
             }
@@ -110,10 +111,10 @@ namespace DMIS.Services
                 if (hd == null)
                     throw new Exception("Không tìm thấy hợp đồng.");
 
-                if (hd.TrangThaiHD == "TERMINATED")
-                    throw new Exception("Hợp đồng này đã được kết thúc trước đó.");
+                if (hd.TrangThaiHD == "Đã chấm dứt")
+                    throw new Exception("Hợp đồng này đã được chấm dứt trước đó.");
 
-                hd.TrangThaiHD = "TERMINATED";
+                hd.TrangThaiHD = "Đã chấm dứt";
                 hd.NgayKT = DateTime.Now.Date;
 
                 db.SaveChanges();

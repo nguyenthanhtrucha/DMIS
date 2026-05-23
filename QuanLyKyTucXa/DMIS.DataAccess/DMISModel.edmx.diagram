@@ -35,6 +35,9 @@
         <EntityTypeShape EntityType="DMIS_databaseModel.SUCO" Width="1.5" PointX="13.5" PointY="6" />
         <AssociationConnector Association="DMIS_databaseModel.FK__SUCO__MaPHG__29221CFB" />
         <AssociationConnector Association="DMIS_databaseModel.FK__SUCO__MSSV__282DF8C2" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.DIENNUOC_PHONG" Width="1.5" PointX="5.25" PointY="14.125" />
+        <AssociationConnector Association="DMIS_databaseModel.FK_DN_PHONG" />
+        <AssociationConnector Association="DMIS_databaseModel.FK_HOADON_DIENNUOC_PHONG" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

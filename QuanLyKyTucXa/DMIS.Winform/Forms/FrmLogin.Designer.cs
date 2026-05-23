@@ -70,8 +70,8 @@
             // 
             this.picEye.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.picEye.BackColor = System.Drawing.Color.Transparent;
-            this.picEye.BackgroundImage = global::DMIS.Winform.Properties.Resources.eye1;
-            this.picEye.Image = global::DMIS.Winform.Properties.Resources.eye;
+           this.picEye.BackgroundImage = global::DMIS.Winform.Properties.Resources.eye1;
+          this.picEye.Image = global::DMIS.Winform.Properties.Resources.eye;
             this.picEye.ImageRotate = 0F;
             this.picEye.Location = new System.Drawing.Point(1152, 640);
             this.picEye.Name = "picEye";

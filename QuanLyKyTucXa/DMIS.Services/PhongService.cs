@@ -16,37 +16,12 @@ namespace DMIS.Services
                 var query = db.PHONGs.AsQueryable();
 
                 if (trangThai != "Tất cả")
-                {
                     query = query.Where(p => p.TrangThaiPHG == trangThai);
-                }
 
                 if (gioiTinh != "Tất cả")
-                {
                     query = query.Where(p => p.KHUVUC.GioiTinh == gioiTinh);
-                }
 
                 return query.Select(p => new
-                {
-                    MaPhong = p.MaPHG,
-                    KhuVuc = p.MaKV,
-                    GioiTinh = p.KHUVUC.GioiTinh == "Nam" ? "Nam" : "Nữ",
-                    SucChua = p.SucChua,
-                    SoLuongHienTai = p.SoLuongHienTai,
-                    GiaPhong = p.GiaPhong,
-                    TrangThai = p.TrangThaiPHG == "AVAILABLE" ? "Còn trống" :
-                p.TrangThaiPHG == "FULL" ? "Phòng đã đầy" :
-                p.TrangThaiPHG == "MAINTENANCE" ? "Bảo trì" :
-                p.TrangThaiPHG
-                })
-                .ToList();
-            }
-        }
-
-        public object TimPhong(string maPhong)
-        {
-            using (var db = new DMIS_dbEntities())
-            {
-                return db.PHONGs.Where(p => p.MaPHG.Contains(maPhong)).Select(p => new
                 {
                     MaPhong = p.MaPHG,
                     KhuVuc = p.MaKV,
@@ -54,13 +29,27 @@ namespace DMIS.Services
                     SucChua = p.SucChua,
                     SoLuongHienTai = p.SoLuongHienTai,
                     GiaPhong = p.GiaPhong,
-                        TrangThai =
-                        p.TrangThaiPHG == "AVAILABLE" ? "Còn trống" :
-                        p.TrangThaiPHG == "FULL" ? "Phòng đã đầy" :
-                        p.TrangThaiPHG == "MAINTENANCE" ? "Bảo trì" :
-                        p.TrangThaiPHG
-                })
-                    .ToList();
+                    TrangThai = p.TrangThaiPHG
+                }).ToList();
+            }
+        }
+
+        public object TimPhong(string maPhong)
+        {
+            using (var db = new DMIS_dbEntities())
+            {
+                return db.PHONGs
+                    .Where(p => p.MaPHG.Contains(maPhong))
+                    .Select(p => new
+                    {
+                        MaPhong = p.MaPHG,
+                        KhuVuc = p.MaKV,
+                        GioiTinh = p.KHUVUC.GioiTinh,
+                        SucChua = p.SucChua,
+                        SoLuongHienTai = p.SoLuongHienTai,
+                        GiaPhong = p.GiaPhong,
+                        TrangThai = p.TrangThaiPHG
+                    }).ToList();
             }
         }
 
@@ -74,21 +63,21 @@ namespace DMIS.Services
                 string maKV;
 
                 if (maPhong.StartsWith("A"))
-                    maKV = "A"; // Khu nam
+                    maKV = "A";
                 else if (maPhong.StartsWith("B"))
-                    maKV = "B"; // Khu nữ
+                    maKV = "B";
                 else
                     return false;
 
-                PHONG phong = new PHONG
+                var phong = new PHONG
                 {
                     MaPHG = maPhong,
                     MaKV = maKV,
                     SucChua = 6,
                     SoLuongHienTai = 0,
-                    GiaPhong =600000,
-                    TrangThaiPHG = "AVAILABLE",
-                    CreatedAt = System.DateTime.Now
+                    GiaPhong = 500000,
+                    TrangThaiPHG = "Còn trống",
+                    CreatedAt = DateTime.Now
                 };
 
                 db.PHONGs.Add(phong);

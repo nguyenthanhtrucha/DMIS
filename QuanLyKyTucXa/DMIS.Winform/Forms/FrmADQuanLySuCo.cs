@@ -10,14 +10,16 @@ using System.Windows.Forms;
 using DMIS.Services;
 using System.IO;
 using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
 
 namespace DMIS.Winform.Forms
 {
     public partial class FrmADQuanLySuCo: Form
     {
         private readonly SuCoService suCoService = new SuCoService();
+        private byte[] anhMoi = null;
         private string maSCDangChon = "";
-         
+
         public FrmADQuanLySuCo()
         {
             InitializeComponent();
@@ -61,8 +63,8 @@ namespace DMIS.Winform.Forms
                 dgvSuCo.Columns["HinhAnh"].Visible = false;
 
             dgvSuCo.EnableHeadersVisualStyles = false;
-            dgvSuCo.ColumnHeadersDefaultCellStyle.Font = new Font("Times New Roman", 13, FontStyle.Bold);
-            dgvSuCo.DefaultCellStyle.Font = new Font("Times New Roman", 12);
+            dgvSuCo.ColumnHeadersDefaultCellStyle.Font =new System.Drawing.Font("Times New Roman", 13, System.Drawing.FontStyle.Bold);
+            dgvSuCo.DefaultCellStyle.Font =new System.Drawing.Font("Times New Roman", 12, System.Drawing.FontStyle.Regular);
         }
         private void FrmADQuanLySuCo_Load(object sender, EventArgs e)
         {
@@ -70,7 +72,7 @@ namespace DMIS.Winform.Forms
             cbBoLoc.Items.Add("Tất cả");
             cbBoLoc.Items.Add("Hôm nay");
             cbBoLoc.Items.Add("Khẩn cấp");
-            cbBoLoc.Items.Add("Chưa xử lý");
+            cbBoLoc.Items.Add("Chờ xử lý");
             cbBoLoc.Items.Add("Đang xử lý");
             cbBoLoc.Items.Add("Đã xử lý");
 
@@ -89,32 +91,21 @@ namespace DMIS.Winform.Forms
 
             DataGridViewRow row = dgvSuCo.Rows[e.RowIndex];
 
-            maSCDangChon = row.Cells["MaSC"].Value.ToString();
+            maSCDangChon = row.Cells["MaSC"].Value?.ToString();
 
-            txtMoTaSuCo.Text = row.Cells["MoTa"].Value.ToString();
-            txtMucDo.Text = row.Cells["MucDo"].Value.ToString();
+            txtMoTaSuCo.Text = row.Cells["MoTa"].Value?.ToString();
+            txtMucDo.Text = row.Cells["MucDo"].Value?.ToString();
 
-            if (row.Cells["HinhAnh"].Value != null)
-            {
-                byte[] bytes = row.Cells["HinhAnh"].Value as byte[];
+            byte[] bytes = row.Cells["HinhAnh"].Value as byte[];
+            HienThiAnh(bytes);
 
-                if (bytes != null && bytes.Length > 0)
-                {
-                    using (var ms = new System.IO.MemoryStream(bytes))
-                    {
-                        picSuCo.Image = Image.FromStream(ms);
-                        picSuCo.SizeMode = PictureBoxSizeMode.Zoom;
-                    }
-                }
-                else
-                {
-                    picSuCo.Image = null;
-                }
-            }
-            else
-            {
-                picSuCo.Image = null;
-            }
+            string trangThai = row.Cells["TrangThai"].Value?.ToString();
+
+            btnTiepNhan.Enabled = trangThai == "Chờ xử lý";
+            btnXacNhan.Enabled = trangThai == "Đang xử lý";
+
+            // Tạm mở để cập nhật ảnh cho DB
+            btnCapNhatAnh.Enabled = true;
         }
 
         private void btnXacNhan_Click(object sender, EventArgs e)
@@ -125,7 +116,7 @@ namespace DMIS.Winform.Forms
                 return;
             }
 
-            bool kq = suCoService.CapNhatTrangThai(maSCDangChon, "DONE");
+            bool kq = suCoService.CapNhatTrangThai(maSCDangChon, "Đã xử lý");
 
             if (kq)
             {
@@ -133,7 +124,38 @@ namespace DMIS.Winform.Forms
                 LoadSuCo();
             }
         }
+        private void btnCapNhatAnh_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(maSCDangChon))
+            {
+                MessageBox.Show("Vui lòng chọn một sự cố trước.");
+                return;
+            }
 
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+                if (ofd.ShowDialog() != DialogResult.OK)
+                    return;
+
+                byte[] bytes = File.ReadAllBytes(ofd.FileName);
+
+                bool kq = suCoService.CapNhatHinhAnh(maSCDangChon, bytes);
+
+                if (!kq)
+                {
+                    MessageBox.Show("Cập nhật ảnh thất bại.");
+                    return;
+                }
+
+                HienThiAnh(bytes);
+
+                MessageBox.Show("Cập nhật ảnh thành công.");
+
+                LoadSuCo();
+            }
+        }
         private void btnIn_Click(object sender, EventArgs e)
         {
             if (dgvSuCo.Rows.Count == 0)
@@ -236,13 +258,28 @@ namespace DMIS.Winform.Forms
                 return;
             }
 
-            bool kq = suCoService.CapNhatTrangThai(maSCDangChon, "PROCESSING");
-
+            bool kq = suCoService.CapNhatTrangThai(maSCDangChon, "Đang xử lý");
             if (kq)
             {
                 MessageBox.Show("Đã chuyển thông tin đến nhân viên Kỹ Thuật.");
                 LoadSuCo();
             }
+        }
+        private void HienThiAnh(byte[] bytes)
+        {
+            if (bytes == null || bytes.Length == 0)
+            {
+                picSuCo.Image = null;
+                return;
+            }
+
+            using (MemoryStream ms = new MemoryStream(bytes))
+            using (Image img = Image.FromStream(ms))
+            {
+                picSuCo.Image = new Bitmap(img);
+            }
+
+            picSuCo.SizeMode = PictureBoxSizeMode.Zoom;
         }
     }
 }

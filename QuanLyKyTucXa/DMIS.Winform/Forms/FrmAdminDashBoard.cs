@@ -26,16 +26,20 @@ namespace DMIS.Winform.Forms
             {
                 currentFormChild.Close();
             }
+
+            panelFormAD.Controls.Clear();
+
             currentFormChild = childForm;
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
+
             panelFormAD.Controls.Add(childForm);
             panelFormAD.Tag = childForm;
+
             childForm.BringToFront();
             childForm.Show();
         }
-
 
         private void btnAdminDangXuat_Click(object sender, EventArgs e)
         {
@@ -77,6 +81,12 @@ namespace DMIS.Winform.Forms
         {
             OpenChildForm(new FrmADQuanLySuCo());
             lbTitleAD.Text = btnQuanLySuCo.Text;
+        }
+
+        private void btnQuanLyHoaDon_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmADQuanLyHoaDon());
+            lbTitleAD.Text = btnQuanLyHoaDon.Text;
         }
     }
 }

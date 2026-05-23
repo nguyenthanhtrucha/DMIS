@@ -24,7 +24,8 @@ namespace DMIS.Winform.Forms
             cbBoLoc.Items.Clear();
             cbBoLoc.Items.Add("Tất cả");
             cbBoLoc.Items.Add("Còn trống");
-            cbBoLoc.Items.Add("Phòng đã đầy");
+            cbBoLoc.Items.Add("Đã đầy");
+            cbBoLoc.Items.Add("Bảo trì");
             cbBoLoc.SelectedIndex = 0;
 
             cbKhuVuc.Items.Clear();
@@ -39,27 +40,12 @@ namespace DMIS.Winform.Forms
         }
         private string LayTrangThai()
         {
-            string text = cbBoLoc.Text;
-
-            if (text == "Còn trống")
-                return "AVAILABLE";
-
-            if (text == "Phòng đã đầy")
-                return "FULL";
-
-            return "Tất cả";
+            return cbBoLoc.Text;
         }
-
         private string LayGioiTinh()
         {
-            if (cbKhuVuc.Text == "Nam")
-                return "Nam";
-
-            if (cbKhuVuc.Text == "Nữ")
-                return "Nu";
-
-            return "Tất cả";
-        }
+            return cbKhuVuc.Text;
+        }      
 
         private void LoadPhong()
         {
@@ -67,7 +53,7 @@ namespace DMIS.Winform.Forms
             string gioiTinh = LayGioiTinh();
 
             dgvPhong.DataSource = phongService.LayDanhSachPhong(trangThai, gioiTinh);
-            DinhDangBangPhong();
+            DinhDang();
         }
 
         private void btnTimPhong_Click(object sender, EventArgs e)
@@ -81,7 +67,7 @@ namespace DMIS.Winform.Forms
             }
 
             dgvPhong.DataSource = phongService.TimPhong(maPhong);
-            DinhDangBangPhong();
+            DinhDang();
         }
 
         private void btnThemPhong_Click(object sender, EventArgs e)
@@ -267,7 +253,7 @@ namespace DMIS.Winform.Forms
             currentRow = 0;
             e.HasMorePages = false;
         }
-        private void DinhDangBangPhong()
+        private void DinhDang()
         {
             if (dgvPhong.Columns.Count == 0) return;
 

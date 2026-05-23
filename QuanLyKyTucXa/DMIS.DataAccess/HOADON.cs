@@ -32,10 +32,12 @@ namespace DMIS.DataAccess
         public string TrangThaiHD { get; set; }
         public System.DateTime NgayHH { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
+        public string MaDN { get; set; }
     
         public virtual HOPDONG HOPDONG { get; set; }
         public virtual SINHVIEN SINHVIEN { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<THANHTOAN> THANHTOANs { get; set; }
+        public virtual DIENNUOC_PHONG DIENNUOC_PHONG { get; set; }
     }
 }

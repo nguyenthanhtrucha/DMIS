@@ -82,6 +82,7 @@ namespace DMIS.Winform.Forms
         }
         private void LoadSinhVien()
         {
+            dgvSinhVien.AutoGenerateColumns = true;
             dgvSinhVien.DataSource = sinhVienService.LayDanhSachSinhVien();
 
             dgvSinhVien.Columns["MSSV"].HeaderText = "MSSV";
@@ -180,12 +181,6 @@ namespace DMIS.Winform.Forms
         }
         private string LayMaGioiTinh(string gioiTinh)
         {
-            if (gioiTinh == "Nữ")
-                return "Nu";
-
-            if (gioiTinh == "Nam")
-                return "Nam";
-
             return gioiTinh;
         }
         private SINHVIEN LaySinhVienTuForm()
@@ -203,7 +198,7 @@ namespace DMIS.Winform.Forms
                 MaLoaiUT = cbDTUT.SelectedValue?.ToString(),
                 DiaChi_ChiTiet = txtDiaChiChiTiet.Text.Trim(),
                 DiaChi_Tinh = cbTinh.Text,
-                TrangThai = "ACTIVE"
+                TrangThai = "Đang ở"
             };
         }
 
@@ -337,8 +332,7 @@ namespace DMIS.Winform.Forms
             dtNgayBatDau.Value = DateTime.Now;
             dtNgayKetThuc.Value = DateTime.Now.AddMonths(6);
 
-            txtTrangThai.Text = "ACTIVE";
-
+            txtTrangThai.Text = "Đang ở";
             txtMSSV.Enabled = true;
         }
 
@@ -361,17 +355,7 @@ namespace DMIS.Winform.Forms
         }
         private string HienThiTrangThai(string trangThai)
         {
-            switch (trangThai)
-            {
-                case "ACTIVE":
-                    return "Đang ở";
-                case "TEMPORARY_ABSENT":
-                    return "Tạm vắng";
-                case "LEFT":
-                    return "Đã rời";
-                default:
-                    return trangThai;
-            }
+            return trangThai;
         }
         private void dgvSinhVien_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -388,7 +372,7 @@ namespace DMIS.Winform.Forms
             cbGioiTinh.Text = row.Cells["GioiTinh"].Value?.ToString();
             txtPhong.Text = row.Cells["MaPHG"].Value?.ToString();
             txtDiaChiChiTiet.Text = row.Cells["DiaChi_ChiTiet"].Value?.ToString();
-            cbGioiTinh.Text = row.Cells["GioiTinh"].Value?.ToString() == "Nu"? "Nữ": row.Cells["GioiTinh"].Value?.ToString();
+            cbGioiTinh.Text = row.Cells["GioiTinh"].Value?.ToString();
             string maLoaiUT = row.Cells["MaLoaiUT"].Value?.ToString();
             if (!string.IsNullOrWhiteSpace(maLoaiUT))
                 cbDTUT.SelectedValue = maLoaiUT;

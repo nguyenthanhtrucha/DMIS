@@ -21,6 +21,7 @@ namespace DMIS.DataAccess
             this.LUUTRUs = new HashSet<LUUTRU>();
             this.SINHVIENs = new HashSet<SINHVIEN>();
             this.SUCOes = new HashSet<SUCO>();
+            this.DIENNUOC_PHONG = new HashSet<DIENNUOC_PHONG>();
         }
     
         public string MaPHG { get; set; }
@@ -40,5 +41,7 @@ namespace DMIS.DataAccess
         public virtual ICollection<SINHVIEN> SINHVIENs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SUCO> SUCOes { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DIENNUOC_PHONG> DIENNUOC_PHONG { get; set; }
     }
 }

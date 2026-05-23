@@ -57,7 +57,7 @@ namespace DMIS.Winform.Forms
             if (dgvHopDong.Columns.Contains("NgayKT"))
                 dgvHopDong.Columns["NgayKT"].HeaderText = "Ngày kết thúc";
 
-            if (dgvHopDong.Columns.Contains("TrangThaiHD"))
+            if (dgvHopDong.Columns.Contains("TrangThai"))
                 dgvHopDong.Columns["TrangThai"].HeaderText = "Trạng thái";
         }
 
