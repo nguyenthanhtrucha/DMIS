@@ -41,6 +41,9 @@ namespace DMIS.DataAccess
         public virtual DbSet<DONTRAPHONG> DONTRAPHONGs { get; set; }
         public virtual DbSet<SUCO> SUCOes { get; set; }
         public virtual DbSet<DIENNUOC_PHONG> DIENNUOC_PHONG { get; set; }
+        public virtual DbSet<VW_TK_BAO_CAO_THANG> VW_TK_BAO_CAO_THANG { get; set; }
+        public virtual DbSet<VW_TK_CHI_TIET_HOA_DON> VW_TK_CHI_TIET_HOA_DON { get; set; }
+        public virtual DbSet<VW_TK_TONG_QUAN_PHONG> VW_TK_TONG_QUAN_PHONG { get; set; }
     
         public virtual ObjectResult<sp_BaoCaoTongHop_Result> sp_BaoCaoTongHop(Nullable<int> nam, Nullable<int> thang)
         {

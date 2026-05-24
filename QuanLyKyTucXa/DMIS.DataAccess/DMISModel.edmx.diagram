@@ -38,6 +38,9 @@
         <EntityTypeShape EntityType="DMIS_databaseModel.DIENNUOC_PHONG" Width="1.5" PointX="5.25" PointY="14.125" />
         <AssociationConnector Association="DMIS_databaseModel.FK_DN_PHONG" />
         <AssociationConnector Association="DMIS_databaseModel.FK_HOADON_DIENNUOC_PHONG" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_BAO_CAO_THANG" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_CHI_TIET_HOA_DON" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_TONG_QUAN_PHONG" Width="1.5" PointX="7.75" PointY="12.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

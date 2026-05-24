@@ -94,5 +94,11 @@ namespace DMIS.Winform.Forms
             OpenChildForm(new FrmADQuanLyDonGiaHan());
             lbTitleAD.Text = btnDonGiaHan.Text;
         }
+
+        private void btnThongKe_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmADThongKeBaoCao());
+            lbTitleAD.Text = btnThongKe.Text;
+        }
     }
 }

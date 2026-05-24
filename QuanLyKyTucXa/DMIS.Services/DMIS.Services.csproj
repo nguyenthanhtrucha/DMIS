@@ -90,6 +90,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AuthService.cs" />
+    <Compile Include="BaoCaoService.cs" />
     <Compile Include="DangKyService.cs" />
     <Compile Include="GiaHanService.cs" />
     <Compile Include="HoaDonService.cs" />

@@ -111,6 +111,7 @@
             this.btnThongKe.Size = new System.Drawing.Size(343, 66);
             this.btnThongKe.TabIndex = 16;
             this.btnThongKe.Text = "Thống kê - Báo cáo";
+            this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
             // 
             // btnQuanLyHopDong
             // 

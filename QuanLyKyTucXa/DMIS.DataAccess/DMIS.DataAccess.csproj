@@ -124,6 +124,15 @@
     <Compile Include="THANHTOAN.cs">
       <DependentUpon>DMISModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="VW_TK_BAO_CAO_THANG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VW_TK_CHI_TIET_HOA_DON.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VW_TK_TONG_QUAN_PHONG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

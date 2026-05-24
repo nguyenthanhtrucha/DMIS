@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtPhongThieu = new Guna.UI2.WinForms.Guna2TextBox();
+            this.label6 = new System.Windows.Forms.Label();
             this.txtSoLuongPhong = new Guna.UI2.WinForms.Guna2TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.txtPhongTrong = new Guna.UI2.WinForms.Guna2TextBox();
@@ -47,8 +49,6 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.btnThongKe = new Guna.UI2.WinForms.Guna2Button();
-            this.txtPhongThieu = new Guna.UI2.WinForms.Guna2TextBox();
-            this.label6 = new System.Windows.Forms.Label();
             this.btnXuatBaoCao = new Guna.UI2.WinForms.Guna2Button();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -76,6 +76,35 @@
             this.groupBox1.TabIndex = 15;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin Thống kê";
+            // 
+            // txtPhongThieu
+            // 
+            this.txtPhongThieu.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtPhongThieu.DefaultText = "";
+            this.txtPhongThieu.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.txtPhongThieu.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.txtPhongThieu.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtPhongThieu.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.txtPhongThieu.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtPhongThieu.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPhongThieu.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.txtPhongThieu.Location = new System.Drawing.Point(356, 177);
+            this.txtPhongThieu.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtPhongThieu.Name = "txtPhongThieu";
+            this.txtPhongThieu.PlaceholderText = "";
+            this.txtPhongThieu.ReadOnly = true;
+            this.txtPhongThieu.SelectedText = "";
+            this.txtPhongThieu.Size = new System.Drawing.Size(237, 37);
+            this.txtPhongThieu.TabIndex = 33;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(25, 192);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(263, 22);
+            this.label6.TabIndex = 32;
+            this.label6.Text = "Số lượng phòng còn thiếu người";
             // 
             // txtSoLuongPhong
             // 
@@ -346,35 +375,7 @@
             this.btnThongKe.Size = new System.Drawing.Size(167, 45);
             this.btnThongKe.TabIndex = 42;
             this.btnThongKe.Text = "Thống kê";
-            // 
-            // txtPhongThieu
-            // 
-            this.txtPhongThieu.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtPhongThieu.DefaultText = "";
-            this.txtPhongThieu.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.txtPhongThieu.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.txtPhongThieu.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtPhongThieu.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.txtPhongThieu.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtPhongThieu.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPhongThieu.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtPhongThieu.Location = new System.Drawing.Point(356, 177);
-            this.txtPhongThieu.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.txtPhongThieu.Name = "txtPhongThieu";
-            this.txtPhongThieu.PlaceholderText = "";
-            this.txtPhongThieu.ReadOnly = true;
-            this.txtPhongThieu.SelectedText = "";
-            this.txtPhongThieu.Size = new System.Drawing.Size(237, 37);
-            this.txtPhongThieu.TabIndex = 33;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(25, 192);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(263, 22);
-            this.label6.TabIndex = 32;
-            this.label6.Text = "Số lượng phòng còn thiếu người";
+            this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
             // 
             // btnXuatBaoCao
             // 
@@ -391,6 +392,7 @@
             this.btnXuatBaoCao.Size = new System.Drawing.Size(227, 45);
             this.btnXuatBaoCao.TabIndex = 43;
             this.btnXuatBaoCao.Text = "Xuất Báo Cáo";
+            this.btnXuatBaoCao.Click += new System.EventHandler(this.btnXuatBaoCao_Click);
             // 
             // FrmADThongKeBaoCao
             // 
@@ -408,6 +410,7 @@
             this.Controls.Add(this.groupBox1);
             this.Name = "FrmADThongKeBaoCao";
             this.Text = "FrmADThongKeBaoCao";
+            this.Load += new System.EventHandler(this.FrmADThongKeBaoCao_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
