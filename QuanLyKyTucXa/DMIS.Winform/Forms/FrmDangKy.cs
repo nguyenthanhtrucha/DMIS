@@ -25,8 +25,7 @@ namespace DMIS.Winform.Forms
         private void picMinhChung_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFile = new OpenFileDialog();
-
-            //openFile.Title = "Chọn ảnh";
+           
             openFile.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
             if (openFile.ShowDialog() == DialogResult.OK)

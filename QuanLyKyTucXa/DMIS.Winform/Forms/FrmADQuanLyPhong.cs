@@ -19,8 +19,8 @@ namespace DMIS.Winform.Forms
 
         private void btnDonTraPhong_Click(object sender, EventArgs e)
         {
-            //FrmADDonTraPhong frm = new FrmADDonTraPhong();
-            //frm.Show();
+            FrmADDonTraPhong frm = new FrmADDonTraPhong();
+            frm.Show();
         }
     }
 }
