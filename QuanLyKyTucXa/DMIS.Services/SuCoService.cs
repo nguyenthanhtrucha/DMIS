@@ -137,7 +137,10 @@ namespace DMIS.Services
         {
             using (var db = new DMIS_dbEntities())
             {
+                db.Database.CommandTimeout = 120;
+
                 return db.SUCOes
+                    .AsNoTracking()
                     .Where(x => x.MaSC == maSC)
                     .Select(x => x.HinhAnh)
                     .FirstOrDefault();

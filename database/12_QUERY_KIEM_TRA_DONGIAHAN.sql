@@ -1,0 +1,6 @@
+USE DMIS_database;
+GO
+
+SELECT MSSV, MaHD, NgayBD, NgayKT, TrangThaiHD
+FROM HOPDONG
+WHERE MSSV = 'MSSV_GIA_HAN';

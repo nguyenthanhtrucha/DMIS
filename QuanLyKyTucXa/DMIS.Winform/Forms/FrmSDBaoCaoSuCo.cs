@@ -11,6 +11,9 @@ using DMIS.Winform.Helpers;
 using DMIS.Services;
 using DMIS.DataAccess;
 using System.IO;
+using System.Drawing.Imaging;
+
+
 namespace DMIS.Winform.Forms
 {
     public partial class FrmSDBaoCaoSuCo: Form
@@ -25,8 +28,7 @@ namespace DMIS.Winform.Forms
         {
             OpenFileDialog openFile = new OpenFileDialog();
 
-            openFile.Filter =
-                "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+            openFile.Filter ="Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
             if (openFile.ShowDialog() != DialogResult.OK)
                 return;
@@ -34,7 +36,18 @@ namespace DMIS.Winform.Forms
             try
             {
                 // Đọc byte để lưu DB
-                anhSuCo = File.ReadAllBytes(openFile.FileName);
+                anhSuCo = NenAnhTruocKhiLuu(openFile.FileName);
+
+                if (anhSuCo.Length > 500 * 1024)
+                {
+                    MessageBox.Show(
+                        "Ảnh vẫn còn quá lớn sau khi nén.\n" +
+                        "Vui lòng chọn ảnh khác."
+                    );
+
+                    anhSuCo = null;
+                    return;
+                }
 
                 // Xóa ảnh cũ
                 if (picSuCo.Image != null)
@@ -199,6 +212,48 @@ namespace DMIS.Winform.Forms
                 picSuCo.Image = null;
             }
 
+        }
+        private byte[] NenAnhTruocKhiLuu(
+    string filePath,
+    int maxWidth = 900,
+    int quality = 70)
+        {
+            using (Image original = Image.FromFile(filePath))
+            {
+                int newWidth = original.Width;
+                int newHeight = original.Height;
+
+                if (original.Width > maxWidth)
+                {
+                    newWidth = maxWidth;
+                    newHeight =
+                        original.Height * maxWidth / original.Width;
+                }
+
+                using (Bitmap resized = new Bitmap(newWidth, newHeight))
+                using (Graphics g = Graphics.FromImage(resized))
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    g.DrawImage(original, 0, 0, newWidth, newHeight);
+
+                    ImageCodecInfo jpgEncoder =
+                        ImageCodecInfo.GetImageDecoders()
+                        .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+                    EncoderParameters encoderParams =
+                        new EncoderParameters(1);
+
+                    encoderParams.Param[0] =
+                        new EncoderParameter(
+                            System.Drawing.Imaging.Encoder.Quality,
+                            quality
+                        );
+
+                    resized.Save(ms, jpgEncoder, encoderParams);
+
+                    return ms.ToArray();
+                }
+            }
         }
     }
 }

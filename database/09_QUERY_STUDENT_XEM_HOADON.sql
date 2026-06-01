@@ -1,0 +1,7 @@
+USE DMIS_database;
+GO
+
+SELECT MaHD, MSSV, Thang, Nam, TongTien, TrangThaiHD, NgayHH
+FROM HOADON
+WHERE MSSV = '2354050007'
+ORDER BY Nam DESC, Thang DESC;

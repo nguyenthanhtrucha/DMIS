@@ -112,6 +112,10 @@ namespace DMIS.Winform.Forms
 
             cbBoLoc.SelectedIndex = 0;
             LoadSuCo();
+
+            btnTiepNhan.Enabled = false;
+            btnXacNhan.Enabled = false;
+            btnCapNhatAnh.Enabled = false;
         }
 
         private void cbBoLoc_SelectedIndexChanged(object sender, EventArgs e)
@@ -130,16 +134,34 @@ namespace DMIS.Winform.Forms
             txtMoTaSuCo.Text = row.Cells["MoTa"].Value?.ToString();
             txtMucDo.Text = row.Cells["MucDo"].Value?.ToString();
 
-            byte[] bytes = suCoService.LayHinhAnhSuCo(maSCDangChon);
-            HienThiAnh(bytes);
-
             string trangThai = row.Cells["TrangThai"].Value?.ToString();
 
             btnTiepNhan.Enabled = trangThai == "Chờ xử lý";
             btnXacNhan.Enabled = trangThai == "Đang xử lý";
-
-            // Tạm mở để cập nhật ảnh cho DB
             btnCapNhatAnh.Enabled = true;
+
+            try
+            {
+                byte[] bytes = suCoService.LayHinhAnhSuCo(maSCDangChon);
+                HienThiAnh(bytes);
+            }
+            catch (Exception ex)
+            {
+                if (picSuCo.Image != null)
+                {
+                    picSuCo.Image.Dispose();
+                    picSuCo.Image = null;
+                }
+
+                MessageBox.Show(
+                    "Không thể tải hình ảnh sự cố.\n" +
+                    "Ảnh có thể quá lớn hoặc SQL Server phản hồi chậm.\n\n" +
+                    ex.Message,
+                    "Lỗi tải ảnh",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+            }
         }
 
         private void btnXacNhan_Click(object sender, EventArgs e)
@@ -298,7 +320,11 @@ namespace DMIS.Winform.Forms
             if (kq)
             {
                 MessageBox.Show("Đã chuyển thông tin đến nhân viên Kỹ Thuật.");
+
                 LoadSuCo();
+
+                btnTiepNhan.Enabled = false;
+                btnXacNhan.Enabled = true;
             }
         }
         private void HienThiAnh(byte[] bytes)

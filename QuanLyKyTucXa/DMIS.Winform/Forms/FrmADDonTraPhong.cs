@@ -147,8 +147,11 @@ namespace DMIS.Winform.Forms
 
                 traPhongService.CapNhatTrangThaiDonTraPhong(maDonDangChon, ketQua);
 
-                MessageBox.Show($"Cập nhật trạng thái đơn thành công: {ketQua}");
-
+                MessageBox.Show(
+                    ketQua == "Đã duyệt"
+                        ? "Duyệt trả phòng thành công. Hệ thống đã cập nhật sinh viên, lưu trú, hợp đồng và phòng."
+                        : "Đã từ chối đơn trả phòng."
+                );
                 LoadDonTraPhong();
                 ClearTextBox();
             }

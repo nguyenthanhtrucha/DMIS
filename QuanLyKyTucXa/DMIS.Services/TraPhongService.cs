@@ -106,25 +106,88 @@ namespace DMIS.Services
             }
         }
 
-        public void CapNhatTrangThaiDonTraPhong(string maTraPhong, string ketQua)
+      public void CapNhatTrangThaiDonTraPhong(string maTraPhong, string ketQua)
+{
+    using (var db = new DMIS_dbEntities())
+    {
+        if (ketQua != "Đã duyệt" && ketQua != "Từ chối")
+            throw new Exception("Trạng thái đơn không hợp lệ.");
+
+        var don = db.DONTRAPHONGs
+            .FirstOrDefault(x => x.MaTraPHG == maTraPhong);
+
+        if (don == null)
+            throw new Exception("Không tìm thấy đơn trả phòng.");
+
+        if (don.KQTraPHG != "Chờ duyệt")
+            throw new Exception("Đơn này đã được xử lý.");
+
+        don.KQTraPHG = ketQua;
+
+        // Nếu từ chối thì chỉ cập nhật trạng thái đơn
+        if (ketQua == "Từ chối")
         {
-            using (var db = new DMIS_dbEntities())
+            db.SaveChanges();
+            return;
+        }
+
+        string mssv = don.MSSV;
+
+        var sv = db.SINHVIENs
+            .FirstOrDefault(x => x.MSSV == mssv);
+
+        if (sv == null)
+            throw new Exception("Không tìm thấy sinh viên của đơn trả phòng.");
+
+        string maPhongCu = sv.MaPHG;
+
+        var luuTru = db.LUUTRUs
+            .Where(x => x.MSSV == mssv && x.TrangThai == "Đang ở")
+            .OrderByDescending(x => x.NgayVao)
+            .FirstOrDefault();
+
+        var hopDong = db.HOPDONGs
+            .Where(x => x.MSSV == mssv && x.TrangThaiHD == "Còn hiệu lực")
+            .OrderByDescending(x => x.NgayBD)
+            .FirstOrDefault();
+
+        var phong = db.PHONGs
+            .FirstOrDefault(x => x.MaPHG == maPhongCu);
+
+        // Cập nhật sinh viên
+        sv.TrangThai = "Đã rời";
+        sv.MaPHG = null;
+
+        // Cập nhật lưu trú
+        if (luuTru != null)
+        {
+            luuTru.TrangThai = "Đã rời";
+            luuTru.NgayRoi = don.NgayTraPHG;
+        }
+
+        // Cập nhật hợp đồng
+        if (hopDong != null)
+        {
+            hopDong.TrangThaiHD = "Đã chấm dứt";
+        }
+
+        // Cập nhật phòng
+        if (phong != null)
+        {
+            if (phong.SoLuongHienTai > 0)
+                phong.SoLuongHienTai -= 1;
+
+            if (phong.TrangThaiPHG != "Bảo trì")
             {
-                if (ketQua != "Đã duyệt" && ketQua != "Từ chối")
-                    throw new Exception("Trạng thái đơn không hợp lệ.");
-
-                var don = db.DONTRAPHONGs.FirstOrDefault(x => x.MaTraPHG == maTraPhong);
-
-                if (don == null)
-                    throw new Exception("Không tìm thấy đơn trả phòng.");
-
-                if (don.KQTraPHG != "Chờ duyệt")
-                    throw new Exception("Đơn này đã được xử lý.");
-
-                don.KQTraPHG = ketQua;
-
-                db.SaveChanges();
+                if (phong.SoLuongHienTai >= phong.SucChua)
+                    phong.TrangThaiPHG = "Đã đầy";
+                else
+                    phong.TrangThaiPHG = "Còn trống";
             }
         }
+
+        db.SaveChanges();
+    }
+}
     }
 }

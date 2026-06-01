@@ -1,0 +1,11 @@
+USE DMIS_database;
+GO
+
+SELECT TOP 10 *
+FROM DONDANGKY
+ORDER BY CreatedAt DESC;
+
+
+SELECT TOP 10 MSSV, HoLot, Ten, GioiTinh, EmailEdu, SDT, MaLoaiUT, MaPHG
+FROM SINHVIEN
+ORDER BY CreatedAt DESC;
