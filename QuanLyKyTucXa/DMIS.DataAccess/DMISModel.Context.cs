@@ -43,6 +43,11 @@ namespace DMIS.DataAccess
         public virtual DbSet<DIENNUOC_PHONG> DIENNUOC_PHONG { get; set; }
         public virtual DbSet<VW_TK_BAO_CAO_THANG> VW_TK_BAO_CAO_THANG { get; set; }
         public virtual DbSet<VW_TK_CHI_TIET_HOA_DON> VW_TK_CHI_TIET_HOA_DON { get; set; }
+        public virtual DbSet<VW_TK_DIEN_NUOC_PHONG> VW_TK_DIEN_NUOC_PHONG { get; set; }
+        public virtual DbSet<VW_TK_DON_TRA_PHONG> VW_TK_DON_TRA_PHONG { get; set; }
+        public virtual DbSet<VW_TK_LUU_TRU_PHONG_THANG> VW_TK_LUU_TRU_PHONG_THANG { get; set; }
+        public virtual DbSet<VW_TK_SU_CO> VW_TK_SU_CO { get; set; }
+        public virtual DbSet<VW_TK_TAM_VANG> VW_TK_TAM_VANG { get; set; }
         public virtual DbSet<VW_TK_TONG_QUAN_PHONG> VW_TK_TONG_QUAN_PHONG { get; set; }
     
         public virtual ObjectResult<sp_BaoCaoTongHop_Result> sp_BaoCaoTongHop(Nullable<int> nam, Nullable<int> thang)

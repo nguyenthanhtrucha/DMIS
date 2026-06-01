@@ -4,15 +4,15 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="b7b904f5307042cca860e197b5f0b155" Name="Diagram1">
-        <EntityTypeShape EntityType="DMIS_databaseModel.DOITUONGUUTIEN" Width="1.5" PointX="5.875" PointY="3.375" IsExpanded="true" />
+      <Diagram DiagramId="b7b904f5307042cca860e197b5f0b155" Name="Diagram1" ZoomLevel="66">
+        <EntityTypeShape EntityType="DMIS_databaseModel.DOITUONGUUTIEN" Width="1.5" PointX="8.5" PointY="3.375" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.DONDANGKY" Width="1.5" PointX="10.5" PointY="2.75" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.HOADON" Width="1.5" PointX="13.5" PointY="10.625" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.HOPDONG" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.KHUVUC" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.LUUTRU" Width="1.5" PointX="8.25" PointY="9.25" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.PHONG" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.SINHVIEN" Width="1.5" PointX="8.25" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.SINHVIEN" Width="1.5" PointX="5.625" PointY="1.25" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.TAIKHOAN" Width="1.5" PointX="6" PointY="6" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.TAMVANG" Width="1.5" PointX="10.5" PointY="9.875" IsExpanded="true" />
         <EntityTypeShape EntityType="DMIS_databaseModel.THANHTOAN" Width="1.5" PointX="15.75" PointY="7.375" IsExpanded="true" />
@@ -40,7 +40,12 @@
         <AssociationConnector Association="DMIS_databaseModel.FK_HOADON_DIENNUOC_PHONG" />
         <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_BAO_CAO_THANG" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_CHI_TIET_HOA_DON" Width="1.5" PointX="2.75" PointY="0.75" />
-        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_TONG_QUAN_PHONG" Width="1.5" PointX="7.75" PointY="12.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_DIEN_NUOC_PHONG" Width="1.5" PointX="7.75" PointY="12.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_DON_TRA_PHONG" Width="1.5" PointX="13.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_LUU_TRU_PHONG_THANG" Width="1.5" PointX="0.75" PointY="13.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_SU_CO" Width="1.5" PointX="2.75" PointY="13.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_TAM_VANG" Width="1.5" PointX="9.75" PointY="13.75" />
+        <EntityTypeShape EntityType="DMIS_databaseModel.VW_TK_TONG_QUAN_PHONG" Width="1.5" PointX="15.75" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

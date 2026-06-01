@@ -180,7 +180,10 @@ namespace DMIS.Winform.Forms
             dgvDonTraPhong.ColumnHeadersDefaultCellStyle.Alignment =DataGridViewContentAlignment.MiddleCenter;
         }
 
-        
+        private void btnTuChoi_Click(object sender, EventArgs e)
+        {
+            XuLyDon("Từ chối");
+        }
     }
     }
 

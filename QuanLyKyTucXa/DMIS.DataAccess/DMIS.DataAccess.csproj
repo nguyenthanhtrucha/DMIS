@@ -130,6 +130,21 @@
     <Compile Include="VW_TK_CHI_TIET_HOA_DON.cs">
       <DependentUpon>DMISModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="VW_TK_DIEN_NUOC_PHONG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VW_TK_DON_TRA_PHONG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VW_TK_LUU_TRU_PHONG_THANG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VW_TK_SU_CO.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VW_TK_TAM_VANG.cs">
+      <DependentUpon>DMISModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="VW_TK_TONG_QUAN_PHONG.cs">
       <DependentUpon>DMISModel.tt</DependentUpon>
     </Compile>

@@ -69,7 +69,65 @@ namespace DMIS.Winform.Forms
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin!");
                 return;
             }
+            if (!email.EndsWith("@ou.edu.vn"))
+            {
+                MessageBox.Show(
+                    "Email trường không hợp lệ!\n\n" +
+                    "Email phải có dạng: @ou.edu.vn\n" +
+                    "Ví dụ: 235405031ha@ou.edu.vn",
+                    "Lỗi đăng ký",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
 
+            if (!mssv.All(char.IsDigit))
+            {
+                MessageBox.Show(
+                    "MSSV không hợp lệ!\n\nMSSV chỉ được nhập số.",
+                    "Lỗi đăng ký",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            if (!sdt.All(char.IsDigit))
+            {
+                MessageBox.Show(
+                    "Số điện thoại không hợp lệ!\n\n" +
+                    "Số điện thoại chỉ được nhập số.",
+                    "Lỗi đăng ký",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            if (sdt.Length != 10)
+            {
+                MessageBox.Show(
+                    "Số điện thoại không hợp lệ!\n\n" +
+                    "Số điện thoại phải gồm đúng 10 chữ số.",
+                    "Lỗi đăng ký",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            if (!sdt.StartsWith("0"))
+            {
+                MessageBox.Show(
+                    "Số điện thoại không hợp lệ!\n\n" +
+                    "Số điện thoại phải bắt đầu bằng số 0.",
+                    "Lỗi đăng ký",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
             if (!rbNam.Checked && !rbNu.Checked)
             {
                 MessageBox.Show("Vui lòng chọn giới tính!");
@@ -95,7 +153,7 @@ namespace DMIS.Winform.Forms
             }
 
             // Mật khẩu: SV@ + 4 số cuối MSSV
-            string randomPassword = "SV@" + mssv.Substring(mssv.Length - 4);
+            string randomPassword = "SV@" + mssv.Substring(mssv.Length-6);
 
             string minhChungPath = SaveMinhChungImage(selectedImagePath, mssv);
             var result = dangKyService.GuiDonDangKy(mssv,hoLot,ten,email,sdt,gioiTinh,ngaySinh,tinh,diaChiChiTiet,maLoaiUT,minhChungPath,randomPassword);

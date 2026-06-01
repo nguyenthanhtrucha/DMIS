@@ -171,6 +171,21 @@ namespace DMIS.Services
                 if (sv == null)
                     throw new Exception("Không tìm thấy sinh viên.");
 
+                var hd = db.HOPDONGs
+                    .FirstOrDefault(x => x.MSSV == svMoi.MSSV);
+
+                if (hd == null)
+                    throw new Exception("Sinh viên chưa có hợp đồng nên không thể sửa thông tin.");
+
+                if (hd.TrangThaiHD != "Còn hiệu lực")
+                    throw new Exception("Chỉ được sửa thông tin sinh viên khi hợp đồng còn hiệu lực.");
+
+                if (hd.NgayKT < DateTime.Now.Date)
+                    throw new Exception("Hợp đồng đã hết hạn nên không thể sửa thông tin sinh viên.");
+
+                if (ngayKT.Date <= ngayBD.Date)
+                    throw new Exception("Ngày kết thúc hợp đồng phải sau ngày bắt đầu.");
+
                 sv.HoLot = svMoi.HoLot;
                 sv.Ten = svMoi.Ten;
                 sv.SDT = svMoi.SDT;
@@ -183,31 +198,10 @@ namespace DMIS.Services
                 sv.DiaChi_Tinh = svMoi.DiaChi_Tinh;
                 sv.TrangThai = svMoi.TrangThai;
 
-                var hd = db.HOPDONGs
-                    .FirstOrDefault(x => x.MSSV == svMoi.MSSV && x.TrangThaiHD == "Đang ở");
-
-                if (hd != null)
-                {
-                    hd.MaPHG = svMoi.MaPHG;
-                    hd.NgayBD = ngayBD.Date;
-                    hd.NgayKT = ngayKT.Date;
-                    hd.TrangThaiHD = "Đang ở";
-                }
-                else if (!string.IsNullOrWhiteSpace(svMoi.MaPHG))
-                {
-                    HOPDONG hdMoi = new HOPDONG
-                    {
-                        MaHD = "HD" + DateTime.Now.ToString("yyyyMMddHHmmss"),
-                        MSSV = svMoi.MSSV,
-                        MaPHG = svMoi.MaPHG,
-                        NgayBD = ngayBD.Date,
-                        NgayKT = ngayKT.Date,
-                        TrangThaiHD = "Đang ở",
-                        DieuKhoan = "Hợp đồng lưu trú ký túc xá"
-                    };
-
-                    db.HOPDONGs.Add(hdMoi);
-                }
+                hd.MaPHG = svMoi.MaPHG;
+                hd.NgayBD = ngayBD.Date;
+                hd.NgayKT = ngayKT.Date;
+                hd.TrangThaiHD = "Còn hiệu lực";
 
                 db.SaveChanges();
             }
@@ -256,63 +250,112 @@ namespace DMIS.Services
             }
         }
         public void XoaSinhVien(string mssv)
-        {          
+        {
             using (var db = new DMIS_dbEntities())
+            using (var tran = db.Database.BeginTransaction())
             {
-                var sv = db.SINHVIENs.FirstOrDefault(x => x.MSSV == mssv);
+                try
+                {
+                    var sv = db.SINHVIENs.FirstOrDefault(x => x.MSSV == mssv);
 
-                if (sv == null)
-                    throw new Exception("Không tìm thấy sinh viên.");
+                    if (sv == null)
+                        throw new Exception("Không tìm thấy sinh viên.");
+                  
+                    var hopDong = db.HOPDONGs.FirstOrDefault(x => x.MSSV == mssv);
 
-                // 1. Xóa thanh toán trước vì THANHTOAN phụ thuộc HOADON
-                var dsThanhToan = db.THANHTOANs
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.THANHTOANs.RemoveRange(dsThanhToan);
+                    if (hopDong != null &&
+                        hopDong.TrangThaiHD == "Còn hiệu lực" &&
+                        hopDong.NgayKT >= DateTime.Now.Date)
+                    {
+                        throw new Exception("Không thể xóa sinh viên vì hợp đồng vẫn còn hiệu lực.");
+                    }
+                    string maPhong = sv.MaPHG;
+                    string maTK = sv.MaTK;
 
-                // 2. Xóa hóa đơn vì HOADON phụ thuộc SINHVIEN và HOPDONG
-                var dsHoaDon = db.HOADONs
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.HOADONs.RemoveRange(dsHoaDon);
+                    // 1. Xóa thanh toán
+                    var dsThanhToan = db.THANHTOANs
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.THANHTOANs.RemoveRange(dsThanhToan);
 
-                // 3. Xóa sự cố
-                var dsSuCo = db.SUCOes
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.SUCOes.RemoveRange(dsSuCo);
+                    // 2. Xóa hóa đơn
+                    var dsHoaDon = db.HOADONs
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.HOADONs.RemoveRange(dsHoaDon);
 
-                // 4. Xóa tạm vắng
-                var dsTamVang = db.TAMVANGs
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.TAMVANGs.RemoveRange(dsTamVang);
+                    // 3. Xóa sự cố
+                    var dsSuCo = db.SUCOes
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.SUCOes.RemoveRange(dsSuCo);
 
-                // 5. Xóa lưu trú
-                var dsLuuTru = db.LUUTRUs
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.LUUTRUs.RemoveRange(dsLuuTru);
+                    // 4. Xóa tạm vắng
+                    var dsTamVang = db.TAMVANGs
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.TAMVANGs.RemoveRange(dsTamVang);
 
-                // 6. Xóa đơn đăng ký
-                var dsDonDangKy = db.DONDANGKies
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.DONDANGKies.RemoveRange(dsDonDangKy);
+                    // 5. Xóa đơn trả phòng
+                    var dsTraPhong = db.DONTRAPHONGs
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.DONTRAPHONGs.RemoveRange(dsTraPhong);
 
-                // 7. Xóa hợp đồng sau khi đã xóa hóa đơn
-                var dsHopDong = db.HOPDONGs
-                    .Where(x => x.MSSV == mssv)
-                    .ToList();
-                db.HOPDONGs.RemoveRange(dsHopDong);
+                    // 6. Xóa lưu trú
+                    var dsLuuTru = db.LUUTRUs
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.LUUTRUs.RemoveRange(dsLuuTru);
 
-                // 8. Xóa sinh viên cuối cùng
-                db.SINHVIENs.Remove(sv);
+                    // 7. Xóa đơn đăng ký
+                    var dsDonDangKy = db.DONDANGKies
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.DONDANGKies.RemoveRange(dsDonDangKy);
 
-                db.SaveChanges();
+                    // 8. Xóa hợp đồng
+                    var dsHopDong = db.HOPDONGs
+                        .Where(x => x.MSSV == mssv)
+                        .ToList();
+                    db.HOPDONGs.RemoveRange(dsHopDong);
+
+                    // 9. Cập nhật lại số lượng phòng nếu SV đang có phòng
+                    if (!string.IsNullOrWhiteSpace(maPhong))
+                    {
+                        var phong = db.PHONGs.FirstOrDefault(p => p.MaPHG == maPhong);
+
+                        if (phong != null && phong.SoLuongHienTai > 0)
+                        {
+                            phong.SoLuongHienTai--;
+
+                            if (phong.TrangThaiPHG == "Đã đầy")
+                                phong.TrangThaiPHG = "Còn trống";
+                        }
+                    }
+
+                    // 10. Xóa sinh viên
+                    db.SINHVIENs.Remove(sv);
+                    db.SaveChanges();
+
+                    // 11. Xóa tài khoản sau khi đã xóa sinh viên
+                    if (!string.IsNullOrWhiteSpace(maTK))
+                    {
+                        var tk = db.TAIKHOANs.FirstOrDefault(x => x.MaTK == maTK);
+
+                        if (tk != null)
+                            db.TAIKHOANs.Remove(tk);
+                    }
+
+                    db.SaveChanges();
+                    tran.Commit();
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
             }
-                      
-
         }
     }
 }

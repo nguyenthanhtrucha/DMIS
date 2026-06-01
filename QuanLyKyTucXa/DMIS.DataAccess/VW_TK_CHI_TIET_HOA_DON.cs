@@ -19,18 +19,32 @@ namespace DMIS.DataAccess
         public int Nam { get; set; }
         public string MSSV { get; set; }
         public string HoTen { get; set; }
+        public string GioiTinh { get; set; }
+        public string TrangThaiSinhVien { get; set; }
+        public string MaHopDong { get; set; }
         public string MaPHG { get; set; }
         public string MaKV { get; set; }
-        public string MaHopDong { get; set; }
+        public string TenKV { get; set; }
         public string MaDN { get; set; }
+        public Nullable<decimal> SoDien { get; set; }
+        public Nullable<decimal> DonGiaDien { get; set; }
+        public Nullable<decimal> TienDienPhong { get; set; }
+        public Nullable<decimal> SoNuoc { get; set; }
+        public Nullable<decimal> DonGiaNuoc { get; set; }
+        public Nullable<decimal> TienNuocPhong { get; set; }
+        public int SoSinhVienThucTe { get; set; }
         public decimal TienPhong { get; set; }
         public decimal TienDien { get; set; }
         public decimal TienNuoc { get; set; }
         public Nullable<decimal> TongTien { get; set; }
+        public decimal DaThanhToan { get; set; }
+        public Nullable<decimal> SoTienConNo { get; set; }
         public string TrangThaiHD { get; set; }
         public System.DateTime NgayHH { get; set; }
-        public Nullable<decimal> DoanhThuDaThu { get; set; }
-        public Nullable<decimal> SoTienConNo { get; set; }
+        public Nullable<System.DateTime> NgayThanhToanGanNhat { get; set; }
+        public int LaDaThanhToan { get; set; }
         public int LaHoaDonNo { get; set; }
+        public int LaQuaHan { get; set; }
+        public int LaNgoaiThoiHanHopDong { get; set; }
     }
 }

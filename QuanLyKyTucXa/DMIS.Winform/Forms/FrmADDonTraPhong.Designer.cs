@@ -326,6 +326,7 @@
             this.btnTuChoi.Size = new System.Drawing.Size(194, 45);
             this.btnTuChoi.TabIndex = 55;
             this.btnTuChoi.Text = "Từ chối";
+            this.btnTuChoi.Click += new System.EventHandler(this.btnTuChoi_Click);
             // 
             // groupBox2
             // 

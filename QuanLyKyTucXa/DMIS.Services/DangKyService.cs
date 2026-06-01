@@ -64,6 +64,7 @@ namespace DMIS.Services
                         HoLot = hoLot,
                         Ten = ten,
                         GioiTinh = gioiTinh,
+                        NamSinh=ngaySinh.Year,
                         NgaySinh = ngaySinh,
                         EmailEdu = email,
                         SDT = sdt,
@@ -107,17 +108,8 @@ namespace DMIS.Services
 
                     if (phongDuocCap == null)
                     {
-                        db.SaveChanges();
-                        tran.Commit();
-
-                        return new DangKyResult
-                        {
-                            Success = true,
-                            Message = "Đã ghi nhận đơn đăng ký. Hiện chưa còn phòng phù hợp.",
-                            TaiKhoan = null,
-                            MatKhau = null,
-                            MaPhong = null
-                        };
+                        tran.Rollback();
+                        return Fail("Đăng ký không thành công! Hiện không còn phòng trống phù hợp.");
                     }
 
                     don.TrangThaiDK = "Đã duyệt";
@@ -198,7 +190,8 @@ namespace DMIS.Services
                     if (ex.InnerException?.InnerException != null)
                         error += "\nSQL: " + ex.InnerException.InnerException.Message;
 
-                    return Fail("Lỗi đăng ký:\n" + error);
+                    string msg = LayThongBaoLoiDeHieu(error);
+                    return Fail(msg);
                 }
             }
         }
@@ -210,6 +203,32 @@ namespace DMIS.Services
                 Success = false,
                 Message = message
             };
+        }
+        private string LayThongBaoLoiDeHieu(string error)
+        {
+            if (error.Contains("CK__SINHVIEN__Email"))
+            {
+                return "Email trường không hợp lệ!\n\n" +
+                       "Email phải kết thúc bằng @ou.edu.vn.\n" +
+                       "Ví dụ: 235405031ha@ou.edu.vn";
+            }
+
+            if (error.Contains("UNIQUE") && error.Contains("EmailEdu"))
+            {
+                return "Email này đã được sử dụng!\n\nVui lòng nhập email khác.";
+            }
+
+            if (error.Contains("PRIMARY KEY") || error.Contains("MSSV"))
+            {
+                return "MSSV này đã tồn tại hoặc không hợp lệ!\n\nVui lòng kiểm tra lại MSSV.";
+            }
+
+            if (error.Contains("NgaySinh") || error.Contains("NamSinh"))
+            {
+                return "Ngày sinh không hợp lệ!\n\nVui lòng kiểm tra lại ngày sinh.";
+            }
+
+            return "Đăng ký không thành công!\n\nVui lòng kiểm tra lại thông tin đã nhập.";
         }
     }
 }

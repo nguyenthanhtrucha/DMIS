@@ -290,7 +290,15 @@ namespace DMIS.Winform.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi xóa sinh viên: " + ex.Message);
+                string loi = ex.Message;
+
+                if (ex.InnerException != null)
+                    loi += "\n\nChi tiết 1: " + ex.InnerException.Message;
+
+                if (ex.InnerException?.InnerException != null)
+                    loi += "\n\nChi tiết 2: " + ex.InnerException.InnerException.Message;
+
+                MessageBox.Show("Lỗi xóa sinh viên:\n" + loi);
             }
         }
 
@@ -372,6 +380,7 @@ namespace DMIS.Winform.Forms
             cbGioiTinh.Text = row.Cells["GioiTinh"].Value?.ToString();
             txtPhong.Text = row.Cells["MaPHG"].Value?.ToString();
             txtDiaChiChiTiet.Text = row.Cells["DiaChi_ChiTiet"].Value?.ToString();
+            cbTinh.Text = row.Cells["DiaChi_Tinh"].Value?.ToString();
             cbGioiTinh.Text = row.Cells["GioiTinh"].Value?.ToString();
             string maLoaiUT = row.Cells["MaLoaiUT"].Value?.ToString();
             if (!string.IsNullOrWhiteSpace(maLoaiUT))

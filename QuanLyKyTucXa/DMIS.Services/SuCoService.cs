@@ -84,7 +84,7 @@ namespace DMIS.Services
                         TrangThai = sc.TrangThaiSC,
                         NgayBaoCao = sc.NgayBC,
                     })
-                    .ToList();
+.ToList();
             }
         }
 
@@ -141,6 +141,55 @@ namespace DMIS.Services
                     .Where(x => x.MaSC == maSC)
                     .Select(x => x.HinhAnh)
                     .FirstOrDefault();
+            }
+        }
+
+        public object LayDanhSachSuCoDeXuatExcel(string boLoc)
+        {
+            using (var db = new DMIS_dbEntities())
+            {
+                db.Database.CommandTimeout = 120;
+
+                var query = db.SUCOes.AsQueryable();
+
+                if (boLoc == "Hôm nay")
+                {
+                    DateTime today = DateTime.Today;
+                    query = query.Where(sc => sc.NgayBC == today);
+                }
+                else if (boLoc == "Khẩn cấp")
+                {
+                    query = query.Where(sc => sc.MucDo == "Khẩn cấp");
+                }
+                else if (boLoc == "Chờ xử lý" || boLoc == "Chưa xử lý")
+                {
+                    query = query.Where(sc => sc.TrangThaiSC == "Chờ xử lý");
+                }
+                else if (boLoc == "Đang xử lý")
+                {
+                    query = query.Where(sc => sc.TrangThaiSC == "Đang xử lý");
+                }
+                else if (boLoc == "Đã xử lý")
+                {
+                    query = query.Where(sc => sc.TrangThaiSC == "Đã xử lý");
+                }
+
+                return query
+                    .OrderBy(sc => sc.MucDo == "Khẩn cấp" ? 0 : 1)
+                    .ThenByDescending(sc => sc.NgayBC)
+                    .Select(sc => new SuCoView
+                    {
+                        MaSC = sc.MaSC,
+                        MSSV = sc.MSSV,
+                        Phong = sc.MaPHG,
+                        MoTa = sc.MoTa,
+                        ViTri = sc.ViTri,
+                        MucDo = sc.MucDo,
+                        TrangThai = sc.TrangThaiSC,
+                        NgayBaoCao = sc.NgayBC,
+                        HinhAnh = sc.HinhAnh
+                    })
+                    .ToList();
             }
         }
     }

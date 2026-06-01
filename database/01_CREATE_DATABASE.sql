@@ -87,19 +87,18 @@ GO
 /* =========================================================
    PHONG
 ========================================================= */
-
- CREATE TABLE PHONG
+CREATE TABLE PHONG
 (
     MaPHG VARCHAR(20) PRIMARY KEY,
     MaKV VARCHAR(10) NOT NULL,
 
     SucChua INT NOT NULL DEFAULT 4
-    CHECK (SucChua > 0),
+        CHECK (SucChua > 0),
 
-    SoLuongHienTai INT NOT NULL DEFAULT 0
-    CHECK (SoLuongHienTai >= 0),
+    SoLuongHienTai INT NOT NULL DEFAULT 0,
 
-    GiaPhong DECIMAL(18,0) NOT NULL DEFAULT 600000,
+    GiaPhong DECIMAL(18,0) NOT NULL DEFAULT 600000
+        CHECK (GiaPhong > 0),
 
     TrangThaiPHG NVARCHAR(20)
     NOT NULL
@@ -115,12 +114,26 @@ GO
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
+    CONSTRAINT CK_PHONG_SOLUONG
+    CHECK (SoLuongHienTai >= 0 AND SoLuongHienTai <= SucChua),
+
+    CONSTRAINT CK_PHONG_TRANGTHAI_SOLUONG
+    CHECK (
+        (TrangThaiPHG = N'Còn trống' AND SoLuongHienTai < SucChua)
+        OR
+        (TrangThaiPHG = N'Đã đầy' AND SoLuongHienTai = SucChua)
+        OR
+        (TrangThaiPHG = N'Bảo trì' AND SoLuongHienTai = 0)
+    ),
+
     FOREIGN KEY (MaKV) REFERENCES KHUVUC(MaKV)
 );
 GO
+
 /* =========================================================
    SINHVIEN
 ========================================================= */
+
 CREATE TABLE SINHVIEN
 (
     MSSV VARCHAR(20) PRIMARY KEY,
@@ -129,18 +142,32 @@ CREATE TABLE SINHVIEN
 
     Ten NVARCHAR(50) NOT NULL,
 
-    GioiTinh NVARCHAR(10) NOT NULL CHECK (GioiTinh IN (N'Nam', N'Nữ')),
+    GioiTinh NVARCHAR(10) NOT NULL
+        CHECK (GioiTinh IN (N'Nam', N'Nữ')),
 
-    NamSinh INT CHECK (NamSinh >= 1990),
+    NamSinh INT NOT NULL
+        CHECK (NamSinh >= 1990),
 
-    EmailEdu VARCHAR(100) UNIQUE CHECK (EmailEdu LIKE '%@ou.edu.vn'),
+    EmailEdu VARCHAR(100) UNIQUE
+        CHECK (EmailEdu LIKE '%@ou.edu.vn'),
 
     DiaChi_ChiTiet NVARCHAR(300) NULL,
-    DiaChi_Tinh    NVARCHAR(100) NULL,
+    DiaChi_Tinh NVARCHAR(100) NULL,
 
-    SDT VARCHAR(15),
+    SDT VARCHAR(15)
+        CHECK (
+            SDT IS NULL
+            OR
+            (
+                LEN(SDT) = 10
+                AND SDT LIKE '0%'
+                AND SDT NOT LIKE '%[^0-9]%'
+            )
+        ),
 
-    TrangThai NVARCHAR(20) DEFAULT N'Đang ở'
+    TrangThai NVARCHAR(20)
+    NOT NULL
+    DEFAULT N'Đang ở'
         CHECK (TrangThai IN (N'Đang ở', N'Tạm vắng', N'Đã rời')),
 
     NgaySinh DATE NULL,
@@ -149,18 +176,33 @@ CREATE TABLE SINHVIEN
 
     MaPHG VARCHAR(20),
 
-    MaLoaiUT VARCHAR(20) DEFAULT 'NORMAL',
+    MaLoaiUT VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
 
     CreatedAt DATETIME DEFAULT GETDATE(),
+
+    CONSTRAINT CK_SINHVIEN_NAMSINH_NGAYSINH
+    CHECK (
+        NgaySinh IS NULL
+        OR YEAR(NgaySinh) = NamSinh
+    ),
+
+    CONSTRAINT CK_SINHVIEN_TRANGTHAI_PHONG
+    CHECK (
+        (TrangThai IN (N'Đang ở', N'Tạm vắng') AND MaPHG IS NOT NULL)
+        OR
+        (TrangThai = N'Đã rời')
+    ),
 
     FOREIGN KEY (MaTK) REFERENCES TAIKHOAN(MaTK),
 
     FOREIGN KEY (MaPHG) REFERENCES PHONG(MaPHG),
 
-    FOREIGN KEY (MaLoaiUT)REFERENCES DOITUONGUUTIEN(MaLoaiUT)
+    FOREIGN KEY (MaLoaiUT) REFERENCES DOITUONGUUTIEN(MaLoaiUT)
 );
-
 GO
+
+
+
 /* =========================================================
    DON DANG KY
 ========================================================= */
@@ -172,7 +214,7 @@ CREATE TABLE DONDANGKY
 
     NgayDK DATE DEFAULT GETDATE(),
 
-    DiemUT FLOAT DEFAULT 0,
+    DiemUT FLOAT DEFAULT 0 CHECK (DiemUT >= 0),
 
     MinhChung NVARCHAR(500) NULL,
 
@@ -208,6 +250,7 @@ CREATE TABLE HOPDONG
     NgayBD DATE NOT NULL,
 
     NgayKT DATE NOT NULL,
+    CONSTRAINT CK_HOPDONG_NGAY CHECK (NgayKT > NgayBD),
 
     MucPhi DECIMAL(12,2) NOT NULL DEFAULT 500000
         CHECK (MucPhi > 0),
@@ -229,7 +272,9 @@ CREATE TABLE HOPDONG
 
     FOREIGN KEY (MSSV) REFERENCES SINHVIEN(MSSV),
 
-    FOREIGN KEY (MaPHG) REFERENCES PHONG(MaPHG)
+    FOREIGN KEY (MaPHG) REFERENCES PHONG(MaPHG),
+
+    CONSTRAINT UQ_HOPDONG_MSSV UNIQUE (MSSV)
 );
 GO
 /* =========================================================
@@ -247,6 +292,7 @@ CREATE TABLE LUUTRU
     NgayVao DATE NOT NULL,
 
     NgayRoi DATE,
+    CONSTRAINT CK_LUUTRU_NGAY CHECK (NgayRoi IS NULL OR NgayRoi >= NgayVao),
 
     TrangThai NVARCHAR(20)
     DEFAULT N'Đang ở'
@@ -297,10 +343,10 @@ CREATE TABLE TAMVANG
         )
     ),
 
+    CONSTRAINT CK_TAMVANG_NGAY CHECK (NgayKT >= NgayBD),
     CreatedAt DATETIME DEFAULT GETDATE(),
 
-    FOREIGN KEY (MSSV)
-        REFERENCES SINHVIEN(MSSV)
+    FOREIGN KEY (MSSV) REFERENCES SINHVIEN(MSSV)
 );
 
 GO
@@ -398,13 +444,13 @@ CREATE TABLE DIENNUOC_PHONG
 
     Nam INT NOT NULL CHECK (Nam >= 2024),
 
-    SoDien DECIMAL(12,2) NOT NULL DEFAULT 0,
+    SoDien DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (SoDien >= 0),
 
-    DonGiaDien DECIMAL(12,2) NOT NULL DEFAULT 0,
+DonGiaDien DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (DonGiaDien >= 0),
 
-    SoNuoc DECIMAL(12,2) NOT NULL DEFAULT 0,
+SoNuoc DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (SoNuoc >= 0),
 
-    DonGiaNuoc DECIMAL(12,2) NOT NULL DEFAULT 0,
+DonGiaNuoc DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (DonGiaNuoc >= 0),
 
     TienDienPhong AS (SoDien * DonGiaDien) PERSISTED,
 
@@ -440,13 +486,13 @@ CREATE TABLE HOADON
     Nam INT NOT NULL
     CHECK (Nam >= 2024),
 
-    TienPhong DECIMAL(12,2) NOT NULL DEFAULT 0,
+TienPhong DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (TienPhong >= 0),
 
-    TienDien DECIMAL(12,2) NOT NULL DEFAULT 0,
+TienDien DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (TienDien >= 0),
 
-    TienNuoc DECIMAL(12,2) NOT NULL DEFAULT 0,
+TienNuoc DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (TienNuoc >= 0),
 
-    TongTien AS(TienPhong + TienDien +  TienNuoc) PERSISTED,
+TongTien AS(TienPhong + TienDien +  TienNuoc) PERSISTED,
 
     TrangThaiHD NVARCHAR(20)
     DEFAULT N'Chưa thanh toán'
@@ -460,6 +506,8 @@ CREATE TABLE HOADON
     ),
 
     NgayHH DATE NOT NULL,
+
+    CONSTRAINT CK_HOADON_NGAYHH CHECK (NgayHH >= DATEFROMPARTS(Nam, Thang, 1)),
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
@@ -490,7 +538,10 @@ CREATE TABLE THANHTOAN
     NOT NULL
     CHECK (SoTien > 0),
 
-    NgayTT DATE DEFAULT GETDATE(),
+    NgayTT DATE DEFAULT GETDATE()
+    CHECK (NgayTT <= GETDATE()),
+
+    CONSTRAINT UQ_THANHTOAN_HOADON UNIQUE (MaHoaDon),
 
     CreatedAt DATETIME DEFAULT GETDATE(),
 
@@ -503,3 +554,138 @@ CREATE TABLE THANHTOAN
 
 GO
  
+/* =========================================================
+   TRIGGERS — enforce business rules
+   Added to fix logical errors in data integrity
+========================================================= */
+
+-- TRIGGER: Khi insert THANHTOAN, tự động update TrangThaiHD = 'Đã thanh toán'
+-- và đảm bảo SoTien = TongTien của HOADON tương ứng
+CREATE OR ALTER TRIGGER trg_THANHTOAN_AfterInsert
+ON THANHTOAN
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Cập nhật trạng thái hóa đơn sang 'Đã thanh toán'
+    UPDATE HOADON
+    SET TrangThaiHD = N'Đã thanh toán'
+    WHERE MaHD IN (SELECT MaHoaDon FROM inserted);
+
+    -- Rollback nếu SoTien != TongTien
+    IF EXISTS (
+        SELECT 1
+        FROM inserted i
+        JOIN HOADON hd ON hd.MaHD = i.MaHoaDon
+        WHERE ABS(i.SoTien - hd.TongTien) > 0.01
+    )
+    BEGIN
+        RAISERROR(N'SoTien trong THANHTOAN phải bằng TongTien của HOADON tương ứng.', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
+END;
+GO
+
+-- TRIGGER: Không cho thanh toán nếu SV còn hóa đơn Quá hạn tháng trước
+CREATE OR ALTER TRIGGER trg_THANHTOAN_KiemTraNoTruoc
+ON THANHTOAN
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (
+        SELECT 1
+        FROM inserted i
+        JOIN HOADON hd_new ON hd_new.MaHD = i.MaHoaDon
+        WHERE EXISTS (
+            SELECT 1
+            FROM HOADON hd_old
+            WHERE hd_old.MSSV = i.MSSV
+              AND hd_old.TrangThaiHD = N'Quá hạn'
+              AND (hd_old.Nam * 100 + hd_old.Thang) < (hd_new.Nam * 100 + hd_new.Thang)
+        )
+    )
+    BEGIN
+        RAISERROR(N'Sinh viên còn hóa đơn quá hạn từ tháng trước. Vui lòng thanh toán hóa đơn cũ trước.', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
+END;
+GO
+
+-- TRIGGER: Khi update TAMVANG.TrangThai -> sync lại SINHVIEN.TrangThai
+CREATE OR ALTER TRIGGER trg_TAMVANG_SyncSinhVien
+ON TAMVANG
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Nếu đơn tạm vắng bị TỪ CHỐI -> set SV về 'Đang ở'
+    UPDATE SINHVIEN
+    SET TrangThai = N'Đang ở'
+    WHERE MSSV IN (
+        SELECT i.MSSV FROM inserted i
+        WHERE i.TrangThai = N'Từ chối'
+    );
+
+    -- Nếu đơn tạm vắng được DUYỆT -> set SV sang 'Tạm vắng'
+    UPDATE SINHVIEN
+    SET TrangThai = N'Tạm vắng'
+    WHERE MSSV IN (
+        SELECT i.MSSV FROM inserted i
+        WHERE i.TrangThai = N'Đã duyệt'
+    );
+END;
+GO
+
+-- TRIGGER: Khi insert TAMVANG mới, validate ngày
+CREATE OR ALTER TRIGGER trg_TAMVANG_ValidateNgay
+ON TAMVANG
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (
+        SELECT 1 FROM inserted
+        WHERE NgayKT < NgayBD
+    )
+    BEGIN
+        RAISERROR(N'NgayKT của đơn tạm vắng phải >= NgayBD.', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
+END;
+GO
+
+---------------
+CREATE OR ALTER TRIGGER trg_HOADON_KiemTraKyHopDong
+ON HOADON
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS
+    (
+        SELECT 1
+        FROM inserted hd
+        JOIN HOPDONG h ON h.MaHD = hd.MaHopDong
+        WHERE 
+            DATEFROMPARTS(hd.Nam, hd.Thang, 1)
+            < DATEFROMPARTS(YEAR(h.NgayBD), MONTH(h.NgayBD), 1)
+            OR
+            DATEFROMPARTS(hd.Nam, hd.Thang, 1)
+            > DATEFROMPARTS(YEAR(h.NgayKT), MONTH(h.NgayKT), 1)
+    )
+    BEGIN
+        RAISERROR(N'Không được tạo hóa đơn ngoài thời gian hiệu lực của hợp đồng.', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
+END;
+GO

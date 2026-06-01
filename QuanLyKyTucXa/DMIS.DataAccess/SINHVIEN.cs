@@ -31,7 +31,7 @@ namespace DMIS.DataAccess
         public string HoLot { get; set; }
         public string Ten { get; set; }
         public string GioiTinh { get; set; }
-        public Nullable<int> NamSinh { get; set; }
+        public int NamSinh { get; set; }
         public string EmailEdu { get; set; }
         public string DiaChi_ChiTiet { get; set; }
         public string DiaChi_Tinh { get; set; }

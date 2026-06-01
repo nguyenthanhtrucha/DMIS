@@ -124,16 +124,16 @@
           <Property Name="HoLot" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Ten" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" Nullable="false" />
-          <Property Name="NamSinh" Type="int" />
+          <Property Name="NamSinh" Type="int" Nullable="false" />
           <Property Name="EmailEdu" Type="varchar" MaxLength="100" />
           <Property Name="DiaChi_ChiTiet" Type="nvarchar" MaxLength="300" />
           <Property Name="DiaChi_Tinh" Type="nvarchar" MaxLength="100" />
           <Property Name="SDT" Type="varchar" MaxLength="15" />
-          <Property Name="TrangThai" Type="nvarchar" MaxLength="20" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="NgaySinh" Type="date" />
           <Property Name="MaTK" Type="varchar" MaxLength="50" />
           <Property Name="MaPHG" Type="varchar" MaxLength="20" />
-          <Property Name="MaLoaiUT" Type="varchar" MaxLength="20" />
+          <Property Name="MaLoaiUT" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
         <EntityType Name="SUCO">
@@ -190,18 +190,45 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_BAO_CAO_THANG' does not ha
             <PropertyRef Name="Thang" />
             <PropertyRef Name="Nam" />
             <PropertyRef Name="SoLuongSinhVienLuuTru" />
-            <PropertyRef Name="TongDoanhThu" />
+            <PropertyRef Name="SoLuongPhong" />
+            <PropertyRef Name="SoLuongPhongTrong0Nguoi" />
+            <PropertyRef Name="SoLuongPhongConThieuNguoi" />
+            <PropertyRef Name="TyLeLapDay" />
             <PropertyRef Name="SinhVienNo" />
+            <PropertyRef Name="SoLuongPhongBaoTri" />
+            <PropertyRef Name="SoLuongPhongDay" />
+            <PropertyRef Name="TongSucChuaCoTheO" />
+            <PropertyRef Name="TongSoNguoiThucTe" />
+            <PropertyRef Name="SoLuongHoaDon" />
+            <PropertyRef Name="SoHoaDonDaThanhToan" />
+            <PropertyRef Name="SoHoaDonChuaThanhToan" />
+            <PropertyRef Name="TongTienHoaDon" />
+            <PropertyRef Name="SoPhongCoDienNuoc" />
+            <PropertyRef Name="TongTienDienPhong" />
+            <PropertyRef Name="TongTienNuocPhong" />
+            <PropertyRef Name="TongTienDienNuocPhong" />
           </Key>
           <Property Name="Thang" Type="int" Nullable="false" />
           <Property Name="Nam" Type="int" Nullable="false" />
           <Property Name="SoLuongSinhVienLuuTru" Type="int" Nullable="false" />
-          <Property Name="SoLuongPhong" Type="int" />
-          <Property Name="SoLuongPhongTrong0Nguoi" Type="int" />
-          <Property Name="SoLuongPhongConThieuNguoi" Type="int" />
-          <Property Name="TyLeLapDay" Type="decimal" Precision="5" Scale="2" />
-          <Property Name="TongDoanhThu" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+          <Property Name="SoLuongPhong" Type="int" Nullable="false" />
+          <Property Name="SoLuongPhongTrong0Nguoi" Type="int" Nullable="false" />
+          <Property Name="SoLuongPhongConThieuNguoi" Type="int" Nullable="false" />
+          <Property Name="TyLeLapDay" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="TongDoanhThu" Type="decimal" Precision="18" Scale="2" />
           <Property Name="SinhVienNo" Type="int" Nullable="false" />
+          <Property Name="SoLuongPhongBaoTri" Type="int" Nullable="false" />
+          <Property Name="SoLuongPhongDay" Type="int" Nullable="false" />
+          <Property Name="TongSucChuaCoTheO" Type="int" Nullable="false" />
+          <Property Name="TongSoNguoiThucTe" Type="int" Nullable="false" />
+          <Property Name="SoLuongHoaDon" Type="int" Nullable="false" />
+          <Property Name="SoHoaDonDaThanhToan" Type="int" Nullable="false" />
+          <Property Name="SoHoaDonChuaThanhToan" Type="int" Nullable="false" />
+          <Property Name="TongTienHoaDon" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+          <Property Name="SoPhongCoDienNuoc" Type="int" Nullable="false" />
+          <Property Name="TongTienDienPhong" Type="decimal" Precision="38" Scale="4" Nullable="false" />
+          <Property Name="TongTienNuocPhong" Type="decimal" Precision="38" Scale="4" Nullable="false" />
+          <Property Name="TongTienDienNuocPhong" Type="decimal" Precision="38" Scale="4" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'DMIS_database.dbo.VW_TK_CHI_TIET_HOA_DON' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -212,31 +239,202 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_CHI_TIET_HOA_DON' does not
             <PropertyRef Name="Nam" />
             <PropertyRef Name="MSSV" />
             <PropertyRef Name="HoTen" />
+            <PropertyRef Name="GioiTinh" />
+            <PropertyRef Name="TrangThaiSinhVien" />
             <PropertyRef Name="MaHopDong" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="SoSinhVienThucTe" />
             <PropertyRef Name="TienPhong" />
             <PropertyRef Name="TienDien" />
             <PropertyRef Name="TienNuoc" />
+            <PropertyRef Name="DaThanhToan" />
             <PropertyRef Name="NgayHH" />
+            <PropertyRef Name="LaDaThanhToan" />
             <PropertyRef Name="LaHoaDonNo" />
+            <PropertyRef Name="LaQuaHan" />
+            <PropertyRef Name="LaNgoaiThoiHanHopDong" />
           </Key>
           <Property Name="MaHD" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="Thang" Type="int" Nullable="false" />
           <Property Name="Nam" Type="int" Nullable="false" />
           <Property Name="MSSV" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="HoTen" Type="nvarchar" MaxLength="101" Nullable="false" />
-          <Property Name="MaPHG" Type="varchar" MaxLength="20" />
-          <Property Name="MaKV" Type="varchar" MaxLength="10" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="TrangThaiSinhVien" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="MaHopDong" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaPHG" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaKV" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenKV" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="MaDN" Type="varchar" MaxLength="20" />
+          <Property Name="SoDien" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="DonGiaDien" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="TienDienPhong" Type="decimal" Precision="25" Scale="4" />
+          <Property Name="SoNuoc" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="DonGiaNuoc" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="TienNuocPhong" Type="decimal" Precision="25" Scale="4" />
+          <Property Name="SoSinhVienThucTe" Type="int" Nullable="false" />
           <Property Name="TienPhong" Type="decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="TienDien" Type="decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="TienNuoc" Type="decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="TongTien" Type="decimal" Precision="14" Scale="2" />
+          <Property Name="DaThanhToan" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+          <Property Name="SoTienConNo" Type="decimal" Precision="18" Scale="2" />
           <Property Name="TrangThaiHD" Type="nvarchar" MaxLength="20" />
           <Property Name="NgayHH" Type="date" Nullable="false" />
-          <Property Name="DoanhThuDaThu" Type="decimal" Precision="14" Scale="2" />
-          <Property Name="SoTienConNo" Type="decimal" Precision="14" Scale="2" />
+          <Property Name="NgayThanhToanGanNhat" Type="date" />
+          <Property Name="LaDaThanhToan" Type="int" Nullable="false" />
           <Property Name="LaHoaDonNo" Type="int" Nullable="false" />
+          <Property Name="LaQuaHan" Type="int" Nullable="false" />
+          <Property Name="LaNgoaiThoiHanHopDong" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DMIS_database.dbo.VW_TK_DIEN_NUOC_PHONG' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VW_TK_DIEN_NUOC_PHONG">
+          <Key>
+            <PropertyRef Name="MaDN" />
+            <PropertyRef Name="Thang" />
+            <PropertyRef Name="Nam" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="GioiTinh" />
+            <PropertyRef Name="SucChua" />
+            <PropertyRef Name="SoSinhVienThucTe" />
+            <PropertyRef Name="SoDien" />
+            <PropertyRef Name="DonGiaDien" />
+            <PropertyRef Name="SoNuoc" />
+            <PropertyRef Name="DonGiaNuoc" />
+            <PropertyRef Name="GhiChuKiemTra" />
+          </Key>
+          <Property Name="MaDN" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Thang" Type="int" Nullable="false" />
+          <Property Name="Nam" Type="int" Nullable="false" />
+          <Property Name="MaPHG" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaKV" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenKV" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="SucChua" Type="int" Nullable="false" />
+          <Property Name="SoSinhVienThucTe" Type="int" Nullable="false" />
+          <Property Name="SoDien" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="DonGiaDien" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TienDienPhong" Type="decimal" Precision="25" Scale="4" />
+          <Property Name="SoNuoc" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="DonGiaNuoc" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TienNuocPhong" Type="decimal" Precision="25" Scale="4" />
+          <Property Name="TongTienDienNuocPhong" Type="decimal" Precision="26" Scale="4" />
+          <Property Name="TienDienBinhQuanMoiSV" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TienNuocBinhQuanMoiSV" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GhiChuKiemTra" Type="nvarchar" MaxLength="25" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DMIS_database.dbo.VW_TK_DON_TRA_PHONG' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VW_TK_DON_TRA_PHONG">
+          <Key>
+            <PropertyRef Name="MaTraPHG" />
+            <PropertyRef Name="MSSV" />
+            <PropertyRef Name="HoTen" />
+            <PropertyRef Name="NgayTraPHG" />
+          </Key>
+          <Property Name="MaTraPHG" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MSSV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="101" Nullable="false" />
+          <Property Name="MaPHG" Type="varchar" MaxLength="20" />
+          <Property Name="MaHopDong" Type="varchar" MaxLength="20" />
+          <Property Name="NgayBD" Type="date" />
+          <Property Name="NgayKT" Type="date" />
+          <Property Name="NgayTraPHG" Type="date" Nullable="false" />
+          <Property Name="DieuKienHpD" Type="nvarchar" MaxLength="500" />
+          <Property Name="KQTraPHG" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DMIS_database.dbo.VW_TK_LUU_TRU_PHONG_THANG' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VW_TK_LUU_TRU_PHONG_THANG">
+          <Key>
+            <PropertyRef Name="Thang" />
+            <PropertyRef Name="Nam" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="GioiTinh" />
+            <PropertyRef Name="SucChua" />
+            <PropertyRef Name="GiaPhong" />
+            <PropertyRef Name="TrangThaiPHG" />
+            <PropertyRef Name="SoSinhVienThucTe" />
+            <PropertyRef Name="LaPhongBaoTri" />
+            <PropertyRef Name="LaPhongTrong0Nguoi" />
+            <PropertyRef Name="LaPhongConThieuNguoi" />
+            <PropertyRef Name="LaPhongDay" />
+          </Key>
+          <Property Name="Thang" Type="int" Nullable="false" />
+          <Property Name="Nam" Type="int" Nullable="false" />
+          <Property Name="MaPHG" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaKV" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenKV" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="SucChua" Type="int" Nullable="false" />
+          <Property Name="GiaPhong" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="TrangThaiPHG" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="SoSinhVienThucTe" Type="int" Nullable="false" />
+          <Property Name="LaPhongBaoTri" Type="int" Nullable="false" />
+          <Property Name="LaPhongTrong0Nguoi" Type="int" Nullable="false" />
+          <Property Name="LaPhongConThieuNguoi" Type="int" Nullable="false" />
+          <Property Name="LaPhongDay" Type="int" Nullable="false" />
+          <Property Name="SoChoConTrongTheoThang" Type="int" />
+          <Property Name="TyLeLapDayPhongTheoThang" Type="decimal" Precision="5" Scale="2" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DMIS_database.dbo.VW_TK_SU_CO' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VW_TK_SU_CO">
+          <Key>
+            <PropertyRef Name="MaSC" />
+            <PropertyRef Name="MSSV" />
+            <PropertyRef Name="HoTen" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="LaKhanCap" />
+            <PropertyRef Name="LaDaXuLy" />
+          </Key>
+          <Property Name="MaSC" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="NgayBC" Type="date" />
+          <Property Name="Thang" Type="int" />
+          <Property Name="Nam" Type="int" />
+          <Property Name="MSSV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="101" Nullable="false" />
+          <Property Name="MaPHG" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MaKV" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenKV" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ViTri" Type="nvarchar" MaxLength="200" />
+          <Property Name="MucDo" Type="nvarchar" MaxLength="20" />
+          <Property Name="TrangThaiSC" Type="nvarchar" MaxLength="20" />
+          <Property Name="LaKhanCap" Type="int" Nullable="false" />
+          <Property Name="LaDaXuLy" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TAM_VANG' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VW_TK_TAM_VANG">
+          <Key>
+            <PropertyRef Name="MaDonTV" />
+            <PropertyRef Name="MSSV" />
+            <PropertyRef Name="HoTen" />
+            <PropertyRef Name="NgayBD" />
+            <PropertyRef Name="NgayKT" />
+            <PropertyRef Name="LyDo" />
+          </Key>
+          <Property Name="MaDonTV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MSSV" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="101" Nullable="false" />
+          <Property Name="MaPHG" Type="varchar" MaxLength="20" />
+          <Property Name="NgayBD" Type="date" Nullable="false" />
+          <Property Name="NgayKT" Type="date" Nullable="false" />
+          <Property Name="SoNgayTamVang" Type="int" />
+          <Property Name="LyDo" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="20" />
+          <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -250,8 +448,10 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             <PropertyRef Name="SoLuongHienTai" />
             <PropertyRef Name="GiaPhong" />
             <PropertyRef Name="TrangThaiPHG" />
+            <PropertyRef Name="LaPhongBaoTri" />
             <PropertyRef Name="LaPhongTrong0Nguoi" />
             <PropertyRef Name="LaPhongConThieuNguoi" />
+            <PropertyRef Name="LaPhongDay" />
           </Key>
           <Property Name="MaPHG" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="MaKV" Type="varchar" MaxLength="10" Nullable="false" />
@@ -261,12 +461,14 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           <Property Name="SoLuongHienTai" Type="int" Nullable="false" />
           <Property Name="GiaPhong" Type="decimal" Precision="18" Scale="0" Nullable="false" />
           <Property Name="TrangThaiPHG" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="LaPhongBaoTri" Type="int" Nullable="false" />
           <Property Name="LaPhongTrong0Nguoi" Type="int" Nullable="false" />
           <Property Name="LaPhongConThieuNguoi" Type="int" Nullable="false" />
-          <Property Name="TyLeLapDayPhong" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="LaPhongDay" Type="int" Nullable="false" />
           <Property Name="SoChoConTrong" Type="int" />
+          <Property Name="TyLeLapDayPhong" Type="decimal" Precision="5" Scale="2" />
         </EntityType>
-        <Association Name="FK__DONDANGKY__MSSV__70DDC3D8">
+        <Association Name="FK__DONDANGKY__MSSV__76969D2E">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="DONDANGKY" Type="Self.DONDANGKY" Multiplicity="*" />
           <ReferentialConstraint>
@@ -278,7 +480,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DONTRAPHON__MSSV__0C85DE4D">
+        <Association Name="FK__DONTRAPHON__MSSV__160F4887">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="DONTRAPHONG" Type="Self.DONTRAPHONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -290,7 +492,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MaDN__2DE6D218">
+        <Association Name="FK__HOADON__MaDN__3F115E1A">
           <End Role="DIENNUOC_PHONG" Type="Self.DIENNUOC_PHONG" Multiplicity="0..1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -302,7 +504,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MaHopDon__2CF2ADDF">
+        <Association Name="FK__HOADON__MaHopDon__3E1D39E1">
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -314,7 +516,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOADON__MSSV__2BFE89A6">
+        <Association Name="FK__HOADON__MSSV__3D2915A8">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
           <ReferentialConstraint>
@@ -326,7 +528,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOPDONG__MaPHG__797309D9">
+        <Association Name="FK__HOPDONG__MaPHG__01142BA1">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -338,7 +540,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__HOPDONG__MSSV__787EE5A0">
+        <Association Name="FK__HOPDONG__MSSV__00200768">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="HOPDONG" Type="Self.HOPDONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -350,7 +552,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__LUUTRU__MaPHG__00200768">
+        <Association Name="FK__LUUTRU__MaPHG__08B54D69">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="LUUTRU" Type="Self.LUUTRU" Multiplicity="*" />
           <ReferentialConstraint>
@@ -362,7 +564,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__LUUTRU__MSSV__7F2BE32F">
+        <Association Name="FK__LUUTRU__MSSV__07C12930">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="LUUTRU" Type="Self.LUUTRU" Multiplicity="*" />
           <ReferentialConstraint>
@@ -374,7 +576,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__PHONG__MaKV__5BE2A6F2">
+        <Association Name="FK__PHONG__MaKV__5DCAEF64">
           <End Role="KHUVUC" Type="Self.KHUVUC" Multiplicity="1" />
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -386,8 +588,8 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SINHVIEN__MaLoai__693CA210">
-          <End Role="DOITUONGUUTIEN" Type="Self.DOITUONGUUTIEN" Multiplicity="0..1" />
+        <Association Name="FK__SINHVIEN__MaLoai__6E01572D">
+          <End Role="DOITUONGUUTIEN" Type="Self.DOITUONGUUTIEN" Multiplicity="1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="DOITUONGUUTIEN">
@@ -398,7 +600,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SINHVIEN__MaPHG__68487DD7">
+        <Association Name="FK__SINHVIEN__MaPHG__6D0D32F4">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="0..1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -410,7 +612,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SINHVIEN__MaTK__6754599E">
+        <Association Name="FK__SINHVIEN__MaTK__6C190EBB">
           <End Role="TAIKHOAN" Type="Self.TAIKHOAN" Multiplicity="0..1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -422,7 +624,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MaPHG__160F4887">
+        <Association Name="FK__SUCO__MaPHG__1F98B2C1">
           <End Role="PHONG" Type="Self.PHONG" Multiplicity="1" />
           <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
           <ReferentialConstraint>
@@ -434,7 +636,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__SUCO__MSSV__151B244E">
+        <Association Name="FK__SUCO__MSSV__1EA48E88">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="SUCO" Type="Self.SUCO" Multiplicity="*" />
           <ReferentialConstraint>
@@ -446,7 +648,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__TAMVANG__MSSV__05D8E0BE">
+        <Association Name="FK__TAMVANG__MSSV__0F624AF8">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="TAMVANG" Type="Self.TAMVANG" Multiplicity="*" />
           <ReferentialConstraint>
@@ -458,7 +660,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__THANHTOAN__MaHoa__3493CFA7">
+        <Association Name="FK__THANHTOAN__MaHoa__47A6A41B">
           <End Role="HOADON" Type="Self.HOADON" Multiplicity="1" />
           <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -470,7 +672,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__THANHTOAN__MSSV__339FAB6E">
+        <Association Name="FK__THANHTOAN__MSSV__46B27FE2">
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="1" />
           <End Role="THANHTOAN" Type="Self.THANHTOAN" Multiplicity="*" />
           <ReferentialConstraint>
@@ -519,7 +721,19 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
     [VW_TK_BAO_CAO_THANG].[SoLuongPhongConThieuNguoi] AS [SoLuongPhongConThieuNguoi], 
     [VW_TK_BAO_CAO_THANG].[TyLeLapDay] AS [TyLeLapDay], 
     [VW_TK_BAO_CAO_THANG].[TongDoanhThu] AS [TongDoanhThu], 
-    [VW_TK_BAO_CAO_THANG].[SinhVienNo] AS [SinhVienNo]
+    [VW_TK_BAO_CAO_THANG].[SinhVienNo] AS [SinhVienNo], 
+    [VW_TK_BAO_CAO_THANG].[SoLuongPhongBaoTri] AS [SoLuongPhongBaoTri], 
+    [VW_TK_BAO_CAO_THANG].[SoLuongPhongDay] AS [SoLuongPhongDay], 
+    [VW_TK_BAO_CAO_THANG].[TongSucChuaCoTheO] AS [TongSucChuaCoTheO], 
+    [VW_TK_BAO_CAO_THANG].[TongSoNguoiThucTe] AS [TongSoNguoiThucTe], 
+    [VW_TK_BAO_CAO_THANG].[SoLuongHoaDon] AS [SoLuongHoaDon], 
+    [VW_TK_BAO_CAO_THANG].[SoHoaDonDaThanhToan] AS [SoHoaDonDaThanhToan], 
+    [VW_TK_BAO_CAO_THANG].[SoHoaDonChuaThanhToan] AS [SoHoaDonChuaThanhToan], 
+    [VW_TK_BAO_CAO_THANG].[TongTienHoaDon] AS [TongTienHoaDon], 
+    [VW_TK_BAO_CAO_THANG].[SoPhongCoDienNuoc] AS [SoPhongCoDienNuoc], 
+    [VW_TK_BAO_CAO_THANG].[TongTienDienPhong] AS [TongTienDienPhong], 
+    [VW_TK_BAO_CAO_THANG].[TongTienNuocPhong] AS [TongTienNuocPhong], 
+    [VW_TK_BAO_CAO_THANG].[TongTienDienNuocPhong] AS [TongTienDienNuocPhong]
     FROM [dbo].[VW_TK_BAO_CAO_THANG] AS [VW_TK_BAO_CAO_THANG]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="VW_TK_CHI_TIET_HOA_DON" EntityType="Self.VW_TK_CHI_TIET_HOA_DON" store:Type="Views" store:Schema="dbo">
@@ -529,20 +743,125 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
     [VW_TK_CHI_TIET_HOA_DON].[Nam] AS [Nam], 
     [VW_TK_CHI_TIET_HOA_DON].[MSSV] AS [MSSV], 
     [VW_TK_CHI_TIET_HOA_DON].[HoTen] AS [HoTen], 
+    [VW_TK_CHI_TIET_HOA_DON].[GioiTinh] AS [GioiTinh], 
+    [VW_TK_CHI_TIET_HOA_DON].[TrangThaiSinhVien] AS [TrangThaiSinhVien], 
+    [VW_TK_CHI_TIET_HOA_DON].[MaHopDong] AS [MaHopDong], 
     [VW_TK_CHI_TIET_HOA_DON].[MaPHG] AS [MaPHG], 
     [VW_TK_CHI_TIET_HOA_DON].[MaKV] AS [MaKV], 
-    [VW_TK_CHI_TIET_HOA_DON].[MaHopDong] AS [MaHopDong], 
+    [VW_TK_CHI_TIET_HOA_DON].[TenKV] AS [TenKV], 
     [VW_TK_CHI_TIET_HOA_DON].[MaDN] AS [MaDN], 
+    [VW_TK_CHI_TIET_HOA_DON].[SoDien] AS [SoDien], 
+    [VW_TK_CHI_TIET_HOA_DON].[DonGiaDien] AS [DonGiaDien], 
+    [VW_TK_CHI_TIET_HOA_DON].[TienDienPhong] AS [TienDienPhong], 
+    [VW_TK_CHI_TIET_HOA_DON].[SoNuoc] AS [SoNuoc], 
+    [VW_TK_CHI_TIET_HOA_DON].[DonGiaNuoc] AS [DonGiaNuoc], 
+    [VW_TK_CHI_TIET_HOA_DON].[TienNuocPhong] AS [TienNuocPhong], 
+    [VW_TK_CHI_TIET_HOA_DON].[SoSinhVienThucTe] AS [SoSinhVienThucTe], 
     [VW_TK_CHI_TIET_HOA_DON].[TienPhong] AS [TienPhong], 
     [VW_TK_CHI_TIET_HOA_DON].[TienDien] AS [TienDien], 
     [VW_TK_CHI_TIET_HOA_DON].[TienNuoc] AS [TienNuoc], 
     [VW_TK_CHI_TIET_HOA_DON].[TongTien] AS [TongTien], 
+    [VW_TK_CHI_TIET_HOA_DON].[DaThanhToan] AS [DaThanhToan], 
+    [VW_TK_CHI_TIET_HOA_DON].[SoTienConNo] AS [SoTienConNo], 
     [VW_TK_CHI_TIET_HOA_DON].[TrangThaiHD] AS [TrangThaiHD], 
     [VW_TK_CHI_TIET_HOA_DON].[NgayHH] AS [NgayHH], 
-    [VW_TK_CHI_TIET_HOA_DON].[DoanhThuDaThu] AS [DoanhThuDaThu], 
-    [VW_TK_CHI_TIET_HOA_DON].[SoTienConNo] AS [SoTienConNo], 
-    [VW_TK_CHI_TIET_HOA_DON].[LaHoaDonNo] AS [LaHoaDonNo]
+    [VW_TK_CHI_TIET_HOA_DON].[NgayThanhToanGanNhat] AS [NgayThanhToanGanNhat], 
+    [VW_TK_CHI_TIET_HOA_DON].[LaDaThanhToan] AS [LaDaThanhToan], 
+    [VW_TK_CHI_TIET_HOA_DON].[LaHoaDonNo] AS [LaHoaDonNo], 
+    [VW_TK_CHI_TIET_HOA_DON].[LaQuaHan] AS [LaQuaHan], 
+    [VW_TK_CHI_TIET_HOA_DON].[LaNgoaiThoiHanHopDong] AS [LaNgoaiThoiHanHopDong]
     FROM [dbo].[VW_TK_CHI_TIET_HOA_DON] AS [VW_TK_CHI_TIET_HOA_DON]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VW_TK_DIEN_NUOC_PHONG" EntityType="Self.VW_TK_DIEN_NUOC_PHONG" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VW_TK_DIEN_NUOC_PHONG].[MaDN] AS [MaDN], 
+    [VW_TK_DIEN_NUOC_PHONG].[Thang] AS [Thang], 
+    [VW_TK_DIEN_NUOC_PHONG].[Nam] AS [Nam], 
+    [VW_TK_DIEN_NUOC_PHONG].[MaPHG] AS [MaPHG], 
+    [VW_TK_DIEN_NUOC_PHONG].[MaKV] AS [MaKV], 
+    [VW_TK_DIEN_NUOC_PHONG].[TenKV] AS [TenKV], 
+    [VW_TK_DIEN_NUOC_PHONG].[GioiTinh] AS [GioiTinh], 
+    [VW_TK_DIEN_NUOC_PHONG].[SucChua] AS [SucChua], 
+    [VW_TK_DIEN_NUOC_PHONG].[SoSinhVienThucTe] AS [SoSinhVienThucTe], 
+    [VW_TK_DIEN_NUOC_PHONG].[SoDien] AS [SoDien], 
+    [VW_TK_DIEN_NUOC_PHONG].[DonGiaDien] AS [DonGiaDien], 
+    [VW_TK_DIEN_NUOC_PHONG].[TienDienPhong] AS [TienDienPhong], 
+    [VW_TK_DIEN_NUOC_PHONG].[SoNuoc] AS [SoNuoc], 
+    [VW_TK_DIEN_NUOC_PHONG].[DonGiaNuoc] AS [DonGiaNuoc], 
+    [VW_TK_DIEN_NUOC_PHONG].[TienNuocPhong] AS [TienNuocPhong], 
+    [VW_TK_DIEN_NUOC_PHONG].[TongTienDienNuocPhong] AS [TongTienDienNuocPhong], 
+    [VW_TK_DIEN_NUOC_PHONG].[TienDienBinhQuanMoiSV] AS [TienDienBinhQuanMoiSV], 
+    [VW_TK_DIEN_NUOC_PHONG].[TienNuocBinhQuanMoiSV] AS [TienNuocBinhQuanMoiSV], 
+    [VW_TK_DIEN_NUOC_PHONG].[GhiChuKiemTra] AS [GhiChuKiemTra]
+    FROM [dbo].[VW_TK_DIEN_NUOC_PHONG] AS [VW_TK_DIEN_NUOC_PHONG]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VW_TK_DON_TRA_PHONG" EntityType="Self.VW_TK_DON_TRA_PHONG" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VW_TK_DON_TRA_PHONG].[MaTraPHG] AS [MaTraPHG], 
+    [VW_TK_DON_TRA_PHONG].[MSSV] AS [MSSV], 
+    [VW_TK_DON_TRA_PHONG].[HoTen] AS [HoTen], 
+    [VW_TK_DON_TRA_PHONG].[MaPHG] AS [MaPHG], 
+    [VW_TK_DON_TRA_PHONG].[MaHopDong] AS [MaHopDong], 
+    [VW_TK_DON_TRA_PHONG].[NgayBD] AS [NgayBD], 
+    [VW_TK_DON_TRA_PHONG].[NgayKT] AS [NgayKT], 
+    [VW_TK_DON_TRA_PHONG].[NgayTraPHG] AS [NgayTraPHG], 
+    [VW_TK_DON_TRA_PHONG].[DieuKienHpD] AS [DieuKienHpD], 
+    [VW_TK_DON_TRA_PHONG].[KQTraPHG] AS [KQTraPHG], 
+    [VW_TK_DON_TRA_PHONG].[CreatedAt] AS [CreatedAt]
+    FROM [dbo].[VW_TK_DON_TRA_PHONG] AS [VW_TK_DON_TRA_PHONG]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VW_TK_LUU_TRU_PHONG_THANG" EntityType="Self.VW_TK_LUU_TRU_PHONG_THANG" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VW_TK_LUU_TRU_PHONG_THANG].[Thang] AS [Thang], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[Nam] AS [Nam], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[MaPHG] AS [MaPHG], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[MaKV] AS [MaKV], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[TenKV] AS [TenKV], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[GioiTinh] AS [GioiTinh], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[SucChua] AS [SucChua], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[GiaPhong] AS [GiaPhong], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[TrangThaiPHG] AS [TrangThaiPHG], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[SoSinhVienThucTe] AS [SoSinhVienThucTe], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[LaPhongBaoTri] AS [LaPhongBaoTri], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[LaPhongTrong0Nguoi] AS [LaPhongTrong0Nguoi], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[LaPhongConThieuNguoi] AS [LaPhongConThieuNguoi], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[LaPhongDay] AS [LaPhongDay], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[SoChoConTrongTheoThang] AS [SoChoConTrongTheoThang], 
+    [VW_TK_LUU_TRU_PHONG_THANG].[TyLeLapDayPhongTheoThang] AS [TyLeLapDayPhongTheoThang]
+    FROM [dbo].[VW_TK_LUU_TRU_PHONG_THANG] AS [VW_TK_LUU_TRU_PHONG_THANG]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VW_TK_SU_CO" EntityType="Self.VW_TK_SU_CO" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VW_TK_SU_CO].[MaSC] AS [MaSC], 
+    [VW_TK_SU_CO].[NgayBC] AS [NgayBC], 
+    [VW_TK_SU_CO].[Thang] AS [Thang], 
+    [VW_TK_SU_CO].[Nam] AS [Nam], 
+    [VW_TK_SU_CO].[MSSV] AS [MSSV], 
+    [VW_TK_SU_CO].[HoTen] AS [HoTen], 
+    [VW_TK_SU_CO].[MaPHG] AS [MaPHG], 
+    [VW_TK_SU_CO].[MaKV] AS [MaKV], 
+    [VW_TK_SU_CO].[TenKV] AS [TenKV], 
+    [VW_TK_SU_CO].[ViTri] AS [ViTri], 
+    [VW_TK_SU_CO].[MucDo] AS [MucDo], 
+    [VW_TK_SU_CO].[TrangThaiSC] AS [TrangThaiSC], 
+    [VW_TK_SU_CO].[LaKhanCap] AS [LaKhanCap], 
+    [VW_TK_SU_CO].[LaDaXuLy] AS [LaDaXuLy], 
+    [VW_TK_SU_CO].[CreatedAt] AS [CreatedAt]
+    FROM [dbo].[VW_TK_SU_CO] AS [VW_TK_SU_CO]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VW_TK_TAM_VANG" EntityType="Self.VW_TK_TAM_VANG" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VW_TK_TAM_VANG].[MaDonTV] AS [MaDonTV], 
+    [VW_TK_TAM_VANG].[MSSV] AS [MSSV], 
+    [VW_TK_TAM_VANG].[HoTen] AS [HoTen], 
+    [VW_TK_TAM_VANG].[MaPHG] AS [MaPHG], 
+    [VW_TK_TAM_VANG].[NgayBD] AS [NgayBD], 
+    [VW_TK_TAM_VANG].[NgayKT] AS [NgayKT], 
+    [VW_TK_TAM_VANG].[SoNgayTamVang] AS [SoNgayTamVang], 
+    [VW_TK_TAM_VANG].[LyDo] AS [LyDo], 
+    [VW_TK_TAM_VANG].[TrangThai] AS [TrangThai], 
+    [VW_TK_TAM_VANG].[CreatedAt] AS [CreatedAt]
+    FROM [dbo].[VW_TK_TAM_VANG] AS [VW_TK_TAM_VANG]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="VW_TK_TONG_QUAN_PHONG" EntityType="Self.VW_TK_TONG_QUAN_PHONG" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -554,81 +873,83 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
     [VW_TK_TONG_QUAN_PHONG].[SoLuongHienTai] AS [SoLuongHienTai], 
     [VW_TK_TONG_QUAN_PHONG].[GiaPhong] AS [GiaPhong], 
     [VW_TK_TONG_QUAN_PHONG].[TrangThaiPHG] AS [TrangThaiPHG], 
+    [VW_TK_TONG_QUAN_PHONG].[LaPhongBaoTri] AS [LaPhongBaoTri], 
     [VW_TK_TONG_QUAN_PHONG].[LaPhongTrong0Nguoi] AS [LaPhongTrong0Nguoi], 
     [VW_TK_TONG_QUAN_PHONG].[LaPhongConThieuNguoi] AS [LaPhongConThieuNguoi], 
-    [VW_TK_TONG_QUAN_PHONG].[TyLeLapDayPhong] AS [TyLeLapDayPhong], 
-    [VW_TK_TONG_QUAN_PHONG].[SoChoConTrong] AS [SoChoConTrong]
+    [VW_TK_TONG_QUAN_PHONG].[LaPhongDay] AS [LaPhongDay], 
+    [VW_TK_TONG_QUAN_PHONG].[SoChoConTrong] AS [SoChoConTrong], 
+    [VW_TK_TONG_QUAN_PHONG].[TyLeLapDayPhong] AS [TyLeLapDayPhong]
     FROM [dbo].[VW_TK_TONG_QUAN_PHONG] AS [VW_TK_TONG_QUAN_PHONG]</DefiningQuery>
           </EntitySet>
-          <AssociationSet Name="FK__DONDANGKY__MSSV__70DDC3D8" Association="Self.FK__DONDANGKY__MSSV__70DDC3D8">
+          <AssociationSet Name="FK__DONDANGKY__MSSV__76969D2E" Association="Self.FK__DONDANGKY__MSSV__76969D2E">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="DONDANGKY" EntitySet="DONDANGKY" />
           </AssociationSet>
-          <AssociationSet Name="FK__DONTRAPHON__MSSV__0C85DE4D" Association="Self.FK__DONTRAPHON__MSSV__0C85DE4D">
+          <AssociationSet Name="FK__DONTRAPHON__MSSV__160F4887" Association="Self.FK__DONTRAPHON__MSSV__160F4887">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="DONTRAPHONG" EntitySet="DONTRAPHONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MaDN__2DE6D218" Association="Self.FK__HOADON__MaDN__2DE6D218">
+          <AssociationSet Name="FK__HOADON__MaDN__3F115E1A" Association="Self.FK__HOADON__MaDN__3F115E1A">
             <End Role="DIENNUOC_PHONG" EntitySet="DIENNUOC_PHONG" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MaHopDon__2CF2ADDF" Association="Self.FK__HOADON__MaHopDon__2CF2ADDF">
+          <AssociationSet Name="FK__HOADON__MaHopDon__3E1D39E1" Association="Self.FK__HOADON__MaHopDon__3E1D39E1">
             <End Role="HOPDONG" EntitySet="HOPDONG" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOADON__MSSV__2BFE89A6" Association="Self.FK__HOADON__MSSV__2BFE89A6">
+          <AssociationSet Name="FK__HOADON__MSSV__3D2915A8" Association="Self.FK__HOADON__MSSV__3D2915A8">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="HOADON" EntitySet="HOADON" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOPDONG__MaPHG__797309D9" Association="Self.FK__HOPDONG__MaPHG__797309D9">
+          <AssociationSet Name="FK__HOPDONG__MaPHG__01142BA1" Association="Self.FK__HOPDONG__MaPHG__01142BA1">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="HOPDONG" EntitySet="HOPDONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__HOPDONG__MSSV__787EE5A0" Association="Self.FK__HOPDONG__MSSV__787EE5A0">
+          <AssociationSet Name="FK__HOPDONG__MSSV__00200768" Association="Self.FK__HOPDONG__MSSV__00200768">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="HOPDONG" EntitySet="HOPDONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__LUUTRU__MaPHG__00200768" Association="Self.FK__LUUTRU__MaPHG__00200768">
+          <AssociationSet Name="FK__LUUTRU__MaPHG__08B54D69" Association="Self.FK__LUUTRU__MaPHG__08B54D69">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="LUUTRU" EntitySet="LUUTRU" />
           </AssociationSet>
-          <AssociationSet Name="FK__LUUTRU__MSSV__7F2BE32F" Association="Self.FK__LUUTRU__MSSV__7F2BE32F">
+          <AssociationSet Name="FK__LUUTRU__MSSV__07C12930" Association="Self.FK__LUUTRU__MSSV__07C12930">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="LUUTRU" EntitySet="LUUTRU" />
           </AssociationSet>
-          <AssociationSet Name="FK__PHONG__MaKV__5BE2A6F2" Association="Self.FK__PHONG__MaKV__5BE2A6F2">
+          <AssociationSet Name="FK__PHONG__MaKV__5DCAEF64" Association="Self.FK__PHONG__MaKV__5DCAEF64">
             <End Role="KHUVUC" EntitySet="KHUVUC" />
             <End Role="PHONG" EntitySet="PHONG" />
           </AssociationSet>
-          <AssociationSet Name="FK__SINHVIEN__MaLoai__693CA210" Association="Self.FK__SINHVIEN__MaLoai__693CA210">
+          <AssociationSet Name="FK__SINHVIEN__MaLoai__6E01572D" Association="Self.FK__SINHVIEN__MaLoai__6E01572D">
             <End Role="DOITUONGUUTIEN" EntitySet="DOITUONGUUTIEN" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SINHVIEN__MaPHG__68487DD7" Association="Self.FK__SINHVIEN__MaPHG__68487DD7">
+          <AssociationSet Name="FK__SINHVIEN__MaPHG__6D0D32F4" Association="Self.FK__SINHVIEN__MaPHG__6D0D32F4">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SINHVIEN__MaTK__6754599E" Association="Self.FK__SINHVIEN__MaTK__6754599E">
+          <AssociationSet Name="FK__SINHVIEN__MaTK__6C190EBB" Association="Self.FK__SINHVIEN__MaTK__6C190EBB">
             <End Role="TAIKHOAN" EntitySet="TAIKHOAN" />
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MaPHG__160F4887" Association="Self.FK__SUCO__MaPHG__160F4887">
+          <AssociationSet Name="FK__SUCO__MaPHG__1F98B2C1" Association="Self.FK__SUCO__MaPHG__1F98B2C1">
             <End Role="PHONG" EntitySet="PHONG" />
             <End Role="SUCO" EntitySet="SUCO" />
           </AssociationSet>
-          <AssociationSet Name="FK__SUCO__MSSV__151B244E" Association="Self.FK__SUCO__MSSV__151B244E">
+          <AssociationSet Name="FK__SUCO__MSSV__1EA48E88" Association="Self.FK__SUCO__MSSV__1EA48E88">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="SUCO" EntitySet="SUCO" />
           </AssociationSet>
-          <AssociationSet Name="FK__TAMVANG__MSSV__05D8E0BE" Association="Self.FK__TAMVANG__MSSV__05D8E0BE">
+          <AssociationSet Name="FK__TAMVANG__MSSV__0F624AF8" Association="Self.FK__TAMVANG__MSSV__0F624AF8">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="TAMVANG" EntitySet="TAMVANG" />
           </AssociationSet>
-          <AssociationSet Name="FK__THANHTOAN__MaHoa__3493CFA7" Association="Self.FK__THANHTOAN__MaHoa__3493CFA7">
+          <AssociationSet Name="FK__THANHTOAN__MaHoa__47A6A41B" Association="Self.FK__THANHTOAN__MaHoa__47A6A41B">
             <End Role="HOADON" EntitySet="HOADON" />
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
-          <AssociationSet Name="FK__THANHTOAN__MSSV__339FAB6E" Association="Self.FK__THANHTOAN__MSSV__339FAB6E">
+          <AssociationSet Name="FK__THANHTOAN__MSSV__46B27FE2" Association="Self.FK__THANHTOAN__MSSV__46B27FE2">
             <End Role="SINHVIEN" EntitySet="SINHVIEN" />
             <End Role="THANHTOAN" EntitySet="THANHTOAN" />
           </AssociationSet>
@@ -751,15 +1072,15 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           <Property Name="HoLot" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Ten" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="NamSinh" Type="Int32" />
+          <Property Name="NamSinh" Type="Int32" Nullable="false" />
           <Property Name="EmailEdu" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="DiaChi_ChiTiet" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
           <Property Name="DiaChi_Tinh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="SDT" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="MaTK" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="MaPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="MaLoaiUT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaLoaiUT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="CreatedAt" Type="DateTime" Precision="3" />
           <NavigationProperty Name="DOITUONGUUTIEN" Relationship="Self.FK__SINHVIEN__MaLoai__68487DD7" FromRole="SINHVIEN" ToRole="DOITUONGUUTIEN" />
           <NavigationProperty Name="DONDANGKies" Relationship="Self.FK__DONDANGKY__MSSV__6FE99F9F" FromRole="SINHVIEN" ToRole="DONDANGKY" />
@@ -811,7 +1132,7 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           <NavigationProperty Name="SINHVIEN" Relationship="Self.FK__THANHTOAN__MSSV__151B244E" FromRole="THANHTOAN" ToRole="SINHVIEN" />
         </EntityType>
         <Association Name="FK__SINHVIEN__MaLoai__68487DD7">
-          <End Role="DOITUONGUUTIEN" Type="Self.DOITUONGUUTIEN" Multiplicity="0..1" />
+          <End Role="DOITUONGUUTIEN" Type="Self.DOITUONGUUTIEN" Multiplicity="1" />
           <End Role="SINHVIEN" Type="Self.SINHVIEN" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="DOITUONGUUTIEN">
@@ -1171,6 +1492,11 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           </AssociationSet>
           <EntitySet Name="VW_TK_BAO_CAO_THANG" EntityType="DMIS_databaseModel.VW_TK_BAO_CAO_THANG" />
           <EntitySet Name="VW_TK_CHI_TIET_HOA_DON" EntityType="DMIS_databaseModel.VW_TK_CHI_TIET_HOA_DON" />
+          <EntitySet Name="VW_TK_DIEN_NUOC_PHONG" EntityType="DMIS_databaseModel.VW_TK_DIEN_NUOC_PHONG" />
+          <EntitySet Name="VW_TK_DON_TRA_PHONG" EntityType="DMIS_databaseModel.VW_TK_DON_TRA_PHONG" />
+          <EntitySet Name="VW_TK_LUU_TRU_PHONG_THANG" EntityType="DMIS_databaseModel.VW_TK_LUU_TRU_PHONG_THANG" />
+          <EntitySet Name="VW_TK_SU_CO" EntityType="DMIS_databaseModel.VW_TK_SU_CO" />
+          <EntitySet Name="VW_TK_TAM_VANG" EntityType="DMIS_databaseModel.VW_TK_TAM_VANG" />
           <EntitySet Name="VW_TK_TONG_QUAN_PHONG" EntityType="DMIS_databaseModel.VW_TK_TONG_QUAN_PHONG" />
         </EntityContainer>
         <EntityType Name="DONTRAPHONG">
@@ -1319,18 +1645,45 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             <PropertyRef Name="Thang" />
             <PropertyRef Name="Nam" />
             <PropertyRef Name="SoLuongSinhVienLuuTru" />
-            <PropertyRef Name="TongDoanhThu" />
+            <PropertyRef Name="SoLuongPhong" />
+            <PropertyRef Name="SoLuongPhongTrong0Nguoi" />
+            <PropertyRef Name="SoLuongPhongConThieuNguoi" />
+            <PropertyRef Name="TyLeLapDay" />
             <PropertyRef Name="SinhVienNo" />
+            <PropertyRef Name="SoLuongPhongBaoTri" />
+            <PropertyRef Name="SoLuongPhongDay" />
+            <PropertyRef Name="TongSucChuaCoTheO" />
+            <PropertyRef Name="TongSoNguoiThucTe" />
+            <PropertyRef Name="SoLuongHoaDon" />
+            <PropertyRef Name="SoHoaDonDaThanhToan" />
+            <PropertyRef Name="SoHoaDonChuaThanhToan" />
+            <PropertyRef Name="TongTienHoaDon" />
+            <PropertyRef Name="SoPhongCoDienNuoc" />
+            <PropertyRef Name="TongTienDienPhong" />
+            <PropertyRef Name="TongTienNuocPhong" />
+            <PropertyRef Name="TongTienDienNuocPhong" />
           </Key>
           <Property Name="Thang" Type="Int32" Nullable="false" />
           <Property Name="Nam" Type="Int32" Nullable="false" />
           <Property Name="SoLuongSinhVienLuuTru" Type="Int32" Nullable="false" />
-          <Property Name="SoLuongPhong" Type="Int32" />
-          <Property Name="SoLuongPhongTrong0Nguoi" Type="Int32" />
-          <Property Name="SoLuongPhongConThieuNguoi" Type="Int32" />
-          <Property Name="TyLeLapDay" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="TongDoanhThu" Type="Decimal" Nullable="false" Precision="38" Scale="2" />
+          <Property Name="SoLuongPhong" Type="Int32" Nullable="false" />
+          <Property Name="SoLuongPhongTrong0Nguoi" Type="Int32" Nullable="false" />
+          <Property Name="SoLuongPhongConThieuNguoi" Type="Int32" Nullable="false" />
+          <Property Name="TyLeLapDay" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="TongDoanhThu" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="SinhVienNo" Type="Int32" Nullable="false" />
+          <Property Name="SoLuongPhongBaoTri" Type="Int32" Nullable="false" />
+          <Property Name="SoLuongPhongDay" Type="Int32" Nullable="false" />
+          <Property Name="TongSucChuaCoTheO" Type="Int32" Nullable="false" />
+          <Property Name="TongSoNguoiThucTe" Type="Int32" Nullable="false" />
+          <Property Name="SoLuongHoaDon" Type="Int32" Nullable="false" />
+          <Property Name="SoHoaDonDaThanhToan" Type="Int32" Nullable="false" />
+          <Property Name="SoHoaDonChuaThanhToan" Type="Int32" Nullable="false" />
+          <Property Name="TongTienHoaDon" Type="Decimal" Nullable="false" Precision="38" Scale="2" />
+          <Property Name="SoPhongCoDienNuoc" Type="Int32" Nullable="false" />
+          <Property Name="TongTienDienPhong" Type="Decimal" Nullable="false" Precision="38" Scale="4" />
+          <Property Name="TongTienNuocPhong" Type="Decimal" Nullable="false" Precision="38" Scale="4" />
+          <Property Name="TongTienDienNuocPhong" Type="Decimal" Nullable="false" Precision="38" Scale="4" />
         </EntityType>
         <EntityType Name="VW_TK_CHI_TIET_HOA_DON">
           <Key>
@@ -1339,31 +1692,192 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             <PropertyRef Name="Nam" />
             <PropertyRef Name="MSSV" />
             <PropertyRef Name="HoTen" />
+            <PropertyRef Name="GioiTinh" />
+            <PropertyRef Name="TrangThaiSinhVien" />
             <PropertyRef Name="MaHopDong" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="SoSinhVienThucTe" />
             <PropertyRef Name="TienPhong" />
             <PropertyRef Name="TienDien" />
             <PropertyRef Name="TienNuoc" />
+            <PropertyRef Name="DaThanhToan" />
             <PropertyRef Name="NgayHH" />
+            <PropertyRef Name="LaDaThanhToan" />
             <PropertyRef Name="LaHoaDonNo" />
+            <PropertyRef Name="LaQuaHan" />
+            <PropertyRef Name="LaNgoaiThoiHanHopDong" />
           </Key>
           <Property Name="MaHD" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="Thang" Type="Int32" Nullable="false" />
           <Property Name="Nam" Type="Int32" Nullable="false" />
           <Property Name="MSSV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="HoTen" Type="String" Nullable="false" MaxLength="101" FixedLength="false" Unicode="true" />
-          <Property Name="MaPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="MaKV" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GioiTinh" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThaiSinhVien" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="MaHopDong" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaKV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenKV" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="MaDN" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SoDien" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DonGiaDien" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="TienDienPhong" Type="Decimal" Precision="25" Scale="4" />
+          <Property Name="SoNuoc" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DonGiaNuoc" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="TienNuocPhong" Type="Decimal" Precision="25" Scale="4" />
+          <Property Name="SoSinhVienThucTe" Type="Int32" Nullable="false" />
           <Property Name="TienPhong" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
           <Property Name="TienDien" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
           <Property Name="TienNuoc" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
           <Property Name="TongTien" Type="Decimal" Precision="14" Scale="2" />
+          <Property Name="DaThanhToan" Type="Decimal" Nullable="false" Precision="38" Scale="2" />
+          <Property Name="SoTienConNo" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="TrangThaiHD" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="NgayHH" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="DoanhThuDaThu" Type="Decimal" Precision="14" Scale="2" />
-          <Property Name="SoTienConNo" Type="Decimal" Precision="14" Scale="2" />
+          <Property Name="NgayThanhToanGanNhat" Type="DateTime" Precision="0" />
+          <Property Name="LaDaThanhToan" Type="Int32" Nullable="false" />
           <Property Name="LaHoaDonNo" Type="Int32" Nullable="false" />
+          <Property Name="LaQuaHan" Type="Int32" Nullable="false" />
+          <Property Name="LaNgoaiThoiHanHopDong" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VW_TK_DIEN_NUOC_PHONG">
+          <Key>
+            <PropertyRef Name="MaDN" />
+            <PropertyRef Name="Thang" />
+            <PropertyRef Name="Nam" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="GioiTinh" />
+            <PropertyRef Name="SucChua" />
+            <PropertyRef Name="SoSinhVienThucTe" />
+            <PropertyRef Name="SoDien" />
+            <PropertyRef Name="DonGiaDien" />
+            <PropertyRef Name="SoNuoc" />
+            <PropertyRef Name="DonGiaNuoc" />
+            <PropertyRef Name="GhiChuKiemTra" />
+          </Key>
+          <Property Name="MaDN" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Thang" Type="Int32" Nullable="false" />
+          <Property Name="Nam" Type="Int32" Nullable="false" />
+          <Property Name="MaPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaKV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenKV" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GioiTinh" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="SucChua" Type="Int32" Nullable="false" />
+          <Property Name="SoSinhVienThucTe" Type="Int32" Nullable="false" />
+          <Property Name="SoDien" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DonGiaDien" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="TienDienPhong" Type="Decimal" Precision="25" Scale="4" />
+          <Property Name="SoNuoc" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DonGiaNuoc" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="TienNuocPhong" Type="Decimal" Precision="25" Scale="4" />
+          <Property Name="TongTienDienNuocPhong" Type="Decimal" Precision="26" Scale="4" />
+          <Property Name="TienDienBinhQuanMoiSV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TienNuocBinhQuanMoiSV" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GhiChuKiemTra" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="VW_TK_DON_TRA_PHONG">
+          <Key>
+            <PropertyRef Name="MaTraPHG" />
+            <PropertyRef Name="MSSV" />
+            <PropertyRef Name="HoTen" />
+            <PropertyRef Name="NgayTraPHG" />
+          </Key>
+          <Property Name="MaTraPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MSSV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HoTen" Type="String" Nullable="false" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="MaPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaHopDong" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayBD" Type="DateTime" Precision="0" />
+          <Property Name="NgayKT" Type="DateTime" Precision="0" />
+          <Property Name="NgayTraPHG" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DieuKienHpD" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="KQTraPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="VW_TK_LUU_TRU_PHONG_THANG">
+          <Key>
+            <PropertyRef Name="Thang" />
+            <PropertyRef Name="Nam" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="GioiTinh" />
+            <PropertyRef Name="SucChua" />
+            <PropertyRef Name="GiaPhong" />
+            <PropertyRef Name="TrangThaiPHG" />
+            <PropertyRef Name="SoSinhVienThucTe" />
+            <PropertyRef Name="LaPhongBaoTri" />
+            <PropertyRef Name="LaPhongTrong0Nguoi" />
+            <PropertyRef Name="LaPhongConThieuNguoi" />
+            <PropertyRef Name="LaPhongDay" />
+          </Key>
+          <Property Name="Thang" Type="Int32" Nullable="false" />
+          <Property Name="Nam" Type="Int32" Nullable="false" />
+          <Property Name="MaPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaKV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenKV" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GioiTinh" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="SucChua" Type="Int32" Nullable="false" />
+          <Property Name="GiaPhong" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="TrangThaiPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="SoSinhVienThucTe" Type="Int32" Nullable="false" />
+          <Property Name="LaPhongBaoTri" Type="Int32" Nullable="false" />
+          <Property Name="LaPhongTrong0Nguoi" Type="Int32" Nullable="false" />
+          <Property Name="LaPhongConThieuNguoi" Type="Int32" Nullable="false" />
+          <Property Name="LaPhongDay" Type="Int32" Nullable="false" />
+          <Property Name="SoChoConTrongTheoThang" Type="Int32" />
+          <Property Name="TyLeLapDayPhongTheoThang" Type="Decimal" Precision="5" Scale="2" />
+        </EntityType>
+        <EntityType Name="VW_TK_SU_CO">
+          <Key>
+            <PropertyRef Name="MaSC" />
+            <PropertyRef Name="MSSV" />
+            <PropertyRef Name="HoTen" />
+            <PropertyRef Name="MaPHG" />
+            <PropertyRef Name="MaKV" />
+            <PropertyRef Name="TenKV" />
+            <PropertyRef Name="LaKhanCap" />
+            <PropertyRef Name="LaDaXuLy" />
+          </Key>
+          <Property Name="MaSC" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayBC" Type="DateTime" Precision="0" />
+          <Property Name="Thang" Type="Int32" />
+          <Property Name="Nam" Type="Int32" />
+          <Property Name="MSSV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HoTen" Type="String" Nullable="false" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="MaPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MaKV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TenKV" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ViTri" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MucDo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThaiSC" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LaKhanCap" Type="Int32" Nullable="false" />
+          <Property Name="LaDaXuLy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="VW_TK_TAM_VANG">
+          <Key>
+            <PropertyRef Name="MaDonTV" />
+            <PropertyRef Name="MSSV" />
+            <PropertyRef Name="HoTen" />
+            <PropertyRef Name="NgayBD" />
+            <PropertyRef Name="NgayKT" />
+            <PropertyRef Name="LyDo" />
+          </Key>
+          <Property Name="MaDonTV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MSSV" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HoTen" Type="String" Nullable="false" MaxLength="101" FixedLength="false" Unicode="true" />
+          <Property Name="MaPHG" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NgayBD" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="NgayKT" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="SoNgayTamVang" Type="Int32" />
+          <Property Name="LyDo" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="VW_TK_TONG_QUAN_PHONG">
           <Key>
@@ -1375,8 +1889,10 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
             <PropertyRef Name="SoLuongHienTai" />
             <PropertyRef Name="GiaPhong" />
             <PropertyRef Name="TrangThaiPHG" />
+            <PropertyRef Name="LaPhongBaoTri" />
             <PropertyRef Name="LaPhongTrong0Nguoi" />
             <PropertyRef Name="LaPhongConThieuNguoi" />
+            <PropertyRef Name="LaPhongDay" />
           </Key>
           <Property Name="MaPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="MaKV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
@@ -1386,10 +1902,12 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           <Property Name="SoLuongHienTai" Type="Int32" Nullable="false" />
           <Property Name="GiaPhong" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
           <Property Name="TrangThaiPHG" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LaPhongBaoTri" Type="Int32" Nullable="false" />
           <Property Name="LaPhongTrong0Nguoi" Type="Int32" Nullable="false" />
           <Property Name="LaPhongConThieuNguoi" Type="Int32" Nullable="false" />
-          <Property Name="TyLeLapDayPhong" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="LaPhongDay" Type="Int32" Nullable="false" />
           <Property Name="SoChoConTrong" Type="Int32" />
+          <Property Name="TyLeLapDayPhong" Type="Decimal" Precision="5" Scale="2" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -1592,6 +2110,18 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           <EntitySetMapping Name="VW_TK_BAO_CAO_THANG">
             <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_BAO_CAO_THANG">
               <MappingFragment StoreEntitySet="VW_TK_BAO_CAO_THANG">
+                <ScalarProperty Name="TongTienDienNuocPhong" ColumnName="TongTienDienNuocPhong" />
+                <ScalarProperty Name="TongTienNuocPhong" ColumnName="TongTienNuocPhong" />
+                <ScalarProperty Name="TongTienDienPhong" ColumnName="TongTienDienPhong" />
+                <ScalarProperty Name="SoPhongCoDienNuoc" ColumnName="SoPhongCoDienNuoc" />
+                <ScalarProperty Name="TongTienHoaDon" ColumnName="TongTienHoaDon" />
+                <ScalarProperty Name="SoHoaDonChuaThanhToan" ColumnName="SoHoaDonChuaThanhToan" />
+                <ScalarProperty Name="SoHoaDonDaThanhToan" ColumnName="SoHoaDonDaThanhToan" />
+                <ScalarProperty Name="SoLuongHoaDon" ColumnName="SoLuongHoaDon" />
+                <ScalarProperty Name="TongSoNguoiThucTe" ColumnName="TongSoNguoiThucTe" />
+                <ScalarProperty Name="TongSucChuaCoTheO" ColumnName="TongSucChuaCoTheO" />
+                <ScalarProperty Name="SoLuongPhongDay" ColumnName="SoLuongPhongDay" />
+                <ScalarProperty Name="SoLuongPhongBaoTri" ColumnName="SoLuongPhongBaoTri" />
                 <ScalarProperty Name="SinhVienNo" ColumnName="SinhVienNo" />
                 <ScalarProperty Name="TongDoanhThu" ColumnName="TongDoanhThu" />
                 <ScalarProperty Name="TyLeLapDay" ColumnName="TyLeLapDay" />
@@ -1607,19 +2137,33 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
           <EntitySetMapping Name="VW_TK_CHI_TIET_HOA_DON">
             <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_CHI_TIET_HOA_DON">
               <MappingFragment StoreEntitySet="VW_TK_CHI_TIET_HOA_DON">
+                <ScalarProperty Name="LaNgoaiThoiHanHopDong" ColumnName="LaNgoaiThoiHanHopDong" />
+                <ScalarProperty Name="LaQuaHan" ColumnName="LaQuaHan" />
                 <ScalarProperty Name="LaHoaDonNo" ColumnName="LaHoaDonNo" />
-                <ScalarProperty Name="SoTienConNo" ColumnName="SoTienConNo" />
-                <ScalarProperty Name="DoanhThuDaThu" ColumnName="DoanhThuDaThu" />
+                <ScalarProperty Name="LaDaThanhToan" ColumnName="LaDaThanhToan" />
+                <ScalarProperty Name="NgayThanhToanGanNhat" ColumnName="NgayThanhToanGanNhat" />
                 <ScalarProperty Name="NgayHH" ColumnName="NgayHH" />
                 <ScalarProperty Name="TrangThaiHD" ColumnName="TrangThaiHD" />
+                <ScalarProperty Name="SoTienConNo" ColumnName="SoTienConNo" />
+                <ScalarProperty Name="DaThanhToan" ColumnName="DaThanhToan" />
                 <ScalarProperty Name="TongTien" ColumnName="TongTien" />
                 <ScalarProperty Name="TienNuoc" ColumnName="TienNuoc" />
                 <ScalarProperty Name="TienDien" ColumnName="TienDien" />
                 <ScalarProperty Name="TienPhong" ColumnName="TienPhong" />
+                <ScalarProperty Name="SoSinhVienThucTe" ColumnName="SoSinhVienThucTe" />
+                <ScalarProperty Name="TienNuocPhong" ColumnName="TienNuocPhong" />
+                <ScalarProperty Name="DonGiaNuoc" ColumnName="DonGiaNuoc" />
+                <ScalarProperty Name="SoNuoc" ColumnName="SoNuoc" />
+                <ScalarProperty Name="TienDienPhong" ColumnName="TienDienPhong" />
+                <ScalarProperty Name="DonGiaDien" ColumnName="DonGiaDien" />
+                <ScalarProperty Name="SoDien" ColumnName="SoDien" />
                 <ScalarProperty Name="MaDN" ColumnName="MaDN" />
-                <ScalarProperty Name="MaHopDong" ColumnName="MaHopDong" />
+                <ScalarProperty Name="TenKV" ColumnName="TenKV" />
                 <ScalarProperty Name="MaKV" ColumnName="MaKV" />
                 <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="MaHopDong" ColumnName="MaHopDong" />
+                <ScalarProperty Name="TrangThaiSinhVien" ColumnName="TrangThaiSinhVien" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
                 <ScalarProperty Name="HoTen" ColumnName="HoTen" />
                 <ScalarProperty Name="MSSV" ColumnName="MSSV" />
                 <ScalarProperty Name="Nam" ColumnName="Nam" />
@@ -1628,13 +2172,116 @@ warning 6002: The table/view 'DMIS_database.dbo.VW_TK_TONG_QUAN_PHONG' does not 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="VW_TK_DIEN_NUOC_PHONG">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_DIEN_NUOC_PHONG">
+              <MappingFragment StoreEntitySet="VW_TK_DIEN_NUOC_PHONG">
+                <ScalarProperty Name="GhiChuKiemTra" ColumnName="GhiChuKiemTra" />
+                <ScalarProperty Name="TienNuocBinhQuanMoiSV" ColumnName="TienNuocBinhQuanMoiSV" />
+                <ScalarProperty Name="TienDienBinhQuanMoiSV" ColumnName="TienDienBinhQuanMoiSV" />
+                <ScalarProperty Name="TongTienDienNuocPhong" ColumnName="TongTienDienNuocPhong" />
+                <ScalarProperty Name="TienNuocPhong" ColumnName="TienNuocPhong" />
+                <ScalarProperty Name="DonGiaNuoc" ColumnName="DonGiaNuoc" />
+                <ScalarProperty Name="SoNuoc" ColumnName="SoNuoc" />
+                <ScalarProperty Name="TienDienPhong" ColumnName="TienDienPhong" />
+                <ScalarProperty Name="DonGiaDien" ColumnName="DonGiaDien" />
+                <ScalarProperty Name="SoDien" ColumnName="SoDien" />
+                <ScalarProperty Name="SoSinhVienThucTe" ColumnName="SoSinhVienThucTe" />
+                <ScalarProperty Name="SucChua" ColumnName="SucChua" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="TenKV" ColumnName="TenKV" />
+                <ScalarProperty Name="MaKV" ColumnName="MaKV" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="Nam" ColumnName="Nam" />
+                <ScalarProperty Name="Thang" ColumnName="Thang" />
+                <ScalarProperty Name="MaDN" ColumnName="MaDN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VW_TK_DON_TRA_PHONG">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_DON_TRA_PHONG">
+              <MappingFragment StoreEntitySet="VW_TK_DON_TRA_PHONG">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="KQTraPHG" ColumnName="KQTraPHG" />
+                <ScalarProperty Name="DieuKienHpD" ColumnName="DieuKienHpD" />
+                <ScalarProperty Name="NgayTraPHG" ColumnName="NgayTraPHG" />
+                <ScalarProperty Name="NgayKT" ColumnName="NgayKT" />
+                <ScalarProperty Name="NgayBD" ColumnName="NgayBD" />
+                <ScalarProperty Name="MaHopDong" ColumnName="MaHopDong" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
+                <ScalarProperty Name="MaTraPHG" ColumnName="MaTraPHG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VW_TK_LUU_TRU_PHONG_THANG">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_LUU_TRU_PHONG_THANG">
+              <MappingFragment StoreEntitySet="VW_TK_LUU_TRU_PHONG_THANG">
+                <ScalarProperty Name="TyLeLapDayPhongTheoThang" ColumnName="TyLeLapDayPhongTheoThang" />
+                <ScalarProperty Name="SoChoConTrongTheoThang" ColumnName="SoChoConTrongTheoThang" />
+                <ScalarProperty Name="LaPhongDay" ColumnName="LaPhongDay" />
+                <ScalarProperty Name="LaPhongConThieuNguoi" ColumnName="LaPhongConThieuNguoi" />
+                <ScalarProperty Name="LaPhongTrong0Nguoi" ColumnName="LaPhongTrong0Nguoi" />
+                <ScalarProperty Name="LaPhongBaoTri" ColumnName="LaPhongBaoTri" />
+                <ScalarProperty Name="SoSinhVienThucTe" ColumnName="SoSinhVienThucTe" />
+                <ScalarProperty Name="TrangThaiPHG" ColumnName="TrangThaiPHG" />
+                <ScalarProperty Name="GiaPhong" ColumnName="GiaPhong" />
+                <ScalarProperty Name="SucChua" ColumnName="SucChua" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="TenKV" ColumnName="TenKV" />
+                <ScalarProperty Name="MaKV" ColumnName="MaKV" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="Nam" ColumnName="Nam" />
+                <ScalarProperty Name="Thang" ColumnName="Thang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VW_TK_SU_CO">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_SU_CO">
+              <MappingFragment StoreEntitySet="VW_TK_SU_CO">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="LaDaXuLy" ColumnName="LaDaXuLy" />
+                <ScalarProperty Name="LaKhanCap" ColumnName="LaKhanCap" />
+                <ScalarProperty Name="TrangThaiSC" ColumnName="TrangThaiSC" />
+                <ScalarProperty Name="MucDo" ColumnName="MucDo" />
+                <ScalarProperty Name="ViTri" ColumnName="ViTri" />
+                <ScalarProperty Name="TenKV" ColumnName="TenKV" />
+                <ScalarProperty Name="MaKV" ColumnName="MaKV" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
+                <ScalarProperty Name="Nam" ColumnName="Nam" />
+                <ScalarProperty Name="Thang" ColumnName="Thang" />
+                <ScalarProperty Name="NgayBC" ColumnName="NgayBC" />
+                <ScalarProperty Name="MaSC" ColumnName="MaSC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VW_TK_TAM_VANG">
+            <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_TAM_VANG">
+              <MappingFragment StoreEntitySet="VW_TK_TAM_VANG">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="LyDo" ColumnName="LyDo" />
+                <ScalarProperty Name="SoNgayTamVang" ColumnName="SoNgayTamVang" />
+                <ScalarProperty Name="NgayKT" ColumnName="NgayKT" />
+                <ScalarProperty Name="NgayBD" ColumnName="NgayBD" />
+                <ScalarProperty Name="MaPHG" ColumnName="MaPHG" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="MSSV" ColumnName="MSSV" />
+                <ScalarProperty Name="MaDonTV" ColumnName="MaDonTV" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="VW_TK_TONG_QUAN_PHONG">
             <EntityTypeMapping TypeName="DMIS_databaseModel.VW_TK_TONG_QUAN_PHONG">
               <MappingFragment StoreEntitySet="VW_TK_TONG_QUAN_PHONG">
-                <ScalarProperty Name="SoChoConTrong" ColumnName="SoChoConTrong" />
                 <ScalarProperty Name="TyLeLapDayPhong" ColumnName="TyLeLapDayPhong" />
+                <ScalarProperty Name="SoChoConTrong" ColumnName="SoChoConTrong" />
+                <ScalarProperty Name="LaPhongDay" ColumnName="LaPhongDay" />
                 <ScalarProperty Name="LaPhongConThieuNguoi" ColumnName="LaPhongConThieuNguoi" />
                 <ScalarProperty Name="LaPhongTrong0Nguoi" ColumnName="LaPhongTrong0Nguoi" />
+                <ScalarProperty Name="LaPhongBaoTri" ColumnName="LaPhongBaoTri" />
                 <ScalarProperty Name="TrangThaiPHG" ColumnName="TrangThaiPHG" />
                 <ScalarProperty Name="GiaPhong" ColumnName="GiaPhong" />
                 <ScalarProperty Name="SoLuongHienTai" ColumnName="SoLuongHienTai" />

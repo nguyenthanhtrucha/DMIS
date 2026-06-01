@@ -17,11 +17,23 @@ namespace DMIS.DataAccess
         public int Thang { get; set; }
         public int Nam { get; set; }
         public int SoLuongSinhVienLuuTru { get; set; }
-        public Nullable<int> SoLuongPhong { get; set; }
-        public Nullable<int> SoLuongPhongTrong0Nguoi { get; set; }
-        public Nullable<int> SoLuongPhongConThieuNguoi { get; set; }
-        public Nullable<decimal> TyLeLapDay { get; set; }
-        public decimal TongDoanhThu { get; set; }
+        public int SoLuongPhong { get; set; }
+        public int SoLuongPhongTrong0Nguoi { get; set; }
+        public int SoLuongPhongConThieuNguoi { get; set; }
+        public decimal TyLeLapDay { get; set; }
+        public Nullable<decimal> TongDoanhThu { get; set; }
         public int SinhVienNo { get; set; }
+        public int SoLuongPhongBaoTri { get; set; }
+        public int SoLuongPhongDay { get; set; }
+        public int TongSucChuaCoTheO { get; set; }
+        public int TongSoNguoiThucTe { get; set; }
+        public int SoLuongHoaDon { get; set; }
+        public int SoHoaDonDaThanhToan { get; set; }
+        public int SoHoaDonChuaThanhToan { get; set; }
+        public decimal TongTienHoaDon { get; set; }
+        public int SoPhongCoDienNuoc { get; set; }
+        public decimal TongTienDienPhong { get; set; }
+        public decimal TongTienNuocPhong { get; set; }
+        public decimal TongTienDienNuocPhong { get; set; }
     }
 }

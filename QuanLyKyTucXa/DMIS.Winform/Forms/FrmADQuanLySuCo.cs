@@ -11,6 +11,7 @@ using DMIS.Services;
 using System.IO;
 using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
+using System.Drawing.Imaging;
 
 namespace DMIS.Winform.Forms
 {
@@ -24,9 +25,44 @@ namespace DMIS.Winform.Forms
         {
             InitializeComponent();
         }
+        private byte[] NenAnhTruocKhiLuu(string filePath, int maxWidth = 900, int quality = 70)
+        {
+            using (Image original = Image.FromFile(filePath))
+            {
+                int newWidth = original.Width;
+                int newHeight = original.Height;
+
+                if (original.Width > maxWidth)
+                {
+                    newWidth = maxWidth;
+                    newHeight = original.Height * maxWidth / original.Width;
+                }
+
+                using (Bitmap resized = new Bitmap(newWidth, newHeight))
+                using (Graphics g = Graphics.FromImage(resized))
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    g.DrawImage(original, 0, 0, newWidth, newHeight);
+
+                    ImageCodecInfo jpgEncoder = ImageCodecInfo.GetImageDecoders()
+                        .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+                    EncoderParameters encoderParams = new EncoderParameters(1);
+                    encoderParams.Param[0] = new EncoderParameter(
+                        System.Drawing.Imaging.Encoder.Quality,
+                        quality
+                    );
+
+                    resized.Save(ms, jpgEncoder, encoderParams);
+                    return ms.ToArray();
+                }
+            }
+        }
         private void LoadSuCo()
         {
             dgvSuCo.DataSource = suCoService.LayDanhSachSuCo(cbBoLoc.Text);
+            if (dgvSuCo.Columns.Contains("HinhAnh"))
+                dgvSuCo.Columns["HinhAnh"].Visible = false;
 
             dgvSuCo.ReadOnly = true;
             dgvSuCo.MultiSelect = false;
@@ -137,8 +173,13 @@ namespace DMIS.Winform.Forms
                 if (ofd.ShowDialog() != DialogResult.OK)
                     return;
 
-                byte[] bytes = File.ReadAllBytes(ofd.FileName);
+                byte[] bytes = NenAnhTruocKhiLuu(ofd.FileName);
 
+                if (bytes.Length > 500 * 1024)
+                {
+                    MessageBox.Show("Ảnh sau khi nén vẫn còn lớn. Vui lòng chọn ảnh nhỏ hơn.");
+                    return;
+                }
                 bool kq = suCoService.CapNhatHinhAnh(maSCDangChon, bytes);
 
                 if (!kq)
@@ -196,18 +237,23 @@ namespace DMIS.Winform.Forms
                 ws.Column(8).Width = 18;
 
                 int excelRow = 2;
+                var ds = suCoService.LayDanhSachSuCoDeXuatExcel(cbBoLoc.Text)
+                                   as List<SuCoService.SuCoView>;
 
-                foreach (DataGridViewRow row in dgvSuCo.Rows)
+                foreach (var item in ds)
                 {
-                    if (row.IsNewRow) continue;
+                    ws.Cell(excelRow, 1).Value = item.MaSC;
+                    ws.Cell(excelRow, 2).Value = item.MSSV;
+                    ws.Cell(excelRow, 3).Value = item.Phong;
+                    ws.Cell(excelRow, 4).Value = item.MoTa;
+                    ws.Cell(excelRow, 5).Value = item.MucDo;
+                    ws.Cell(excelRow, 6).Value = item.TrangThai;
 
-                    ws.Cell(excelRow, 1).Value = row.Cells["MaSC"].Value?.ToString();
-                    ws.Cell(excelRow, 2).Value = row.Cells["MSSV"].Value?.ToString();
-                    ws.Cell(excelRow, 3).Value = row.Cells["Phong"].Value?.ToString();
-                    ws.Cell(excelRow, 4).Value = row.Cells["MoTa"].Value?.ToString();
-                    ws.Cell(excelRow, 5).Value = row.Cells["MucDo"].Value?.ToString();
-                    ws.Cell(excelRow, 6).Value = row.Cells["TrangThai"].Value?.ToString();
-                    ws.Cell(excelRow, 7).Value = row.Cells["NgayBaoCao"].Value?.ToString();
+                    if (item.NgayBaoCao != null)
+                    {
+                        ws.Cell(excelRow, 7).Value = item.NgayBaoCao.Value;
+                        ws.Cell(excelRow, 7).Style.DateFormat.Format = "dd/MM/yyyy";
+                    }
 
                     ws.Row(excelRow).Height = 75;
 
@@ -216,23 +262,14 @@ namespace DMIS.Winform.Forms
 
                     ws.Cell(excelRow, 4).Style.Alignment.WrapText = true;
 
-                    var maSC = row.Cells["MaSC"].Value?.ToString();
-                    var imgBytes = suCoService.LayHinhAnhSuCo(maSC);
-
-                    if (imgBytes != null && imgBytes.Length > 0)
+                    if (item.HinhAnh != null && item.HinhAnh.Length > 0)
                     {
-                        string tempPath = Path.Combine(
-                            Path.GetTempPath(),
-                            Guid.NewGuid().ToString() + ".png"
-                        );
-
-                        File.WriteAllBytes(tempPath, imgBytes);
-
-                        var picture = ws.AddPicture(tempPath)
-                            .MoveTo(ws.Cell(excelRow, 8), 5, 5);
-
-                        picture.Width = 85;
-                        picture.Height = 85;
+                        using (MemoryStream ms = new MemoryStream(item.HinhAnh))
+                        {
+                            ws.AddPicture(ms)
+                                .MoveTo(ws.Cell(excelRow, 8))
+                                .WithSize(90, 70);
+                        }
                     }
 
                     excelRow++;
@@ -266,11 +303,14 @@ namespace DMIS.Winform.Forms
         }
         private void HienThiAnh(byte[] bytes)
         {
-            if (bytes == null || bytes.Length == 0)
+            if (picSuCo.Image != null)
             {
+                picSuCo.Image.Dispose();
                 picSuCo.Image = null;
-                return;
             }
+
+            if (bytes == null || bytes.Length == 0)
+                return;
 
             using (MemoryStream ms = new MemoryStream(bytes))
             using (Image img = Image.FromStream(ms))
@@ -279,6 +319,11 @@ namespace DMIS.Winform.Forms
             }
 
             picSuCo.SizeMode = PictureBoxSizeMode.Zoom;
+        }
+
+        private void dgvSuCo_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

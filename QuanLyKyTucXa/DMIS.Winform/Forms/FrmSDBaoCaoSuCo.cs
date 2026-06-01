@@ -82,10 +82,8 @@ namespace DMIS.Winform.Forms
                         MoTa = sc.MoTa,
                         Phong = sc.MaPHG,
                         HinhAnh = sc.HinhAnh,
-                        MucDo = sc.MucDo == "URGENT" ? "Khẩn cấp" : "Bình thường",
-                        TrangThai = sc.TrangThaiSC == "PENDING" ? "Chờ xử lý" :
-                                    sc.TrangThaiSC == "PROCESSING" ? "Đang xử lý" :
-                                    sc.TrangThaiSC == "DONE" ? "Đã xử lý" : sc.TrangThaiSC,
+                        MucDo = sc.MucDo,
+                        TrangThai = sc.TrangThaiSC,
                         NgayBaoCao = sc.NgayBC
                     }).ToList();
 
@@ -150,7 +148,7 @@ namespace DMIS.Winform.Forms
                 return;
             }
 
-            string mucDo = rbKhanCap.Checked ? "URGENT" : "NORMAL";
+            string mucDo = rbKhanCap.Checked ? "Khẩn cấp" : "Bình thường";
 
             SuCoService service = new SuCoService();
 

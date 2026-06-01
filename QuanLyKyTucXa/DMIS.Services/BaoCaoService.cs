@@ -17,11 +17,11 @@ namespace DMIS.Services
                 return new TkBaoCao
                 {
                     SoLuongSinhVienLuuTru = tk.SoLuongSinhVienLuuTru,
-                    SoLuongPhong = tk.SoLuongPhong ?? 0,
-                    SoLuongPhongTrong0Nguoi = tk.SoLuongPhongTrong0Nguoi ?? 0,
-                    SoLuongPhongConThieuNguoi = tk.SoLuongPhongConThieuNguoi ?? 0,
-                    TyLeLapDay = tk.TyLeLapDay ?? 0,
-                    TongDoanhThu = tk.TongDoanhThu,
+                    SoLuongPhong = tk.SoLuongPhong,
+                    SoLuongPhongTrong0Nguoi = tk.SoLuongPhongTrong0Nguoi,
+                    SoLuongPhongConThieuNguoi = tk.SoLuongPhongConThieuNguoi,
+                    TyLeLapDay = tk.TyLeLapDay,
+                    TongDoanhThu = tk.TongDoanhThu??0,
                     SinhVienNo = tk.SinhVienNo
                 };
             }

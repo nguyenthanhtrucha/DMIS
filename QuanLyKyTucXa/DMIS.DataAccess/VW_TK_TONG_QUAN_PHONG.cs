@@ -22,9 +22,11 @@ namespace DMIS.DataAccess
         public int SoLuongHienTai { get; set; }
         public decimal GiaPhong { get; set; }
         public string TrangThaiPHG { get; set; }
+        public int LaPhongBaoTri { get; set; }
         public int LaPhongTrong0Nguoi { get; set; }
         public int LaPhongConThieuNguoi { get; set; }
-        public Nullable<decimal> TyLeLapDayPhong { get; set; }
+        public int LaPhongDay { get; set; }
         public Nullable<int> SoChoConTrong { get; set; }
+        public Nullable<decimal> TyLeLapDayPhong { get; set; }
     }
 }
